@@ -459,8 +459,13 @@ fn total_ram_gib() -> Option<u64> {
 /// `GlobalMemoryStatusEx` rounds `ullTotalPhys >> 30` down, so 16/24/32/64 GiB
 /// hosts typically report 15/23/31/63 GiB) prevents thread/allocator pressure
 /// on high-core-count, 16–32 GiB PCs while workers run at
-/// `THREAD_PRIORITY_BELOW_NORMAL`. Explicit `LARP_DSTORAGE_WORKERS` /
-/// `DARNER_DSTORAGE_WORKERS` stays uncapped by RAM (`clamp(1, 64)`).
+/// `THREAD_PRIORITY_BELOW_NORMAL`. On hybrid CPUs where background core
+/// isolation is active (`placement::background_cpus()`), the unset default is
+/// further capped 1:1 to those isolated lower-efficiency cores (opt out via
+/// `LARP_BG_CORES=free`). Explicit `LARP_DSTORAGE_WORKERS` /
+/// `DARNER_DSTORAGE_WORKERS` stays uncapped (`clamp(1, 64)`); if an explicit
+/// count exceeds the isolated background CPU count, workers stay unpinned so
+/// they are not oversubscribed onto the smaller background pool.
 fn memory_cap(ram_gib: Option<u64>) -> usize {
     match ram_gib {
         Some(gb) if gb <= 16 => 4,
@@ -474,6 +479,33 @@ fn memory_cap(ram_gib: Option<u64>) -> usize {
 
 fn dstorage_workers_for(ram_gib: Option<u64>, parallelism: usize) -> usize {
     parallelism.max(1).min(memory_cap(ram_gib))
+}
+
+/// Resolves `(worker_count, pin_to_bg)` from system RAM, total logical CPUs,
+/// optional explicit `LARP_DSTORAGE_WORKERS`, and optional isolated background
+/// CPU count. Unset defaults cap 1:1 to `bg_cpus` and pin to `bg`; an explicit
+/// override larger than `bg_cpus` leaves workers unpinned instead of
+/// oversubscribing the smaller background pool.
+fn dstorage_worker_plan(
+    ram_gib: Option<u64>,
+    parallelism: usize,
+    explicit: Option<usize>,
+    bg_cpus: Option<usize>,
+) -> (usize, bool) {
+    match explicit {
+        Some(n) => {
+            let count = n.clamp(1, 64);
+            let pin_bg = bg_cpus.is_some_and(|bg| count <= bg);
+            (count, pin_bg)
+        }
+        None => {
+            let base = dstorage_workers_for(ram_gib, parallelism);
+            match bg_cpus {
+                Some(bg) => (base.min(bg.max(1)), true),
+                None => (base, false),
+            }
+        }
+    }
 }
 
 /// The scheduler, with its workers started on first use; `None` if not
@@ -504,28 +536,30 @@ fn scheduler() -> Option<&'static Scheduler> {
         .as_ref()?;
     STARTED.call_once(|| {
         let parallelism = std::thread::available_parallelism().map_or(4, |n| n.get());
-        let default_workers = match crate::modules::placement::background_cpus() {
-            Some(bg) => dstorage_workers_for(total_ram_gib(), parallelism).min(bg),
-            None => dstorage_workers_for(total_ram_gib(), parallelism),
-        };
-        let workers = std::env::var("LARP_DSTORAGE_WORKERS")
+        let explicit = std::env::var("LARP_DSTORAGE_WORKERS")
             .or_else(|_| std::env::var("DARNER_DSTORAGE_WORKERS"))
             .ok()
-            .and_then(|s| s.trim().parse::<usize>().ok())
-            .map(|n| n.clamp(1, 64))
-            .unwrap_or(default_workers);
+            .and_then(|s| s.trim().parse::<usize>().ok());
+        let (workers, pin_bg) = dstorage_worker_plan(
+            total_ram_gib(),
+            parallelism,
+            explicit,
+            crate::modules::placement::background_cpus(),
+        );
         let started = (0..workers)
             .filter(|i| {
                 std::thread::Builder::new()
                     .name(format!("dstorage {i}"))
-                    .spawn(|| {
-                        crate::modules::placement::background_thread();
+                    .spawn(move || {
+                        if pin_bg {
+                            crate::modules::placement::background_thread();
+                        }
                         work(scheduler);
                     })
                     .is_ok()
             })
             .count();
-        tracing::debug!(workers = started, "dstorage: workers");
+        tracing::debug!(workers = started, pinned_bg = pin_bg, "dstorage: workers");
         #[cfg(feature = "diagnostics")]
         larp_gpu::on_report(stats::report);
     });
@@ -1507,6 +1541,22 @@ mod queue_tests {
         assert_eq!(dstorage_workers_for(None, 12), 8);
         assert_eq!(dstorage_workers_for(Some(32), 4), 4);
         assert_eq!(dstorage_workers_for(Some(16), 0), 1);
+    }
+
+    #[test]
+    fn dstorage_worker_plan_caps_default_and_unpins_oversized_explicit() {
+        // Hybrid 24-LP / 64 GiB with 8 isolated E-cores: default caps to 8 and pins.
+        assert_eq!(dstorage_worker_plan(Some(64), 24, None, Some(8)), (8, true));
+        // Smaller RAM cap still wins when below bg count.
+        assert_eq!(dstorage_worker_plan(Some(16), 24, None, Some(8)), (4, true));
+        // Explicit count fitting within bg stays pinned.
+        assert_eq!(dstorage_worker_plan(Some(64), 24, Some(6), Some(8)), (6, true));
+        assert_eq!(dstorage_worker_plan(Some(64), 24, Some(8), Some(8)), (8, true));
+        // Explicit count exceeding bg skips background pinning to avoid oversubscription.
+        assert_eq!(dstorage_worker_plan(Some(64), 24, Some(24), Some(8)), (24, false));
+        // No background pool (e.g. LARP_BG_CORES=free or homogeneous CPU).
+        assert_eq!(dstorage_worker_plan(Some(64), 24, None, None), (16, false));
+        assert_eq!(dstorage_worker_plan(Some(64), 24, Some(8), None), (8, false));
     }
 
     fn test_lanes(staging: u64) -> Lanes {

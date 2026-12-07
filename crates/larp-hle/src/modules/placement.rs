@@ -17,12 +17,16 @@
 //!   thread runs on all the processors the process was started with, so
 //!   that compiles and writes do not take processors from the title's
 //!   threads while the others idle: the layer's pipeline workers, its
-//!   writers and watchers, the emulated console units (storage, XMA), and
-//!   the host libraries' threads (the host D3D12's, the card driver's, the
-//!   host's thread pool). The process itself is not bound: a thread's mask
-//!   must lie inside its process's. A new thread starts with its process's
-//!   mask, not its creator's (on Windows; Wine's server does the same), so
-//!   each thread is bound by itself, before it runs anything of its own:
+//!   writers and watchers, and the host libraries' threads (the host D3D12's,
+//!   the card driver's, the host's thread pool). On hybrid CPUs with at least
+//!   [`BG_MIN_CPUS`] lower-`EfficiencyClass` logical processors (e.g. Intel
+//!   E-cores), the emulated console's heavy background units (`dstorage`
+//!   decompression workers and the XMA audio decoder) are instead isolated to
+//!   those lower-efficiency cores (`bg`), unless `LARP_BG_CORES=free` is set.
+//!   The process itself is not bound: a thread's mask must lie inside its
+//!   process's. A new thread starts with its process's mask, not its
+//!   creator's (on Windows; Wine's server does the same), so each thread is
+//!   bound by itself, before it runs anything of its own:
 //!   - the title's main thread first thing (`spawn_main`'s start, [`title_thread`]);
 //!   - every thread a title image creates: the title's `CreateThread` is
 //!     this module's, which creates it suspended and binds it ([`CreateThread`]);
@@ -39,7 +43,11 @@
 //!   A thread the card driver starts from the host's own side under Proton
 //!   is not a Windows thread: it takes its creator's mask (Linux), which is
 //!   all of the process's processors unless a bound thread created it. A host
-//!   whose cores are all alike to the process binds nothing.
+//!   whose cores and L3 domains are all alike to the process binds nothing;
+//!   a uniform-`EfficiencyClass` multi-CCD host still binds frame threads to
+//!   one L3 domain while leaving background isolation (`bg`) disabled. Under
+//!   Wine/Proton where all cores report a uniform `EfficiencyClass`, `bg`
+//!   likewise remains `None`.
 //! - `title`: the process is not bound, and a mask of console processors is
 //!   translated: each console processor is one host core, taken in the
 //!   host's order, and the thread may run on every hardware thread of the
@@ -392,9 +400,10 @@ enum Side {
     Layer,
 }
 
-/// Threads bound so far: the title's, the layer's frame threads; and binds
-/// the host refused.
-static BOUND_THREADS: [AtomicU64; 3] = [const { AtomicU64::new(0) }; 3];
+/// Threads bound so far: `[0]` title threads, `[1]` layer frame threads,
+/// `[2]` frame binds refused, `[3]` background worker threads, `[4]`
+/// background binds refused.
+static BOUND_THREADS: [AtomicU64; 5] = [const { AtomicU64::new(0) }; 5];
 
 /// Binds `thread` to [`bound_to`]'s processors, if any.
 fn bind(thread: *mut c_void, side: Side) {
@@ -435,36 +444,42 @@ pub(crate) fn background_cpus() -> Option<usize> {
 }
 
 /// Binds the calling background worker thread (storage decompression, XMA
-/// audio decoding) to the non-frame cores (E-cores / secondary CCD) when
-/// isolated, keeping the primary frame cores exclusive to the title and GPU
-/// recording/submission threads.
+/// audio decoding) to the lower-`EfficiencyClass` non-frame cores (E-cores on
+/// hybrid CPUs) when isolated, keeping the primary frame cores exclusive to
+/// the title and GPU recording/submission threads.
 pub(crate) fn background_thread() {
     let Some(mask) = bg_bound_to() else { return };
     let set = host!("kernel32.dll", "SetThreadAffinityMask": extern "system" fn(*mut c_void, usize) -> usize);
     if set(current_thread(), mask) == 0 {
-        tracing::debug!(
-            error = %std::io::Error::last_os_error(),
-            "thread placement: failed to bind background thread; running on process mask"
-        );
+        if BOUND_THREADS[4].fetch_add(1, Relaxed) == 0 {
+            tracing::warn!(
+                error = %std::io::Error::last_os_error(),
+                "thread placement: the host refused to bind a background thread; it runs on the process mask"
+            );
+        }
+        return;
     }
+    BOUND_THREADS[3].fetch_add(1, Relaxed);
 }
 
 /// The report's line, when threads were bound since the last one.
 #[cfg(feature = "diagnostics")]
 fn report() {
-    static SAID: Mutex<[u64; 3]> = Mutex::new([0; 3]);
-    let now: [u64; 3] = std::array::from_fn(|i| BOUND_THREADS[i].load(Relaxed));
+    static SAID: Mutex<[u64; 5]> = Mutex::new([0; 5]);
+    let now: [u64; 5] = std::array::from_fn(|i| BOUND_THREADS[i].load(Relaxed));
     let mut said = SAID.lock().unwrap_or_else(|e| e.into_inner());
     if *said == now {
         return;
     }
     *said = now;
     tracing::debug!(
-        "thread placement: bound to the better cores so far: {} title threads, {} of the layer's frame threads; \
-         {} binds refused",
+        "thread placement: bound to the better cores so far: {} title threads, {} of the layer's frame threads \
+         ({} refused); background pool: {} threads ({} refused)",
         now[0],
         now[1],
-        now[2]
+        now[2],
+        now[3],
+        now[4]
     );
 }
 
@@ -798,6 +813,23 @@ mod tests {
         assert_eq!(
             select_masks(p_cores | e_cores, topo_hybrid, true),
             (Some(p_cores as usize), None)
+        );
+
+        // 4P/8T + 8E mobile hybrid (EfficiencyClass = 1 on 0..7, EfficiencyClass = 0 on 8..15):
+        // isolates all 8 E-cores onto the background mask and respects `LARP_BG_CORES=free`.
+        let mut hybrid_4p8e: Vec<(u8, u64)> = (0..4).map(|c| (1u8, 0b11u64 << (c * 2))).collect();
+        hybrid_4p8e.extend((8..16).map(|lp| (0u8, 1u64 << lp)));
+        let p4 = 0x00ffu64;
+        let e8 = 0xff00u64;
+        let topo_4p8e = better_and_slower_from(&hybrid_4p8e, &[(18, p4 | e8)]);
+        assert_eq!(topo_4p8e, Some((p4, e8)));
+        assert_eq!(
+            select_masks(p4 | e8, topo_4p8e, false),
+            (Some(p4 as usize), Some(e8 as usize))
+        );
+        assert_eq!(
+            select_masks(p4 | e8, topo_4p8e, true),
+            (Some(p4 as usize), None)
         );
     }
 
