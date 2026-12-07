@@ -70,6 +70,10 @@ pub mod passrec;
 #[cfg(feature = "diagnostics")]
 mod copystat;
 mod cullfirst;
+/// The diagnostics build's counting allocator, for the binary to wrap its
+/// own in.
+#[cfg(feature = "diagnostics")]
+pub use copystat::Counting;
 pub mod descriptor;
 pub mod device;
 mod draw;
