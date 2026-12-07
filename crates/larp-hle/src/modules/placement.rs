@@ -216,21 +216,29 @@ fn largest_cache_mask(caches: &[(u64, u64)], fast: u64) -> u64 {
     masks.into_iter().fold(0, |all, mask| all | mask)
 }
 
-/// Computes the preferred frame-core mask from single-group `(efficiency_class, mask)`
-/// core entries and `(size, mask)` L3 cache domains.
-fn better_from(cores: &[(u8, u64)], caches: &[(u64, u64)]) -> Option<u64> {
+/// Computes `(better_mask, lower_efficiency_mask)` from single-group
+/// `(efficiency_class, mask)` core entries and `(size, mask)` L3 cache domains.
+///
+/// `lower_efficiency_mask` contains only processors with a strictly lower
+/// `EfficiencyClass` than `fastest` (e.g. Intel hybrid E-cores). Uniform-class
+/// multi-CCD CPUs produce `lower_efficiency_mask == 0`, keeping their
+/// secondary CCD out of default background isolation until verified on hardware.
+fn better_and_slower_from(cores: &[(u8, u64)], caches: &[(u64, u64)]) -> Option<(u64, u64)> {
     let fastest = cores.iter().map(|core| core.0).max()?;
     let fast = cores.iter().filter(|core| core.0 == fastest).fold(0, |all, core| all | core.1);
+    let slower = cores.iter().filter(|core| core.0 < fastest).fold(0, |all, core| all | core.1);
     let under = largest_cache_mask(caches, fast);
-    Some(if under & fast != 0 { under & fast } else { fast })
+    let better = if under & fast != 0 { under & fast } else { fast };
+    Some((better, slower))
 }
 
-/// The host's better cores, as a mask of their processors: of its cores of
-/// the fastest class, those under the largest third-level cache where cache
-/// sizes differ, or one sufficiently large domain when equal-sized L3 caches
-/// span multiple CCDs; otherwise all of that class. `None` where the host
+/// The host's better cores and lower-efficiency cores, as masks of their
+/// processors: `0` is the cores of the fastest class under the largest
+/// third-level cache (or one sufficiently large domain when equal-sized L3
+/// caches span multiple CCDs); `1` is the cores with a strictly lower
+/// `EfficiencyClass` (empty on uniform-class CPUs). `None` where the host
 /// does not describe its cores or has several processor groups.
-fn better() -> Option<u64> {
+fn better_and_slower() -> Option<(u64, u64)> {
     /// A cache's entry: its level at 8, its size at 12, its processors'
     /// mask at 40 and their group at 48.
     const ENTRY: usize = 56;
@@ -242,7 +250,7 @@ fn better() -> Option<u64> {
         .filter(|entry| entry.len() >= ENTRY && entry[8] == 3 && word(entry, 48, 2) == 0)
         .map(|entry| (word(entry, 12, 4), word(entry, 40, 8)))
         .collect();
-    better_from(&cores, &caches)
+    better_and_slower_from(&cores, &caches)
 }
 
 /// What `LARP_CORES` asks for (the module's text).
@@ -291,27 +299,32 @@ pub fn start() {
 /// [`bound_to`].
 const BG_MIN_CPUS: u32 = 4;
 
-fn background_mask_for(allowed: u64, wanted: u64, bg_free: bool) -> Option<usize> {
+fn background_mask_for(allowed: u64, wanted: u64, slower: u64, bg_free: bool) -> Option<usize> {
     if bg_free || allowed == 0 || wanted == 0 || wanted == allowed {
         return None;
     }
-    let other = allowed & !wanted;
+    let other = (allowed & !wanted) & slower;
     (other.count_ones() >= BG_MIN_CPUS).then_some(other as usize)
 }
 
 /// Computes `(frame_mask, bg_mask)` from a single-group process affinity mask
-/// `allowed` and the optional single-group `better` core mask. Returns
+/// `allowed` and the optional single-group `(better, slower)` masks. Returns
 /// `(None, None)` when `allowed == 0`, when topology is multi-group/unknown
-/// (`better == None`), or when `better` covers none or all of `allowed`.
-fn select_masks(allowed: u64, better: Option<u64>, bg_free: bool) -> (Option<usize>, Option<usize>) {
-    let Some(better) = better else {
+/// (`topology == None`), or when `better` covers none or all of `allowed`.
+/// `bg_mask` is restricted to lower-`EfficiencyClass` cores (`slower`).
+fn select_masks(
+    allowed: u64,
+    topology: Option<(u64, u64)>,
+    bg_free: bool,
+) -> (Option<usize>, Option<usize>) {
+    let Some((better, slower)) = topology else {
         return (None, None);
     };
     let wanted = better & allowed;
     if allowed == 0 || wanted == 0 || wanted == allowed {
         return (None, None);
     }
-    let bg = background_mask_for(allowed, wanted, bg_free);
+    let bg = background_mask_for(allowed, wanted, slower, bg_free);
     (Some(wanted as usize), bg)
 }
 
@@ -330,11 +343,11 @@ fn bound_to() -> Option<usize> {
     masks().0
 }
 
-/// The non-frame processors (E-cores on hybrid Intel CPUs, or the secondary
-/// CCD on dual-CCD AMD CPUs) reserved for heavy background workers
-/// (`dstorage` decompression and XMA audio decoding) when at least
-/// [`BG_MIN_CPUS`] logical processors remain outside [`bound_to`]. Opt out
-/// with `LARP_BG_CORES=free`.
+/// The lower-efficiency non-frame processors (E-cores on hybrid CPUs) reserved
+/// for heavy background workers (`dstorage` decompression and XMA audio
+/// decoding) when at least [`BG_MIN_CPUS`] logical processors are available.
+/// Uniform-class multi-CCD CPUs leave this `None`. Opt out with
+/// `LARP_BG_CORES=free`.
 fn bg_bound_to() -> Option<usize> {
     masks().1
 }
@@ -347,14 +360,14 @@ fn chosen() -> (Option<usize>, Option<usize>) {
         tracing::warn!("thread placement: the host would not say the process's processors; nothing is bound");
         return (None, None);
     }
-    let Some(better) = better() else {
+    let Some(topology) = better_and_slower() else {
         tracing::info!("thread placement: the host does not describe its cores in one group; nothing is bound");
         return (None, None);
     };
     let bg_free = std::env::var("LARP_BG_CORES")
         .ok()
         .is_some_and(|v| v.trim().eq_ignore_ascii_case("free"));
-    let (Some(wanted), bg) = select_masks(allowed as u64, Some(better), bg_free) else {
+    let (Some(wanted), bg) = select_masks(allowed as u64, Some(topology), bg_free) else {
         tracing::info!(
             processors = listed(allowed as u64),
             "thread placement: the host's cores are all alike to the process; nothing is bound"
@@ -732,44 +745,60 @@ mod tests {
     }
 
     #[test]
-    fn background_mask_isolates_hybrid_and_dual_ccd_but_skips_tiny_or_free() {
+    fn background_mask_isolates_hybrid_e_cores_but_skips_tiny_uniform_or_free() {
         use super::background_mask_for;
         let p_cores = 0x0000_ffffu64; // 0..15 (8P/16T)
-        let e_cores = 0x00ff_0000u64; // 16..23 (8E)
-        assert_eq!(background_mask_for(p_cores | e_cores, p_cores, false), Some(e_cores as usize));
-        assert_eq!(background_mask_for(p_cores | e_cores, p_cores, true), None);
+        let e_cores = 0x00ff_0000u64; // 16..23 (8E, lower EfficiencyClass)
+        assert_eq!(background_mask_for(p_cores | e_cores, p_cores, e_cores, false), Some(e_cores as usize));
+        assert_eq!(background_mask_for(p_cores | e_cores, p_cores, e_cores, true), None);
 
-        // Dual-CCD (16T + 16T)
+        // Uniform-class dual-CCD (no lower EfficiencyClass cores -> slower == 0) stays unisolated.
         let ccd0 = 0x0000_ffffu64;
         let ccd1 = 0xffff_0000u64;
-        assert_eq!(background_mask_for(ccd0 | ccd1, ccd0, false), Some(ccd1 as usize));
+        assert_eq!(background_mask_for(ccd0 | ccd1, ccd0, 0, false), None);
 
-        // Too few non-frame cores (< 4) -> leave free
+        // Too few lower-efficiency cores (< 4) -> leave free.
         let two_e = 0x0003_0000u64;
-        assert_eq!(background_mask_for(p_cores | two_e, p_cores, false), None);
+        assert_eq!(background_mask_for(p_cores | two_e, p_cores, two_e, false), None);
 
-        // Homogeneous CPU (allowed == wanted) -> None
-        assert_eq!(background_mask_for(p_cores, p_cores, false), None);
+        // Homogeneous CPU (allowed == wanted) -> None.
+        assert_eq!(background_mask_for(p_cores, p_cores, 0, false), None);
     }
 
     #[test]
-    fn uniform_class_two_l3_topology_isolates_secondary_ccd_as_background() {
-        use super::{better_from, select_masks};
+    fn uniform_class_two_l3_topology_leaves_background_unisolated_by_default() {
+        use super::{better_and_slower_from, select_masks};
         // Symmetric dual-CCD CPU (e.g., 16C/32T with identical EfficiencyClass = 0
         // and two equal 32 MiB L3 domains: CCD0 = 0..15, CCD1 = 16..31).
         let cores: Vec<(u8, u64)> = (0..16).map(|c| (0u8, 0b11u64 << (c * 2))).collect();
         let ccd0 = 0x0000_ffffu64;
         let ccd1 = 0xffff_0000u64;
         let allowed = ccd0 | ccd1;
-        let better = better_from(&cores, &[(32, ccd0), (32, ccd1)]);
-        assert_eq!(better, Some(ccd0));
-        assert_eq!(select_masks(allowed, better, false), (Some(ccd0 as usize), Some(ccd1 as usize)));
-        assert_eq!(select_masks(allowed, better, true), (Some(ccd0 as usize), None));
+        let topo = better_and_slower_from(&cores, &[(32, ccd0), (32, ccd1)]);
+        assert_eq!(topo, Some((ccd0, 0)));
+        assert_eq!(select_masks(allowed, topo, false), (Some(ccd0 as usize), None));
 
         // Asymmetric L3 dual-CCD X3D (uniform EfficiencyClass = 0, 96 MiB on CCD1, 32 MiB on CCD0).
-        let better_x3d = better_from(&cores, &[(32, ccd0), (96, ccd1)]);
-        assert_eq!(better_x3d, Some(ccd1));
-        assert_eq!(select_masks(allowed, better_x3d, false), (Some(ccd1 as usize), Some(ccd0 as usize)));
+        let topo_x3d = better_and_slower_from(&cores, &[(32, ccd0), (96, ccd1)]);
+        assert_eq!(topo_x3d, Some((ccd1, 0)));
+        assert_eq!(select_masks(allowed, topo_x3d, false), (Some(ccd1 as usize), None));
+
+        // Hybrid Intel topology (8P/16T EfficiencyClass = 1 + 8E EfficiencyClass = 0):
+        // P-cores become frame mask and E-cores become background mask.
+        let mut hybrid: Vec<(u8, u64)> = (0..8).map(|c| (1u8, 0b11u64 << (c * 2))).collect();
+        hybrid.extend((16..24).map(|lp| (0u8, 1u64 << lp)));
+        let p_cores = 0x0000_ffffu64;
+        let e_cores = 0x00ff_0000u64;
+        let topo_hybrid = better_and_slower_from(&hybrid, &[(30, p_cores | e_cores)]);
+        assert_eq!(topo_hybrid, Some((p_cores, e_cores)));
+        assert_eq!(
+            select_masks(p_cores | e_cores, topo_hybrid, false),
+            (Some(p_cores as usize), Some(e_cores as usize))
+        );
+        assert_eq!(
+            select_masks(p_cores | e_cores, topo_hybrid, true),
+            (Some(p_cores as usize), None)
+        );
     }
 
     #[test]
@@ -792,7 +821,7 @@ mod tests {
         assert_eq!(parse_classed_cores(&single_group).ok(), Some(vec![(1, 0x0003), (0, 0x0004)]));
 
         // Any core in processor group > 0 or spanning multiple groups returns NoCores::Groups,
-        // causing better() -> None and select_masks() -> (None, None).
+        // causing better_and_slower() -> None and select_masks() -> (None, None).
         let multi_group = vec![
             make_core_entry(1, 1, 0, 0x0003),
             make_core_entry(1, 1, 1, 0x0003),
@@ -803,8 +832,8 @@ mod tests {
         assert_eq!(select_masks(0xffff_ffff, None, false), (None, None));
 
         // Empty allowed mask or disjoint allowed/better mask falls back cleanly to (None, None).
-        assert_eq!(select_masks(0, Some(0x0000_ffff), false), (None, None));
-        assert_eq!(select_masks(0x0000_ffff, Some(0xffff_0000), false), (None, None));
-        assert_eq!(background_mask_for(0, 0, false), None);
+        assert_eq!(select_masks(0, Some((0x0000_ffff, 0x00ff_0000)), false), (None, None));
+        assert_eq!(select_masks(0x0000_ffff, Some((0xffff_0000, 0x00ff_0000)), false), (None, None));
+        assert_eq!(background_mask_for(0, 0, 0, false), None);
     }
 }
