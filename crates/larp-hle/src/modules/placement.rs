@@ -21,7 +21,7 @@
 //!   the card driver's, the host's thread pool). On hybrid CPUs with at least
 //!   [`BG_MIN_CPUS`] lower-`EfficiencyClass` logical processors (e.g. Intel
 //!   E-cores), the emulated console's heavy background units (`dstorage`
-//!   decompression workers and the XMA audio decoder) are instead isolated to
+//!   decompression workers and the XMA audio decoder workers) are instead isolated to
 //!   those lower-efficiency cores (`bg`), unless `LARP_BG_CORES=free` is set.
 //!   The process itself is not bound: a thread's mask must lie inside its
 //!   process's. A new thread starts with its process's mask, not its
@@ -353,7 +353,7 @@ fn bound_to() -> Option<usize> {
 
 /// The lower-efficiency non-frame processors (E-cores on hybrid CPUs) reserved
 /// for heavy background workers (`dstorage` decompression and XMA audio
-/// decoding) when at least [`BG_MIN_CPUS`] logical processors are available.
+/// decoder workers) when at least [`BG_MIN_CPUS`] logical processors are available.
 /// Uniform-class multi-CCD CPUs leave this `None`. Opt out with
 /// `LARP_BG_CORES=free`.
 fn bg_bound_to() -> Option<usize> {

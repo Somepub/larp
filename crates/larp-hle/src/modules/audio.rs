@@ -1252,7 +1252,7 @@ fn voice_log(xma: &Xma) {
 /// helpers' level it takes its turn again; a user of many cores who
 /// rather keeps the decoder out of the way of everything sets 0. If no
 /// worker thread starts, the log says so and there is nothing to wake.
-const XMA_WORKERS: usize = 2;
+pub(crate) const XMA_WORKERS: usize = 2;
 
 /// Computes the `(worker_id, total_workers)` assignment for a set of spawn
 /// outcomes so a partial spawn failure cleanly falls back to 1 worker covering
