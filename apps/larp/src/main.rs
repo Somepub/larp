@@ -20,6 +20,7 @@ mod nvprofile;
 mod pieces;
 mod run;
 mod shader;
+mod startup_report;
 mod subrender;
 mod translate;
 mod ziplogs;
@@ -169,6 +170,12 @@ enum Command {
     Config,
     /// Bundle the latest logs and settings into a ZIP. Review it for personal information before sharing.
     ZipLogs,
+    /// Report startup timings from the latest play.log without starting the game.
+    StartupReport {
+        /// Use a specific log instead of looking in the usual logs folders.
+        #[arg(long, value_name = "FILE")]
+        log: Option<PathBuf>,
+    },
     /// Inspect or set NVIDIA's shader heap (driver setting `0x001ABC0F`) to
     /// 1024 or 2048 MiB to prevent `0x887A0005` Device Lost crashes.
     #[cfg(windows)]
@@ -296,6 +303,7 @@ fn main() -> Result<()> {
         }
         Command::Config => show_config(),
         Command::ZipLogs => ziplogs::run(),
+        Command::StartupReport { log } => startup_report::run(log),
         #[cfg(windows)]
         Command::NvProfile { mb, remove, exes } => {
             if remove {
