@@ -421,6 +421,41 @@ fn bind(thread: *mut c_void, side: Side) {
     BOUND_THREADS[side as usize].fetch_add(1, Relaxed);
 }
 
+/// Whether title and audio-worker threads use the console's flush-to-zero
+/// and denormals-are-zero mode. It avoids slow x86 denormal assists in long
+/// audio tails; `LARP_DENORMALS=keep` leaves the host's mode unchanged.
+fn flush_denormals() -> bool {
+    static ON: OnceLock<bool> = OnceLock::new();
+    *ON.get_or_init(|| {
+        std::env::var("LARP_DENORMALS")
+            .ok()
+            .is_none_or(|v| !matches!(v.trim().to_ascii_lowercase().as_str(), "keep" | "0" | "off"))
+    })
+}
+
+/// Apply the console's floating-point mode on a newly started worker thread.
+pub fn console_float_mode() {
+    if flush_denormals() {
+        set_ftz_daz();
+    }
+}
+
+const FTZ_DAZ: u32 = 0x8000 | 0x0040;
+
+fn set_ftz_daz() {
+    #[cfg(target_arch = "x86_64")]
+    {
+        let mut csr = 0u32;
+        // SAFETY: reads and writes this thread's SSE control word; only the
+        // two denormal bits change.
+        unsafe {
+            std::arch::asm!("stmxcsr [{}]", in(reg) &raw mut csr, options(nostack));
+            csr |= FTZ_DAZ;
+            std::arch::asm!("ldmxcsr [{}]", in(reg) &raw const csr, options(nostack));
+        }
+    }
+}
+
 fn current_thread() -> *mut c_void {
     host!("kernel32.dll", "GetCurrentThread": extern "system" fn() -> *mut c_void)()
 }
@@ -428,6 +463,7 @@ fn current_thread() -> *mut c_void {
 /// Binds the calling thread, one that runs title code, where the title's
 /// threads run (the module's text). Called first by such a thread.
 pub fn title_thread() {
+    console_float_mode();
     bind(current_thread(), Side::Title);
 }
 
@@ -448,6 +484,7 @@ pub(crate) fn background_cpus() -> Option<usize> {
 /// hybrid CPUs) when isolated, keeping the primary frame cores exclusive to
 /// the title and GPU recording/submission threads.
 pub(crate) fn background_thread() {
+    console_float_mode();
     let Some(mask) = bg_bound_to() else { return };
     let set = host!("kernel32.dll", "SetThreadAffinityMask": extern "system" fn(*mut c_void, usize) -> usize);
     if set(current_thread(), mask) == 0 {
