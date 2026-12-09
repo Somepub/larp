@@ -22,7 +22,9 @@ Use the global `--lang <TAG>` option to choose the display language for a comman
 
 ## 2. Environment Variables (`LARP_*`)
 
-The bundled `series-s.cmd` / `series-x.cmd` launchers clear inherited `LARP_*` variables in `Larp\bin\launch.ps1`. To override a variable through those launchers, add it **after the cleanup block** in that script. When invoking `larp.exe run` directly, shell variables are inherited.
+The bundled `series-s.cmd` and `series-x.cmd` launchers clear inherited `LARP_*` variables. In the Windows NVIDIA [v1.3.1-rc.1](https://github.com/larpcity/larp/releases/tag/v1.3.1-rc.1) and rc.2 packages, create `Larp\user.env` beside `options.ini` and put one `NAME=value` setting per line (for example, `LARP_D3D12_DRED=1`). The launcher reads `user.env` after applying `options.ini`, then runs `user.ps1` from the same folder if present.
+
+The Windows NVIDIA v1.3.0 launcher ignores both files. To override a variable on that version, set it after the cleanup block in `Larp\bin\launch.ps1` and reapply the edit after updating that script. Running `larp.exe run` directly inherits the shell environment.
 
 ### Input, Mouse & DualSense
 | Variable | Values | Default | Description |
