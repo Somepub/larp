@@ -40,6 +40,12 @@
 //! track slots for all its contexts (the render thread's and five threads'
 //! two each are eleven).
 //!
+//! The experimental LPT scheduler (on by default, disabled with LARP_SUBRENDER_LPT=0)
+//! waits until a batch is queued, then moves up to four known heavy independent
+//! phases to the front. Unknown or dependent tasks retain relative FIFO order, and GPU
+//! command submission order is unchanged. Hooks are installed only for the
+//! executable build whose call-site bytes are verified.
+//!
 //! After the arrays are moved, a step that fails leaves the title's count
 //! at five: the moved arrays alone change nothing it does.
 
@@ -502,6 +508,217 @@ larp_track_clear_first:
 /// `frame_run_render_phases` as it was.
 static RUN_PHASES: AtomicUsize = AtomicUsize::new(0);
 
+const LPT_QUEUE_LEN: usize = 128;
+const LPT_MAX_PENDING_EVENTS: usize = 16;
+const LPT_TOP_N: usize = 4;
+const LPT_QUEUE_LOCK_RVA: usize = 0x43C_3B41;
+const LPT_WAKE_RVA: usize = 0x43C_407A;
+
+static LPT_BASE: AtomicUsize = AtomicUsize::new(0);
+static LPT_PENDING_LEN: AtomicUsize = AtomicUsize::new(0);
+static LPT_PENDING_EVENTS: [AtomicUsize; LPT_MAX_PENDING_EVENTS] =
+    [const { AtomicUsize::new(0) }; LPT_MAX_PENDING_EVENTS];
+
+/// Enabled by default for the exact build whose queue call sites we verify.
+/// Set LARP_SUBRENDER_LPT=0 to keep the title's FIFO order for A/B runs.
+fn lpt_enabled() -> bool {
+    static ENABLED: OnceLock<bool> = OnceLock::new();
+    *ENABLED.get_or_init(|| match std::env::var("LARP_SUBRENDER_LPT") {
+        Err(_) => true,
+        Ok(raw) => match raw.trim().to_ascii_lowercase().as_str() {
+            "0" | "off" | "false" | "no" => false,
+            "1" | "on" | "true" => true,
+            _ => {
+                tracing::warn!("subrender LPT: LARP_SUBRENDER_LPT={raw:?} is invalid; enabling TopN({LPT_TOP_N})");
+                true
+            }
+        },
+    })
+}
+
+/// Relative priorities inherited from LarpCeption commit 5794626b.
+/// Only known independent phases receive a nonzero weight; unknown phases
+/// and dependent work keep their FIFO position.
+#[inline]
+fn lpt_phase_weight(pid: u32, fn_rva: usize) -> u16 {
+    match fn_rva {
+        0x015b_4aa0 => 230,
+        0x0093_cd10 => 135,
+        0x0135_3d40 => 120,
+        0x0125_8ad0 => 100,
+        0x0047_df60 => { if pid == 84 { 70 } else { 25 } },
+        0x00d3_ac60 => 60,
+        0x00fd_2d80 => 55,
+        0x004a_db60 => 51,
+        0x0111_c540 => { if pid == 25 { 44 } else { 32 } },
+        0x00c0_2530 => 34,
+        0x0130_4dd0 => 28,
+        0x011c_e190 => 25,
+        0x0107_cbb0 => 24,
+        0x0115_44b0 => 22,
+        0x0122_d9c0 => 20,
+        0x00d0_1b10 => 19,
+        0x0065_7280 => 14,
+        _ => 0,
+    }
+}
+
+/// Signals workers after the current queue batch has been optionally reordered.
+#[inline]
+fn lpt_flush_pending_wakes() {
+    let n = LPT_PENDING_LEN.swap(0, Ordering::AcqRel).min(LPT_MAX_PENDING_EVENTS);
+    if n == 0 {
+        return;
+    }
+    let base = LPT_BASE.load(Ordering::Acquire);
+    // SAFETY: the verified hook is installed only after base is stored; base + 0x5930
+    // is this build's SetEvent wrapper, and this runs on the render thread.
+    unsafe {
+        let set_event: extern "system" fn(usize) -> usize = std::mem::transmute(base + 0x5930);
+        for pending in &LPT_PENDING_EVENTS[..n] {
+            let event = pending.swap(0, Ordering::Relaxed);
+            if event != 0 {
+                set_event(event);
+            }
+        }
+    }
+}
+
+/// Replaces the first worker wake in a phase batch. Workers stay asleep until
+/// the render thread reaches the queue-mutex call after enqueueing the batch.
+extern "system" fn lpt_defer_wake(event: usize) -> usize {
+    let base = LPT_BASE.load(Ordering::Acquire);
+    // SAFETY: the call-site hook is installed only after base is stored;
+    // base + 0x5930 is this build's SetEvent wrapper.
+    let set_event: extern "system" fn(usize) -> usize = unsafe { std::mem::transmute(base + 0x5930) };
+    let idx = LPT_PENDING_LEN.load(Ordering::Relaxed);
+    if idx < LPT_MAX_PENDING_EVENTS {
+        LPT_PENDING_EVENTS[idx].store(event, Ordering::Relaxed);
+        LPT_PENDING_LEN.store(idx + 1, Ordering::Release);
+        1
+    } else {
+        set_event(event)
+    }
+}
+
+/// Replaces the queue mutex call. The original lock is acquired first; while
+/// workers are still asleep, known heavy independent phases are moved to the
+/// front, then the deferred worker events are signalled.
+extern "system" fn lpt_lock_and_wake(mutex: usize) -> usize {
+    let base = LPT_BASE.load(Ordering::Acquire);
+    // SAFETY: base + 0x4e9b640 is this build's queue-mutex lock function.
+    let lock_fn: extern "system" fn(usize) -> usize = unsafe { std::mem::transmute(base + 0x4E9_B640) };
+    let result = lock_fn(mutex);
+
+    let pending = LPT_PENDING_LEN.load(Ordering::Acquire);
+    if pending == 0 {
+        return result;
+    }
+
+    // SAFETY: this exact call site holds the queue mutex; the deferred workers
+    // have not been signalled. The verified build uses this 128-entry ring and
+    // these phase-object offsets.
+    unsafe {
+        let ring = (base + 0x9C3_BA30) as *mut usize;
+        let write_idx = ((base + 0x9C3_BE48) as *const u32).read_volatile() as usize;
+        let read_idx = ((base + 0x9C3_BE4C) as *const u32).read_volatile() as usize;
+        let count = ((base + 0x9C3_BE50) as *const u32).read_volatile() as usize;
+
+        if count > 1 && count <= 120 && (read_idx + count) % LPT_QUEUE_LEN == write_idx % LPT_QUEUE_LEN {
+            let mut tasks: [(usize, u16); LPT_QUEUE_LEN] = [(0, 0); LPT_QUEUE_LEN];
+            for j in 0..count {
+                let task = ring.add((read_idx + 1 + j) % LPT_QUEUE_LEN).read();
+                let weight = if task != 0 {
+                    let phase = (task as *const usize).read();
+                    if phase != 0 {
+                        let dep_sem = (phase as *const usize).read();
+                        if dep_sem == 0 {
+                            let fn_ptr = ((phase + 0x08) as *const usize).read();
+                            let pid = ((phase + 0x1C) as *const u32).read();
+                            lpt_phase_weight(pid, fn_ptr.wrapping_sub(base))
+                        } else {
+                            0
+                        }
+                    } else {
+                        0
+                    }
+                } else {
+                    0
+                };
+                tasks[j] = (task, weight);
+            }
+
+            let mut chosen = [false; LPT_QUEUE_LEN];
+            let mut reordered = [0usize; LPT_QUEUE_LEN];
+            let mut out_len = 0usize;
+            for _ in 0..LPT_TOP_N.min(count) {
+                let mut best: Option<usize> = None;
+                let mut best_weight = 0u16;
+                for j in 0..count {
+                    if !chosen[j] && tasks[j].1 > best_weight {
+                        best = Some(j);
+                        best_weight = tasks[j].1;
+                    }
+                }
+                let Some(best) = best else { break };
+                chosen[best] = true;
+                reordered[out_len] = tasks[best].0;
+                out_len += 1;
+            }
+            for j in 0..count {
+                if !chosen[j] {
+                    reordered[out_len] = tasks[j].0;
+                    out_len += 1;
+                }
+            }
+            for j in 0..count {
+                ring.add((read_idx + 1 + j) % LPT_QUEUE_LEN).write(reordered[j]);
+            }
+        }
+    }
+
+    lpt_flush_pending_wakes();
+    result
+}
+
+/// Installs only the queue scheduling hooks for this exact title build.
+/// The queue-lock hook comes first so a failed wake patch leaves a harmless
+/// pass-through hook and can never strand a worker with a deferred event.
+fn install_lpt_scheduler(s: &Subrender, base: usize) {
+    if !lpt_enabled() {
+        tracing::info!("subrender LPT: disabled (FIFO)");
+        return;
+    }
+    if s.run_phases != 0x43C_38A0 {
+        tracing::warn!("subrender LPT: unsupported run_phases RVA {:#x}; keeping FIFO", s.run_phases);
+        return;
+    }
+
+    LPT_BASE.store(base, Ordering::Release);
+    const LOCK_OLD: [u8; 5] = [0xE8, 0xFA, 0x7A, 0xAD, 0x00];
+    const WAKE_OLD: [u8; 5] = [0xE8, 0xB1, 0x18, 0xC4, 0xFB];
+    // SAFETY: these five-byte calls are verified against the exact supported
+    // executable by call_site, and all hooks are installed before title threads start.
+    unsafe {
+        if let Err(e) = larp_loader::call_site(
+            base + LPT_QUEUE_LOCK_RVA,
+            &LOCK_OLD,
+            lpt_lock_and_wake as *const () as usize,
+        ) {
+            tracing::warn!("subrender LPT: queue-lock hook not placed; keeping FIFO: {e}");
+            return;
+        }
+        if let Err(e) = larp_loader::call_site(
+            base + LPT_WAKE_RVA,
+            &WAKE_OLD,
+            lpt_defer_wake as *const () as usize,
+        ) {
+            tracing::warn!("subrender LPT: wake hook not placed; keeping FIFO (queue-lock hook is pass-through): {e}");
+            return;
+        }
+    }
+    tracing::info!("subrender LPT: TopN({LPT_TOP_N}) installed; set LARP_SUBRENDER_LPT=0 for FIFO A/B");
+}
 /// In place of `frame_run_render_phases(list)`, whose first call makes the
 /// recording threads: before that call, the added threads' elements of the
 /// arrays marked so become copies of the build's last one (which no thread
@@ -744,6 +961,7 @@ pub fn recording_threads(blake3_hex: &str, base: usize) {
         tracing::warn!("hook: none for this build (recording threads); the title keeps its {BUILT}");
         return;
     };
+    install_lpt_scheduler(s, base);
     // Eight at most: a recording thread's context takes a bit of a byte.
     let Some(threads) = asked((BUILT + s.added.len().min(larp_loader::MAX_ADDED)).min(8)) else { return };
     let added = &s.added[..threads - BUILT];
