@@ -36,6 +36,12 @@ none has been linked or run.
 | #1716 | Texture tiling and detiling by whole macro-tiles | none |
 | #4434 | A compile worker passes over a pipeline whose shader another worker is compiling, so the driver compiles it once (hand-ported to this line's queue) | none |
 
+Four upstream fixes came with them, for code the ports lean on: the
+read-back seqlock's ordering race (#1774), a fence wait with no event that
+now blocks until the value is reached (#2215), realtime storage requests
+keeping their priority (#4014), and the diagnostics build's counting
+allocator across a reallocation (#2537).
+
 #1716 is the one measured here, with `detile_bench` on a 2-core cloud VM
 (Xeon, 2.1 GHz), median microseconds a pass, before and after:
 
