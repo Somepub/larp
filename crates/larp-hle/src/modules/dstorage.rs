@@ -459,8 +459,13 @@ fn total_ram_gib() -> Option<u64> {
 /// `GlobalMemoryStatusEx` rounds `ullTotalPhys >> 30` down, so 16/24/32/64 GiB
 /// hosts typically report 15/23/31/63 GiB) prevents thread/allocator pressure
 /// on high-core-count, 16–32 GiB PCs while workers run at
-/// `THREAD_PRIORITY_BELOW_NORMAL`. Explicit `LARP_DSTORAGE_WORKERS` /
-/// `DARNER_DSTORAGE_WORKERS` stays uncapped by RAM (`clamp(1, 64)`).
+/// `THREAD_PRIORITY_BELOW_NORMAL`. On hybrid CPUs where background core
+/// isolation is active (`placement::background_cpus()`), the unset default is
+/// further capped 1:1 to those isolated lower-efficiency cores after reserving
+/// one logical processor per XMA worker (opt out via `LARP_BG_CORES=free`).
+/// Explicit `LARP_DSTORAGE_WORKERS` / `DARNER_DSTORAGE_WORKERS` stays uncapped
+/// (`clamp(1, 64)`); workers are pinned only when their count plus the XMA
+/// worker reservation fits the isolated background pool.
 fn memory_cap(ram_gib: Option<u64>) -> usize {
     match ram_gib {
         Some(gb) if gb <= 16 => 4,
@@ -474,6 +479,38 @@ fn memory_cap(ram_gib: Option<u64>) -> usize {
 
 fn dstorage_workers_for(ram_gib: Option<u64>, parallelism: usize) -> usize {
     parallelism.max(1).min(memory_cap(ram_gib))
+}
+
+/// Resolves `(worker_count, pin_to_bg)` from system RAM, total logical CPUs,
+/// optional explicit `LARP_DSTORAGE_WORKERS`, and optional isolated background
+/// CPU count. Unset defaults reserve one background processor per XMA worker,
+/// then cap 1:1 to the remaining processors and pin to `bg`; an explicit
+/// override is pinned only when it leaves that same capacity for XMA.
+fn dstorage_worker_plan(
+    ram_gib: Option<u64>,
+    parallelism: usize,
+    explicit: Option<usize>,
+    bg_cpus: Option<usize>,
+) -> (usize, bool) {
+    match explicit {
+        Some(n) => {
+            let count = n.clamp(1, 64);
+            let reserve = crate::modules::audio::XMA_WORKERS;
+            let pin_bg = bg_cpus.is_some_and(|bg| count <= bg.saturating_sub(reserve));
+            (count, pin_bg)
+        }
+        None => {
+            let base = dstorage_workers_for(ram_gib, parallelism);
+            match bg_cpus {
+                Some(bg) if bg > crate::modules::audio::XMA_WORKERS => (
+                    base.min(bg - crate::modules::audio::XMA_WORKERS),
+                    true,
+                ),
+                Some(_) => (base, false),
+                None => (base, false),
+            }
+        }
+    }
 }
 
 /// The scheduler, with its workers started on first use; `None` if not
@@ -506,22 +543,39 @@ fn scheduler() -> Option<&'static Scheduler> {
         // Respect RAM-aware worker cap (#1549) AND REA's cap of 4 workers so
         // background streaming I/O + zlib never oversubscribes 8-core CPUs.
         let parallelism = std::thread::available_parallelism().map_or(4, |n| n.get());
-        let default_workers = dstorage_workers_for(total_ram_gib(), parallelism).min(4);
-        let workers = std::env::var("LARP_DSTORAGE_WORKERS")
+        let explicit = std::env::var("LARP_DSTORAGE_WORKERS")
             .or_else(|_| std::env::var("DARNER_DSTORAGE_WORKERS"))
             .ok()
-            .and_then(|s| s.trim().parse::<usize>().ok())
-            .map(|n| n.clamp(1, 64))
-            .unwrap_or(default_workers);
+            .and_then(|s| s.trim().parse::<usize>().ok());
+        let bg_cpus = crate::modules::placement::background_cpus();
+        let (workers, pin_bg) = dstorage_worker_plan(
+            total_ram_gib(),
+            parallelism,
+            explicit,
+            bg_cpus,
+        );
+        // (REA's cap of 4 holds for the unset default; an explicit count is the user's.)
+        let workers = if explicit.is_none() { workers.min(4) } else { workers };
         let started = (0..workers)
             .filter(|i| {
                 std::thread::Builder::new()
                     .name(format!("dstorage {i}"))
-                    .spawn(|| work(scheduler))
+                    .spawn(move || {
+                        if pin_bg {
+                            crate::modules::placement::background_thread();
+                        }
+                        work(scheduler);
+                    })
                     .is_ok()
             })
             .count();
-        tracing::debug!(workers = started, "dstorage: workers");
+        tracing::info!(
+            workers = started,
+            requested = workers,
+            pin_bg,
+            bg_cpus = ?bg_cpus,
+            "dstorage: workers"
+        );
         #[cfg(feature = "diagnostics")]
         larp_gpu::on_report(stats::report);
     });
@@ -1557,6 +1611,31 @@ mod queue_tests {
         assert_eq!(dstorage_workers_for(None, 12), 8);
         assert_eq!(dstorage_workers_for(Some(32), 4), 4);
         assert_eq!(dstorage_workers_for(Some(16), 0), 1);
+    }
+
+    #[test]
+    fn dstorage_worker_plan_reserves_xma_capacity_on_hybrid_cpus() {
+        // Hybrid 24-LP / 64 GiB with 8 isolated E-cores reserves 2 for XMA.
+        assert_eq!(dstorage_worker_plan(Some(64), 24, None, Some(8)), (6, true));
+        // A smaller RAM cap still wins when below the remaining bg capacity.
+        assert_eq!(dstorage_worker_plan(Some(16), 24, None, Some(8)), (4, true));
+        // Four E-cores split evenly between DirectStorage and the two XMA workers.
+        assert_eq!(dstorage_worker_plan(Some(64), 24, None, Some(4)), (2, true));
+        // Explicit counts pin only when they leave two processors available for XMA.
+        assert_eq!(dstorage_worker_plan(Some(64), 24, Some(2), Some(4)), (2, true));
+        assert_eq!(dstorage_worker_plan(Some(64), 24, Some(4), Some(4)), (4, false));
+        assert_eq!(dstorage_worker_plan(Some(64), 24, Some(6), Some(8)), (6, true));
+        assert_eq!(dstorage_worker_plan(Some(64), 24, Some(7), Some(8)), (7, false));
+        // Counts exceeding the available capacity stay unpinned.
+        assert_eq!(dstorage_worker_plan(Some(64), 24, Some(24), Some(8)), (24, false));
+        // A too-small background pool cannot fit both DStorage and XMA workers.
+        assert_eq!(dstorage_worker_plan(Some(64), 24, None, Some(2)), (16, false));
+        // No background pool (e.g. LARP_BG_CORES=free or homogeneous CPU).
+        assert_eq!(dstorage_worker_plan(Some(64), 24, None, None), (16, false));
+        assert_eq!(dstorage_worker_plan(Some(64), 24, Some(8), None), (8, false));
+        // 6P/12T + 4E (an i5-12600K), any memory: two on the E-cores beside the two XMA workers.
+        assert_eq!(dstorage_worker_plan(Some(15), 16, None, Some(4)), (2, true));
+        assert_eq!(dstorage_worker_plan(Some(31), 16, None, Some(4)), (2, true));
     }
 
     fn test_lanes(staging: u64) -> Lanes {

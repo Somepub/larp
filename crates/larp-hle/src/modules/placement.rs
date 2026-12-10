@@ -17,12 +17,16 @@
 //!   thread runs on all the processors the process was started with, so
 //!   that compiles and writes do not take processors from the title's
 //!   threads while the others idle: the layer's pipeline workers, its
-//!   writers and watchers, the emulated console units (storage, XMA), and
-//!   the host libraries' threads (the host D3D12's, the card driver's, the
-//!   host's thread pool). The process itself is not bound: a thread's mask
-//!   must lie inside its process's. A new thread starts with its process's
-//!   mask, not its creator's (on Windows; Wine's server does the same), so
-//!   each thread is bound by itself, before it runs anything of its own:
+//!   writers and watchers, and the host libraries' threads (the host D3D12's,
+//!   the card driver's, the host's thread pool). On hybrid CPUs with at least
+//!   [`BG_MIN_CPUS`] lower-`EfficiencyClass` logical processors (e.g. Intel
+//!   E-cores), the emulated console's heavy background units (`dstorage`
+//!   decompression workers and the XMA audio decoder workers) are instead isolated to
+//!   those lower-efficiency cores (`bg`), unless `LARP_BG_CORES=free` is set.
+//!   The process itself is not bound: a thread's mask must lie inside its
+//!   process's. A new thread starts with its process's mask, not its
+//!   creator's (on Windows; Wine's server does the same), so each thread is
+//!   bound by itself, before it runs anything of its own:
 //!   - the title's main thread first thing (`spawn_main`'s start, [`title_thread`]);
 //!   - every thread a title image creates: the title's `CreateThread` is
 //!     this module's, which creates it suspended and binds it ([`CreateThread`]);
@@ -39,7 +43,11 @@
 //!   A thread the card driver starts from the host's own side under Proton
 //!   is not a Windows thread: it takes its creator's mask (Linux), which is
 //!   all of the process's processors unless a bound thread created it. A host
-//!   whose cores are all alike to the process binds nothing.
+//!   whose cores and L3 domains are all alike to the process binds nothing;
+//!   a uniform-`EfficiencyClass` multi-CCD host still binds frame threads to
+//!   one L3 domain while leaving background isolation (`bg`) disabled. Under
+//!   Wine/Proton where all cores report a uniform `EfficiencyClass`, `bg`
+//!   likewise remains `None`.
 //! - `hybrid`: like `fast`, but the two Opus workers and asynchronous DSP
 //!   worker are also bound to lower-efficiency-class processors when at least
 //!   two are available to the process. This is an opt-in scheduling experiment
@@ -157,23 +165,34 @@ fn word(bytes: &[u8], at: usize, n: usize) -> u64 {
     bytes[at..at + n].iter().rev().fold(0u64, |v, &b| v << 8 | u64::from(b))
 }
 
-/// The host's cores: of each, its efficiency class and its processors.
-fn classed_cores() -> Result<Vec<(u8, u64)>, NoCores> {
+/// Parses `RelationProcessorCore` entries from `GetLogicalProcessorInformationEx`,
+/// returning `(efficiency_class, mask)` per core only when every core lives in
+/// processor group 0 (`group_count == 1 && group == 0`).
+///
+/// Multi-group hosts (>64 logical processors) return [`NoCores::Groups`] so
+/// group-local `SetThreadAffinityMask` calls never silently ignore other groups.
+fn parse_classed_cores(entries: &[Vec<u8>]) -> Result<Vec<(u8, u64)>, NoCores> {
     /// A `SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX` of a core with one group:
     /// relationship and size, flags, efficiency class, 20 reserved bytes,
     /// the group count at 30, the group's mask at 32 and its number at 40.
     const ENTRY: usize = 48;
-    let mut found = Vec::new();
-    for entry in described(CORE).ok_or(NoCores::NotTold)? {
+    let mut found = Vec::with_capacity(entries.len());
+    for entry in entries {
         if entry.len() < ENTRY {
             return Err(NoCores::NotTold);
         }
-        if word(&entry, 30, 2) != 1 || word(&entry, 40, 2) != 0 {
+        if word(entry, 30, 2) != 1 || word(entry, 40, 2) != 0 {
             return Err(NoCores::Groups);
         }
-        found.push((entry[9], word(&entry, 32, 8)));
+        found.push((entry[9], word(entry, 32, 8)));
     }
     Ok(found)
+}
+
+/// The host's cores: of each, its efficiency class and its processors.
+fn classed_cores() -> Result<Vec<(u8, u64)>, NoCores> {
+    let entries = described(CORE).ok_or(NoCores::NotTold)?;
+    parse_classed_cores(&entries)
 }
 
 /// The processors under the largest L3 cache(s), restricted to the fastest core class.
@@ -209,28 +228,41 @@ fn largest_cache_mask(caches: &[(u64, u64)], fast: u64) -> u64 {
     masks.into_iter().fold(0, |all, mask| all | mask)
 }
 
-/// The host's better cores, as a mask of their processors: of its cores of
-/// the fastest class, those under the largest third-level cache where cache
-/// sizes differ, or one sufficiently large domain when equal-sized L3 caches
-/// span multiple CCDs; otherwise all of that class. `None` where the host
+/// Computes `(better_mask, lower_efficiency_mask)` from single-group
+/// `(efficiency_class, mask)` core entries and `(size, mask)` L3 cache domains.
+///
+/// `lower_efficiency_mask` contains only processors with a strictly lower
+/// `EfficiencyClass` than `fastest` (e.g. Intel hybrid E-cores). Uniform-class
+/// multi-CCD CPUs produce `lower_efficiency_mask == 0`, keeping their
+/// secondary CCD out of default background isolation until verified on hardware.
+fn better_and_slower_from(cores: &[(u8, u64)], caches: &[(u64, u64)]) -> Option<(u64, u64)> {
+    let fastest = cores.iter().map(|core| core.0).max()?;
+    let fast = cores.iter().filter(|core| core.0 == fastest).fold(0, |all, core| all | core.1);
+    let slower = cores.iter().filter(|core| core.0 < fastest).fold(0, |all, core| all | core.1);
+    let under = largest_cache_mask(caches, fast);
+    let better = if under & fast != 0 { under & fast } else { fast };
+    Some((better, slower))
+}
+
+/// The host's better cores and lower-efficiency cores, as masks of their
+/// processors: `0` is the cores of the fastest class under the largest
+/// third-level cache (or one sufficiently large domain when equal-sized L3
+/// caches span multiple CCDs); `1` is the cores with a strictly lower
+/// `EfficiencyClass` (empty on uniform-class CPUs). `None` where the host
 /// does not describe its cores or has several processor groups.
-fn better() -> Option<u64> {
+fn better_and_slower() -> Option<(u64, u64)> {
     /// A cache's entry: its level at 8, its size at 12, its processors'
     /// mask at 40 and their group at 48.
     const ENTRY: usize = 56;
     let cores = classed_cores().ok()?;
-    let fastest = cores.iter().map(|core| core.0).max()?;
-    let fast = cores.iter().filter(|core| core.0 == fastest).fold(0, |all, core| all | core.1);
-    // (size, the processors under it) of each third-level cache over them.
+    // (size, the processors under it) of each group-0 third-level cache.
     let caches: Vec<(u64, u64)> = described(CACHE)
         .unwrap_or_default()
         .iter()
         .filter(|entry| entry.len() >= ENTRY && entry[8] == 3 && word(entry, 48, 2) == 0)
         .map(|entry| (word(entry, 12, 4), word(entry, 40, 8)))
-        .filter(|cache| cache.1 & fast != 0)
         .collect();
-    let under = largest_cache_mask(&caches, fast);
-    Some(if under & fast != 0 { under & fast } else { fast })
+    better_and_slower_from(&cores, &caches)
 }
 
 /// What `LARP_CORES` asks for (the module's text).
@@ -277,13 +309,62 @@ pub fn start() {
     boost_start();
 }
 
+/// Minimum non-frame logical processors required before isolating background
+/// workers (`dstorage` decompression and XMA audio decoding) away from
+/// [`bound_to`].
+const BG_MIN_CPUS: u32 = 4;
+
+fn background_mask_for(allowed: u64, wanted: u64, slower: u64, bg_free: bool) -> Option<usize> {
+    if bg_free || allowed == 0 || wanted == 0 || wanted == allowed {
+        return None;
+    }
+    let other = (allowed & !wanted) & slower;
+    (other.count_ones() >= BG_MIN_CPUS).then_some(other as usize)
+}
+
+/// Computes `(frame_mask, bg_mask)` from a single-group process affinity mask
+/// `allowed` and the optional single-group `(better, slower)` masks. Returns
+/// `(None, None)` when `allowed == 0`, when topology is multi-group/unknown
+/// (`topology == None`), or when `better` covers none or all of `allowed`.
+/// `bg_mask` is restricted to lower-`EfficiencyClass` cores (`slower`).
+fn select_masks(
+    allowed: u64,
+    topology: Option<(u64, u64)>,
+    bg_free: bool,
+) -> (Option<usize>, Option<usize>) {
+    let Some((better, slower)) = topology else {
+        return (None, None);
+    };
+    let wanted = better & allowed;
+    if allowed == 0 || wanted == 0 || wanted == allowed {
+        return (None, None);
+    }
+    let bg = background_mask_for(allowed, wanted, slower, bg_free);
+    (Some(wanted as usize), bg)
+}
+
+/// The processors for frame-critical threads (`0`) and background worker
+/// threads (`1`), computed once in [`Mode::Fast`] and [`Mode::Hybrid`].
+fn masks() -> (Option<usize>, Option<usize>) {
+    static MASKS: OnceLock<(Option<usize>, Option<usize>)> = OnceLock::new();
+    *MASKS.get_or_init(|| if matches!(mode(), Mode::Fast | Mode::Hybrid) { chosen() } else { (None, None) })
+}
+
 /// The processors the title's threads and the layer's frame threads are
 /// bound to (the module's text): in [`Mode::Fast`] and [`Mode::Hybrid`] the host's better cores
 /// within the process's processors, where they are fewer than those;
 /// otherwise none, and nothing is bound.
 fn bound_to() -> Option<usize> {
-    static BOUND: OnceLock<Option<usize>> = OnceLock::new();
-    *BOUND.get_or_init(|| matches!(mode(), Mode::Fast | Mode::Hybrid).then(chosen).flatten())
+    masks().0
+}
+
+/// The lower-efficiency non-frame processors (E-cores on hybrid CPUs) reserved
+/// for heavy background workers (`dstorage` decompression and XMA audio
+/// decoder workers) when at least [`BG_MIN_CPUS`] logical processors are available.
+/// Uniform-class multi-CCD CPUs leave this `None`. Opt out with
+/// `LARP_BG_CORES=free`.
+fn bg_bound_to() -> Option<usize> {
+    masks().1
 }
 
 /// The lower-efficiency processors used only by the Opus and DSP workers in
@@ -323,34 +404,39 @@ fn audio_bound_to() -> Option<usize> {
     })
 }
 
-fn chosen() -> Option<usize> {
+fn chosen() -> (Option<usize>, Option<usize>) {
     let process = host!("kernel32.dll", "GetCurrentProcess": extern "system" fn() -> *mut c_void)();
     let get = host!("kernel32.dll", "GetProcessAffinityMask": extern "system" fn(*mut c_void, *mut usize, *mut usize) -> i32);
     let (mut allowed, mut system) = (0usize, 0usize);
     if get(process, &mut allowed, &mut system) == 0 {
         tracing::warn!("thread placement: the host would not say the process's processors; nothing is bound");
-        return None;
+        return (None, None);
     }
-    let Some(better) = better() else {
+    let Some(topology) = better_and_slower() else {
         tracing::info!("thread placement: the host does not describe its cores in one group; nothing is bound");
-        return None;
+        return (None, None);
     };
-    // (Inside what the process was started with.)
-    let wanted = better & allowed as u64;
-    if wanted == 0 || wanted == allowed as u64 {
+    let bg_free = std::env::var("LARP_BG_CORES")
+        .ok()
+        .is_some_and(|v| v.trim().eq_ignore_ascii_case("free"));
+    let (Some(wanted), bg) = select_masks(allowed as u64, Some(topology), bg_free) else {
         tracing::info!(
             processors = listed(allowed as u64),
             "thread placement: the host's cores are all alike to the process; nothing is bound"
         );
-        return None;
-    }
+        return (None, None);
+    };
+    let bg_desc = bg.map_or_else(|| "free".to_string(), |m| listed(m as u64));
     tracing::info!(
-        bound = listed(wanted),
+        bound = listed(wanted as u64),
+        bg = bg_desc,
         free = listed(allowed as u64),
         "thread placement: the title's threads and the layer's frame threads are bound to the host's better cores \
-         as each starts; only in hybrid mode are Opus and DSP workers also bound, to lower-efficiency processors"
+         as each starts; background storage/XMA workers use bg when isolated (LARP_BG_CORES); only in \
+         hybrid mode are Opus and DSP workers also bound, to lower-efficiency processors; all other \
+         threads run on free"
     );
-    Some(wanted as usize)
+    (Some(wanted), bg)
 }
 
 /// Whose a bound thread is.
@@ -360,9 +446,10 @@ enum Side {
     Layer,
 }
 
-/// Threads bound so far: the title's, the layer's frame threads; and binds
-/// the host refused.
-static BOUND_THREADS: [AtomicU64; 3] = [const { AtomicU64::new(0) }; 3];
+/// Threads bound so far: `[0]` title threads, `[1]` layer frame threads,
+/// `[2]` frame binds refused, `[3]` background worker threads, `[4]`
+/// background binds refused.
+static BOUND_THREADS: [AtomicU64; 5] = [const { AtomicU64::new(0) }; 5];
 
 /// Binds `thread` to [`bound_to`]'s processors, if any.
 fn bind(thread: *mut c_void, side: Side) {
@@ -473,22 +560,49 @@ fn frame_thread() {
     bind(current_thread(), Side::Layer);
 }
 
+/// Logical processor count reserved for isolated background workers
+/// (`bg_bound_to`), if background core isolation is active.
+pub(crate) fn background_cpus() -> Option<usize> {
+    bg_bound_to().map(|mask| mask.count_ones() as usize)
+}
+
+/// Binds the calling background worker thread (storage decompression, XMA
+/// audio decoding) to the lower-`EfficiencyClass` non-frame cores (E-cores on
+/// hybrid CPUs) when isolated, keeping the primary frame cores exclusive to
+/// the title and GPU recording/submission threads.
+pub(crate) fn background_thread() {
+    let Some(mask) = bg_bound_to() else { return };
+    let set = host!("kernel32.dll", "SetThreadAffinityMask": extern "system" fn(*mut c_void, usize) -> usize);
+    if set(current_thread(), mask) == 0 {
+        if BOUND_THREADS[4].fetch_add(1, Relaxed) == 0 {
+            tracing::warn!(
+                error = %std::io::Error::last_os_error(),
+                "thread placement: the host refused to bind a background thread; it runs on the process mask"
+            );
+        }
+        return;
+    }
+    BOUND_THREADS[3].fetch_add(1, Relaxed);
+}
+
 /// The report's line, when threads were bound since the last one.
 #[cfg(feature = "diagnostics")]
 fn report() {
-    static SAID: Mutex<[u64; 3]> = Mutex::new([0; 3]);
-    let now: [u64; 3] = std::array::from_fn(|i| BOUND_THREADS[i].load(Relaxed));
+    static SAID: Mutex<[u64; 5]> = Mutex::new([0; 5]);
+    let now: [u64; 5] = std::array::from_fn(|i| BOUND_THREADS[i].load(Relaxed));
     let mut said = SAID.lock().unwrap_or_else(|e| e.into_inner());
     if *said == now {
         return;
     }
     *said = now;
     tracing::debug!(
-        "thread placement: bound to the better cores so far: {} title threads, {} of the layer's frame threads; \
-         {} binds refused",
+        "thread placement: bound to the better cores so far: {} title threads, {} of the layer's frame threads \
+         ({} refused); background pool: {} threads ({} refused)",
         now[0],
         now[1],
-        now[2]
+        now[2],
+        now[3],
+        now[4]
     );
 }
 
@@ -1101,5 +1215,132 @@ mod tests {
             assert_eq!(seen[0] & super::FTZ_DAZ, super::FTZ_DAZ, "mxcsr {:#x}", seen[0]);
         }
         super::host!("kernel32.dll", "CloseHandle": extern "system" fn(*mut std::ffi::c_void) -> i32)(thread);
+    }
+
+    #[test]
+    fn background_mask_isolates_hybrid_e_cores_but_skips_tiny_uniform_or_free() {
+        use super::background_mask_for;
+        let p_cores = 0x0000_ffffu64; // 0..15 (8P/16T)
+        let e_cores = 0x00ff_0000u64; // 16..23 (8E, lower EfficiencyClass)
+        assert_eq!(background_mask_for(p_cores | e_cores, p_cores, e_cores, false), Some(e_cores as usize));
+        assert_eq!(background_mask_for(p_cores | e_cores, p_cores, e_cores, true), None);
+
+        // Uniform-class dual-CCD (no lower EfficiencyClass cores -> slower == 0) stays unisolated.
+        let ccd0 = 0x0000_ffffu64;
+        let ccd1 = 0xffff_0000u64;
+        assert_eq!(background_mask_for(ccd0 | ccd1, ccd0, 0, false), None);
+
+        // Too few lower-efficiency cores (< 4) -> leave free.
+        let two_e = 0x0003_0000u64;
+        assert_eq!(background_mask_for(p_cores | two_e, p_cores, two_e, false), None);
+
+        // Homogeneous CPU (allowed == wanted) -> None.
+        assert_eq!(background_mask_for(p_cores, p_cores, 0, false), None);
+    }
+
+    #[test]
+    fn uniform_class_two_l3_topology_leaves_background_unisolated_by_default() {
+        use super::{better_and_slower_from, select_masks};
+        // Symmetric dual-CCD CPU (e.g., 16C/32T with identical EfficiencyClass = 0
+        // and two equal 32 MiB L3 domains: CCD0 = 0..15, CCD1 = 16..31).
+        let cores: Vec<(u8, u64)> = (0..16).map(|c| (0u8, 0b11u64 << (c * 2))).collect();
+        let ccd0 = 0x0000_ffffu64;
+        let ccd1 = 0xffff_0000u64;
+        let allowed = ccd0 | ccd1;
+        let topo = better_and_slower_from(&cores, &[(32, ccd0), (32, ccd1)]);
+        assert_eq!(topo, Some((ccd0, 0)));
+        assert_eq!(select_masks(allowed, topo, false), (Some(ccd0 as usize), None));
+
+        // Asymmetric L3 dual-CCD X3D (uniform EfficiencyClass = 0, 96 MiB on CCD1, 32 MiB on CCD0).
+        let topo_x3d = better_and_slower_from(&cores, &[(32, ccd0), (96, ccd1)]);
+        assert_eq!(topo_x3d, Some((ccd1, 0)));
+        assert_eq!(select_masks(allowed, topo_x3d, false), (Some(ccd1 as usize), None));
+
+        // Hybrid Intel topology (8P/16T EfficiencyClass = 1 + 8E EfficiencyClass = 0):
+        // P-cores become frame mask and E-cores become background mask.
+        let mut hybrid: Vec<(u8, u64)> = (0..8).map(|c| (1u8, 0b11u64 << (c * 2))).collect();
+        hybrid.extend((16..24).map(|lp| (0u8, 1u64 << lp)));
+        let p_cores = 0x0000_ffffu64;
+        let e_cores = 0x00ff_0000u64;
+        let topo_hybrid = better_and_slower_from(&hybrid, &[(30, p_cores | e_cores)]);
+        assert_eq!(topo_hybrid, Some((p_cores, e_cores)));
+        assert_eq!(
+            select_masks(p_cores | e_cores, topo_hybrid, false),
+            (Some(p_cores as usize), Some(e_cores as usize))
+        );
+        assert_eq!(
+            select_masks(p_cores | e_cores, topo_hybrid, true),
+            (Some(p_cores as usize), None)
+        );
+
+        // 4P/8T + 8E mobile hybrid (EfficiencyClass = 1 on 0..7, EfficiencyClass = 0 on 8..15):
+        // isolates all 8 E-cores onto the background mask and respects `LARP_BG_CORES=free`.
+        let mut hybrid_4p8e: Vec<(u8, u64)> = (0..4).map(|c| (1u8, 0b11u64 << (c * 2))).collect();
+        hybrid_4p8e.extend((8..16).map(|lp| (0u8, 1u64 << lp)));
+        let p4 = 0x00ffu64;
+        let e8 = 0xff00u64;
+        let topo_4p8e = better_and_slower_from(&hybrid_4p8e, &[(18, p4 | e8)]);
+        assert_eq!(topo_4p8e, Some((p4, e8)));
+        assert_eq!(
+            select_masks(p4 | e8, topo_4p8e, false),
+            (Some(p4 as usize), Some(e8 as usize))
+        );
+        assert_eq!(
+            select_masks(p4 | e8, topo_4p8e, true),
+            (Some(p4 as usize), None)
+        );
+    }
+
+    #[test]
+    fn multi_group_and_empty_mask_topologies_fall_back_without_binding() {
+        use super::{NoCores, background_mask_for, parse_classed_cores, select_masks};
+        let make_core_entry = |efficiency: u8, group_count: u16, group: u16, mask: u64| -> Vec<u8> {
+            let mut entry = vec![0u8; 48];
+            entry[9] = efficiency;
+            entry[30..32].copy_from_slice(&group_count.to_le_bytes());
+            entry[32..40].copy_from_slice(&mask.to_le_bytes());
+            entry[40..42].copy_from_slice(&group.to_le_bytes());
+            entry
+        };
+
+        // Single-group (group 0) parses cleanly.
+        let single_group = vec![
+            make_core_entry(1, 1, 0, 0x0003),
+            make_core_entry(0, 1, 0, 0x0004),
+        ];
+        assert_eq!(parse_classed_cores(&single_group).ok(), Some(vec![(1, 0x0003), (0, 0x0004)]));
+
+        // Any core in processor group > 0 or spanning multiple groups returns NoCores::Groups,
+        // causing better_and_slower() -> None and select_masks() -> (None, None).
+        let multi_group = vec![
+            make_core_entry(1, 1, 0, 0x0003),
+            make_core_entry(1, 1, 1, 0x0003),
+        ];
+        assert!(matches!(parse_classed_cores(&multi_group), Err(NoCores::Groups)));
+        let multi_group_count = vec![make_core_entry(1, 2, 0, 0x0003)];
+        assert!(matches!(parse_classed_cores(&multi_group_count), Err(NoCores::Groups)));
+        assert_eq!(select_masks(0xffff_ffff, None, false), (None, None));
+
+        // Empty allowed mask or disjoint allowed/better mask falls back cleanly to (None, None).
+        assert_eq!(select_masks(0, Some((0x0000_ffff, 0x00ff_0000)), false), (None, None));
+        assert_eq!(select_masks(0x0000_ffff, Some((0xffff_0000, 0x00ff_0000)), false), (None, None));
+        assert_eq!(background_mask_for(0, 0, 0, false), None);
+    }
+
+    #[test]
+    fn six_p_cores_with_four_e_cores_keep_frames_on_p_and_background_on_e() {
+        use super::{better_and_slower_from, select_masks};
+        // 6P/12T + 4E (an i5-12600K): P-cores are processors 0..11 in pairs
+        // (EfficiencyClass 1), E-cores 12..15 (EfficiencyClass 0), one L3 over all.
+        let mut cores: Vec<(u8, u64)> = (0..6).map(|c| (1u8, 0b11u64 << (c * 2))).collect();
+        cores.extend((12..16).map(|lp| (0u8, 1u64 << lp)));
+        let (p, e) = (0x0fffu64, 0xf000u64);
+        let topology = better_and_slower_from(&cores, &[(20 << 20, p | e)]);
+        assert_eq!(topology, Some((p, e)));
+        // Four E-cores are exactly the least that is isolated.
+        assert_eq!(select_masks(p | e, topology, false), (Some(p as usize), Some(e as usize)));
+        assert_eq!(select_masks(p | e, topology, true), (Some(p as usize), None));
+        // Started on the P-cores alone, the cores are all alike: nothing is bound.
+        assert_eq!(select_masks(p, topology, false), (None, None));
     }
 }
