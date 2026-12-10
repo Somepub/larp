@@ -24,8 +24,8 @@ driving fast, not as frame time.
 These are merged in upstream `main` and were missing from this line. For
 all but #4477 and #2100 the files they change were the same here as upstream
 before the change, so the result is upstream's file. #4477 and #2100 were
-merged by hand beside this line's own code. None has been built or run on
-this branch.
+merged by hand beside this line's own code. All of it type-checks on a Linux harness with the Windows crates stubbed;
+none has been linked or run.
 
 | Change | What it does | Switch |
 |---|---|---|
@@ -34,6 +34,7 @@ this branch.
 | #4477 | The title's fence wait spins 64 times and then sleeps on the value, instead of spinning for as long as it waits | `LARP_OPT_FENCE_WAIT=0` |
 | #2100 | mimalloc is the binary's allocator, so the recording threads stop queueing on the system heap's lock | none (build without the commit to compare) |
 | #1716 | Texture tiling and detiling by whole macro-tiles | none |
+| #4434 | A compile worker passes over a pipeline whose shader another worker is compiling, so the driver compiles it once (hand-ported to this line's queue) | none |
 
 #1716 is the one measured here, with `detile_bench` on a 2-core cloud VM
 (Xeon, 2.1 GHz), median microseconds a pass, before and after:
@@ -81,6 +82,18 @@ turns a time window of them into one row.
 | E | `LARP_SUBRENDER_WORKERS=6` | eight recording threads on six P-cores, or six |
 | F | `LARP_PRELOAD_THREADS=medium` | eight compile workers instead of twelve while playing |
 | G | `LARP_OPT_FENCE_WAIT=0` | the title's own spinning fence wait: does the sleeping one cost latency or gain frame time |
+
+## One profiling run
+
+After the comparisons, one run with the built-in sampler on gives what the
+next round of work needs: where the CPU time goes on this CPU, by thread and
+function, and what the frame's threads wait on.
+
+- `LARP_REA_PROFILE=<file>`: samples of the title, the layer and the driver by thread, and the wait chains of the frame's threads.
+- `LARP_PHASE_LOG=<file>`: the time of each of the title's phases in a frame.
+
+Both cost frame time while on, so do not compare this run's frame times with
+the others. Two minutes on the same route is enough.
 
 Keep a change only if the 95th and 99th percentile frame times fall on
 repeated runs without new stutter, audio dropouts or late textures.
