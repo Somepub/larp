@@ -24,8 +24,11 @@ driving fast, not as frame time.
 These are merged in upstream `main` and were missing from this line. For
 all but #4477 and #2100 the files they change were the same here as upstream
 before the change, so the result is upstream's file. #4477 and #2100 were
-merged by hand beside this line's own code. All of it type-checks on a Linux harness with the Windows crates stubbed;
-none has been linked or run.
+merged by hand beside this line's own code. All of it type-checks on a Linux harness with the Windows crates stubbed,
+and the unit tests that need no Windows call pass there (`larp-gpu` 237,
+`larp-hle` 189, among them the two-decoder XMA comparison, the placement
+and storage-worker plans, the lock-free lookups and the pipeline queue).
+None of it has run on Windows or in the game.
 
 | Change | What it does | Switch |
 |---|---|---|
