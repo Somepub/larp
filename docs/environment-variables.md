@@ -91,6 +91,7 @@ The bundled `series-s.cmd` / `series-x.cmd` launchers clear inherited `LARP_*` v
 ### Mods, AMD Workarounds, Performance & Diagnostics
 | Variable | Values | Default | Description |
 |---|---|---|---|
+| `LARP_CORES` | `fast`, `hybrid`, `title`, `spread`, `free` | `fast` | Thread placement. `hybrid` keeps title/frame threads on the faster cores and binds the two Opus workers plus asynchronous DSP worker to lower-efficiency cores when at least two are available; other modes leave those audio workers to the Windows scheduler. This is an opt-in experiment; compare `hybrid` with `fast` on the same route. |
 | `LARP_GAME_DIR` | `<folder>` | unset | The user's dump of the title. An empty value is as unset. |
 | `LARP_CACHE_DIR` | `<folder>` | unset (`%LOCALAPPDATA%\larp\cache`) | Root for all derived data (translated shaders, pipeline cache, images). An empty value is as unset; the launchers set it next to `larp.exe`. |
 | `LARP_DATA_DIR` | `<folder>` | unset (`%LOCALAPPDATA%\larp\data`) | Root for persistent local storage — what titles write and must keep (saves, settings), kept separate from the cache, which may be deleted at any time. An empty value is as unset; the launchers set it next to `larp.exe`. |

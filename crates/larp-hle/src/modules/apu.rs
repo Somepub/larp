@@ -72,6 +72,7 @@ fn opus_pool() -> &'static [Arc<WorkerQueue>; 2] {
 
 fn opus_worker(q: Arc<WorkerQueue>) {
     super::placement::console_float_mode();
+    super::placement::audio_thread();
     loop {
         let job = {
             let mut jobs = q.jobs.lock().unwrap_or_else(|e| e.into_inner());

@@ -40,6 +40,10 @@
 //!   is not a Windows thread: it takes its creator's mask (Linux), which is
 //!   all of the process's processors unless a bound thread created it. A host
 //!   whose cores are all alike to the process binds nothing.
+//! - `hybrid`: like `fast`, but the two Opus workers and asynchronous DSP
+//!   worker are also bound to lower-efficiency-class processors when at least
+//!   two are available to the process. This is an opt-in scheduling experiment
+//!   for hybrid CPUs; `fast` leaves those audio workers unbound.
 //! - `title`: the process is not bound, and a mask of console processors is
 //!   translated: each console processor is one host core, taken in the
 //!   host's order, and the thread may run on every hardware thread of the
@@ -233,6 +237,7 @@ fn better() -> Option<u64> {
 #[derive(Clone, Copy, PartialEq)]
 enum Mode {
     Fast,
+    Hybrid,
     Title,
     Spread,
     Free,
@@ -243,12 +248,13 @@ fn mode() -> Mode {
     static MODE: OnceLock<Mode> = OnceLock::new();
     *MODE.get_or_init(|| {
         let mode = match std::env::var("LARP_CORES").as_deref().map(str::trim) {
+            Ok("hybrid") => Mode::Hybrid,
             Ok("title") => Mode::Title,
             Ok("spread") => Mode::Spread,
             Ok("free") => Mode::Free,
             Ok("fast") | Err(_) => Mode::Fast,
             Ok(other) => {
-                tracing::warn!("thread placement: LARP_CORES={other} is none of fast, title, spread and free; fast is used");
+                tracing::warn!("thread placement: LARP_CORES={other} is none of fast, hybrid, title, spread and free; fast is used");
                 Mode::Fast
             }
         };
@@ -259,7 +265,7 @@ fn mode() -> Mode {
     })
 }
 
-/// Reads the mode and, in [`Mode::Fast`], which processors threads are
+/// Reads the mode and, in [`Mode::Fast`] or [`Mode::Hybrid`], which processors threads are
 /// bound to, and has the layer's frame threads bound as they start. Called
 /// once, before any title code runs.
 pub fn start() {
@@ -272,12 +278,49 @@ pub fn start() {
 }
 
 /// The processors the title's threads and the layer's frame threads are
-/// bound to (the module's text): in [`Mode::Fast`] the host's better cores
+/// bound to (the module's text): in [`Mode::Fast`] and [`Mode::Hybrid`] the host's better cores
 /// within the process's processors, where they are fewer than those;
 /// otherwise none, and nothing is bound.
 fn bound_to() -> Option<usize> {
     static BOUND: OnceLock<Option<usize>> = OnceLock::new();
-    *BOUND.get_or_init(|| if mode() == Mode::Fast { chosen() } else { None })
+    *BOUND.get_or_init(|| matches!(mode(), Mode::Fast | Mode::Hybrid).then(chosen).flatten())
+}
+
+/// The lower-efficiency processors used only by the Opus and DSP workers in
+/// [`Mode::Hybrid`]. Other modes leave those workers on the process mask.
+fn audio_bound_to() -> Option<usize> {
+    static BOUND: OnceLock<Option<usize>> = OnceLock::new();
+    *BOUND.get_or_init(|| {
+        if mode() != Mode::Hybrid {
+            return None;
+        }
+        let process = host!("kernel32.dll", "GetCurrentProcess": extern "system" fn() -> *mut c_void)();
+        let get = host!("kernel32.dll", "GetProcessAffinityMask": extern "system" fn(*mut c_void, *mut usize, *mut usize) -> i32);
+        let (mut allowed, mut system) = (0usize, 0usize);
+        if get(process, &mut allowed, &mut system) == 0 {
+            tracing::warn!("thread placement: the host would not say the process's processors; audio workers are not bound");
+            return None;
+        }
+        let Ok(cores) = classed_cores() else {
+            tracing::info!("thread placement: the host does not describe lower-efficiency cores in one group; audio workers are not bound");
+            return None;
+        };
+        let Some(fastest) = cores.iter().map(|core| core.0).max() else { return None };
+        let wanted = cores
+            .iter()
+            .filter(|core| core.0 < fastest)
+            .fold(0u64, |all, core| all | core.1)
+            & allowed as u64;
+        if wanted.count_ones() < 2 {
+            tracing::info!("thread placement: hybrid audio mode found fewer than two lower-efficiency processors in the process; audio workers are not bound");
+            return None;
+        }
+        tracing::info!(
+            bound = listed(wanted),
+            "thread placement: Opus and DSP workers will use the lower-efficiency processors (LARP_CORES=hybrid)"
+        );
+        Some(wanted as usize)
+    })
 }
 
 fn chosen() -> Option<usize> {
@@ -305,8 +348,7 @@ fn chosen() -> Option<usize> {
         bound = listed(wanted),
         free = listed(allowed as u64),
         "thread placement: the title's threads and the layer's frame threads are bound to the host's better cores \
-         as each starts; every other thread (pipeline compiles, the layer's writers, storage and XMA, the host \
-         libraries' threads) runs on all of the process's processors"
+         as each starts; only in hybrid mode are Opus and DSP workers also bound, to lower-efficiency processors"
     );
     Some(wanted as usize)
 }
@@ -340,6 +382,23 @@ fn bind(thread: *mut c_void, side: Side) {
 
 fn current_thread() -> *mut c_void {
     host!("kernel32.dll", "GetCurrentThread": extern "system" fn() -> *mut c_void)()
+}
+
+/// Binds the calling Opus or DSP worker to lower-efficiency processors only
+/// when `LARP_CORES=hybrid`; the default `fast` mode leaves audio placement to
+/// the Windows scheduler.
+pub fn audio_thread() {
+    let Some(mask) = audio_bound_to() else { return };
+    let set = host!("kernel32.dll", "SetThreadAffinityMask": extern "system" fn(*mut c_void, usize) -> usize);
+    if set(current_thread(), mask) == 0 {
+        static REFUSED: std::sync::Once = std::sync::Once::new();
+        REFUSED.call_once(|| {
+            tracing::warn!(
+                error = %std::io::Error::last_os_error(),
+                "thread placement: the host refused to bind an audio worker; it runs on all of the process's processors"
+            );
+        });
+    }
 }
 
 /// Binds the calling thread, one that runs title code, where the title's
