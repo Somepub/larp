@@ -19,6 +19,37 @@ CPU this applies to. The storage workers lose the most: two E-core workers
 decompress less than four unbound ones, which shows as later textures while
 driving fast, not as frame time.
 
+## Upstream performance work brought over
+
+These are merged in upstream `main` and were missing from this line. For
+all but #4477 and #2100 the files they change were the same here as upstream
+before the change, so the result is upstream's file. #4477 and #2100 were
+merged by hand beside this line's own code. None has been built or run on
+this branch.
+
+| Change | What it does | Switch |
+|---|---|---|
+| #1526, #1537, #1566 | The region, buffer-object and final-range lookups every draw makes read without taking a lock | none |
+| #2338, #2226, #2159, #2158, frame interval | Per-frame scratch vectors are reused instead of allocated | none |
+| #4477 | The title's fence wait spins 64 times and then sleeps on the value, instead of spinning for as long as it waits | `LARP_OPT_FENCE_WAIT=0` |
+| #2100 | mimalloc is the binary's allocator, so the recording threads stop queueing on the system heap's lock | none (build without the commit to compare) |
+| #1716 | Texture tiling and detiling by whole macro-tiles | none |
+
+#1716 is the one measured here, with `detile_bench` on a 2-core cloud VM
+(Xeon, 2.1 GHz), median microseconds a pass, before and after:
+
+| Case | Detile | Tile |
+|---|---|---|
+| 4K BC7 mip 0 | 2371 to 1649 | 2881 to 1493 |
+| 4K BC1 mip 0 | 1127 to 822 | 1349 to 745 |
+| 2K RGBA8 mip 0 | 2145 to 1738 | 3047 to 1719 |
+| 2K RGBA8, all 12 mips | 3298 to 2495 | 4832 to 2585 |
+| 1K BC7 4 KB mip 0 | 79 to 86 | 134 to 54 |
+
+Fewer spinning or lock-waiting threads matters most on this CPU: ten or so
+hot title threads share six P-cores, and a thread that spins takes half a
+core from the one beside it.
+
 ## Check that it took effect
 
 In `play.log` (or the launcher's log), near the start, three lines and their fields:
@@ -49,6 +80,7 @@ turns a time window of them into one row.
 | D | `LARP_CORES=hybrid` | Opus and DSP workers on the E-cores as well |
 | E | `LARP_SUBRENDER_WORKERS=6` | eight recording threads on six P-cores, or six |
 | F | `LARP_PRELOAD_THREADS=medium` | eight compile workers instead of twelve while playing |
+| G | `LARP_OPT_FENCE_WAIT=0` | the title's own spinning fence wait: does the sleeping one cost latency or gain frame time |
 
 Keep a change only if the 95th and 99th percentile frame times fall on
 repeated runs without new stutter, audio dropouts or late textures.
