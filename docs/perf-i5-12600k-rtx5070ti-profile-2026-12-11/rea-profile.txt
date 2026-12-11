@@ -1,0 +1,1246 @@
+=== REA_PROFILE_SUMMARY ticks=13226 ===
+BASES game=0x7ffe97480000..0x7ffea24ed000 larp=0x7ff73e600000..0x7ff74182e000
+MEM avail_phys_mb=8010 avail_page_mb=3850 ws_mb=7623 priv_mb=22196 pf_total=23816668
+FRAMES n=11096 mean=37.77ms min=19.55ms med=35.20ms p95=47.70ms p99=53.70ms max=1740.73ms avg_draws=4309 >100ms=7 >150ms=6 >500ms=2
+
+=== THREADS (sorted by CPU cycles) ===
+T37072  cyc_pct= 4.76% act= 34.4% (4544/13226) prio=12 start=LARP+0x6dec20              name=""
+T15520  cyc_pct= 4.46% act= 18.8% (2488/13226) prio=12 start=LARP+0x6dec20              name=""
+T30260  cyc_pct= 4.18% act= 20.1% (2661/13226) prio=12 start=LARP+0x6dec20              name=""
+T28384  cyc_pct= 4.17% act= 17.8% (2356/13226) prio=14 start=LARP+0x6dec20              name=""
+T11680  cyc_pct= 3.92% act= 16.4% (2170/13226) prio=14 start=LARP+0x6dec20              name=""
+T35120  cyc_pct= 3.92% act= 17.6% (2326/13226) prio=12 start=LARP+0x6dec20              name=""
+T34232  cyc_pct= 3.86% act= 15.7% (2073/13226) prio=14 start=LARP+0x6dec20              name=""
+T33980  cyc_pct= 3.82% act= 14.4% (1905/13226) prio=14 start=LARP+0x6dec20              name=""
+T4088   cyc_pct= 3.73% act= 15.2% (2007/13226) prio=14 start=LARP+0x6dec20              name=""
+T3764   cyc_pct= 3.73% act= 14.5% (1920/13226) prio=12 start=LARP+0x6dec20              name=""
+T31800  cyc_pct= 3.72% act= 15.1% (1997/13226) prio=14 start=LARP+0x6dec20              name=""
+T28284  cyc_pct= 3.62% act= 13.3% (1757/13226) prio=14 start=LARP+0x6dec20              name=""
+T5696   cyc_pct= 3.54% act= 11.4% (1502/13226) prio=12 start=LARP+0x6dec20              name=""
+T31804  cyc_pct= 3.37% act= 16.1% (2123/13226) prio=15 start=LARP+0x6dec20              name=""
+T30372  cyc_pct= 3.32% act= 10.4% (1379/13226) prio=12 start=LARP+0x6dec20              name=""
+T37924  cyc_pct= 3.15% act=  7.8% (1028/13226) prio=11 start=LARP+0x6dec20              name=""
+T32896  cyc_pct= 3.00% act= 11.9% (1572/13226) prio=12 start=LARP+0x6dec20              name=""
+T34156  cyc_pct= 2.64% act=  8.0% (1062/13226) prio=12 start=LARP+0x6dec20              name=""
+T10064  cyc_pct= 2.60% act= 10.3% (1364/13226) prio=12 start=LARP+0x6dec20              name=""
+T34420  cyc_pct= 2.37% act= 16.1% (2125/13226) prio=14 start=LARP+0x6dec20              name=""
+T29612  cyc_pct= 2.09% act=  8.5% (1130/13226) prio=11 start=LARP+0x6dec20              name=""
+T20592  cyc_pct= 2.08% act=  8.0% (1063/13226) prio=12 start=LARP+0x6dec20              name=""
+T14872  cyc_pct= 1.74% act=  6.2% (816/13226) prio=12 start=LARP+0x6dec20              name=""
+T14896  cyc_pct= 1.68% act=  7.5% (993/13226) prio=12 start=LARP+0x6dec20              name=""
+T12656  cyc_pct= 1.38% act=  9.6% (1275/13225) prio=12 start=LARP+0xacc5a0              name="larp-dsp"
+T24716  cyc_pct= 1.37% act=  8.6% (1137/13226) prio=12 start=LARP+0xacc5a0              name="larp-opus-0"
+T5688   cyc_pct= 1.31% act=  6.9% (908/13226) prio=12 start=LARP+0xacc5a0              name="larp-opus-1"
+T34660  cyc_pct= 1.09% act= 10.2% (1353/13226) prio=5  start=D3D12Core.dll+0x2cd310     name="D3D Background Thread 6"
+T9992   cyc_pct= 1.06% act=  7.8% (1038/13226) prio=11 start=LARP+0xacc5a0              name="dstorage 1"
+T37064  cyc_pct= 0.98% act=  7.5% (987/13226) prio=11 start=LARP+0xacc5a0              name="dstorage 0"
+T35952  cyc_pct= 0.90% act=  7.9% (1049/13226) prio=5  start=D3D12Core.dll+0x2cd310     name="D3D Background Thread 1"
+T27504  cyc_pct= 0.89% act=  8.2% (1078/13226) prio=5  start=D3D12Core.dll+0x2cd310     name="D3D Background Thread 7"
+T33776  cyc_pct= 0.88% act=  9.8% (1291/13226) prio=11 start=LARP+0x6dec20              name=""
+T10448  cyc_pct= 0.87% act=  3.7% (494/13226) prio=12 start=LARP+0xacc5a0              name="larp-land"
+T33492  cyc_pct= 0.82% act=  7.1% (944/13226) prio=5  start=D3D12Core.dll+0x2cd310     name="D3D Background Thread 3"
+T12720  cyc_pct= 0.70% act=  9.6% (1265/13226) prio=10 start=LARP+0x6dec20              name=""
+T20588  cyc_pct= 0.65% act=  6.7% (887/13226) prio=5  start=D3D12Core.dll+0x2cd310     name="D3D Background Thread 0"
+T28320  cyc_pct= 0.60% act=  5.3% (697/13226) prio=5  start=D3D12Core.dll+0x2cd310     name="D3D Background Thread 4"
+T4692   cyc_pct= 0.58% act=  3.2% (417/13226) prio=13 start=LARP+0xacc5a0              name="larp XMA decoder 1"
+T30868  cyc_pct= 0.58% act=  3.1% (406/13226) prio=13 start=LARP+0xacc5a0              name="larp XMA decoder 0"
+T23676  cyc_pct= 0.55% act=  3.0% (393/13226) prio=12 start=LARP+0xacc5a0              name="larp-relay"
+T37164  cyc_pct= 0.53% act=  3.2% (427/13226) prio=12 start=LARP+0xacc5a0              name=""
+T25768  cyc_pct= 0.46% act=  4.4% (577/13226) prio=15 start=LARP+0xacc5a0              name="title-main"
+T24748  cyc_pct= 0.43% act=  2.5% (334/13226) prio=10 start=LARP+0x6dec20              name=""
+T28764  cyc_pct= 0.42% act=  2.0% (262/13226) prio=13 start=LARP+0xacc5a0              name="larp-heap-ahead"
+T29792  cyc_pct= 0.39% act=  3.4% (453/13226) prio=5  start=D3D12Core.dll+0x2cd310     name="D3D Background Thread 2"
+T29156  cyc_pct= 0.38% act=  9.5% (1251/13226) prio=5  start=LARP+0x6dec20              name=""
+T27656  cyc_pct= 0.36% act=  1.7% (231/13226) prio=10 start=LARP+0x6dec20              name=""
+T3984   cyc_pct= 0.26% act=  3.0% (393/13226) prio=12 start=LARP+0xacc5a0              name=""
+T25912  cyc_pct= 0.26% act=  1.5% (197/13226) prio=13 start=LARP+0x6dec20              name=""
+T37232  cyc_pct= 0.22% act=  3.3% (439/13226) prio=5  start=LARP+0x6dec20              name=""
+T33780  cyc_pct= 0.21% act=  0.2% (27/13226) prio=15 start=LARP+0x6dec20              name=""
+T3708   cyc_pct= 0.16% act=  1.0% (138/13226) prio=5  start=D3D12Core.dll+0x2cd310     name="D3D Background Thread 5"
+T7320   cyc_pct= 0.16% act=  2.6% (349/13226) prio=5  start=LARP+0x6dec20              name=""
+T32632  cyc_pct= 0.14% act=  2.4% (318/13226) prio=5  start=LARP+0x6dec20              name=""
+T3020   cyc_pct= 0.13% act=  1.0% (134/13226) prio=5  start=nvwgf2umx.dll+0xfd733c     name=""
+T31732  cyc_pct= 0.09% act=  0.2% (23/13226) prio=15 start=dinput8.dll+0xe0b0         name=""
+T37076  cyc_pct= 0.07% act=  0.3% (43/13226) prio=12 start=LARP+0xacc5a0              name="larp-card-clock-graphics"
+T12824  cyc_pct= 0.07% act=  0.8% (108/13226) prio=5  start=LARP+0x6dec20              name=""
+T36500  cyc_pct= 0.04% act=  0.4% (52/13226) prio=11 start=LARP+0x6dec20              name=""
+T26036  cyc_pct= 0.04% act=  0.1% (12/13226) prio=15 start=LARP+0x6dec20              name=""
+T10704  cyc_pct= 0.04% act=  0.0% (6/13226) prio=12 start=LARP+0xacc5a0              name="larp-late-wait"
+T38236  cyc_pct= 0.04% act=  0.1% (15/13226) prio=12 start=LARP+0xacc5a0              name="larp-reaper"
+T34356  cyc_pct= 0.03% act=  0.1% (9/13226) prio=12 start=LARP+0xacc5a0              name=""
+T26760  cyc_pct= 0.03% act=  0.0% (6/13226) prio=5  start=nvwgf2umx.dll+0xfd733c     name=""
+T38836  cyc_pct= 0.03% act=  0.1% (16/13226) prio=10 start=LARP+0x6dec20              name=""
+T38360  cyc_pct= 0.02% act=  0.1% (19/13226) prio=10 start=LARP+0x6dec20              name=""
+T4512   cyc_pct= 0.02% act=  0.0% (1/13226) prio=14 start=LARP+0x6dec20              name=""
+T26860  cyc_pct= 0.01% act=  0.2% (31/13226) prio=13 start=LARP+0x6dec20              name=""
+T33704  cyc_pct= 0.01% act=  0.0% (1/13226) prio=12 start=nvwgf2umx.dll+0xfd733c     name=""
+T24028  cyc_pct= 0.01% act=  6.0% (799/13226) prio=12 start=uiautomationcore.dll+0x162f60 name=""
+T21432  cyc_pct= 0.01% act=  0.0% (1/13226) prio=14 start=LARP+0xacc5a0              name="larp-rawinput"
+T36252  cyc_pct= 0.01% act=  0.0% (1/13226) prio=11 start=LARP+0x6dec20              name=""
+T27272  cyc_pct= 0.01% act=  0.9% (115/13226) prio=12 start=LARP+0xacc5a0              name="larp-caption"
+T8256   cyc_pct= 0.01% act=  0.0% (0/13226) prio=12 start=nvcuda64.dll+0x5dd1b4      name=""
+T19660  cyc_pct= 0.01% act=  0.0% (0/13226) prio=12 start=LARP+0xacc5a0              name="larp-stall"
+T24440  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=LARP+0xacc5a0              name=""
+T14084  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=SDL3.dll+0x1bb62c          name="SDL_joystick"
+T35444  cyc_pct= 0.00% act=  0.0% (0/13226) prio=11 start=LARP+0xacc5a0              name="larp-pipeline-blobs"
+T14184  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=ucrtbase.dll+0x2cd00       name=""
+T27600  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=LARP+0xacc5a0              name="larp-pipelines-progress"
+T9916   cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=nvwgf2umx.dll+0xfd733c     name=""
+T11096  cyc_pct= 0.00% act=  0.0% (0/13226) prio=11 start=LARP+0x6dec20              name=""
+T2648   cyc_pct= 0.00% act=  0.0% (2/13226) prio=12 start=LARP+0xacc5a0              name=""
+T33208  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=LARP+0xacc5a0              name="larp-card-clock-compute"
+T23200  cyc_pct= 0.00% act=  0.0% (0/13226) prio=10 start=ntdll.dll+0x24990          name=""
+T1912   cyc_pct= 0.00% act=  0.0% (0/13226) prio=10 start=ntdll.dll+0x24990          name=""
+T10032  cyc_pct= 0.00% act=  0.0% (0/13226) prio=10 start=ntdll.dll+0x24990          name=""
+T3712   cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=LARP+0xacc5a0              name="larp-watchdog-feed"
+T38280  cyc_pct= 0.00% act=  0.0% (0/13226) prio=15 start=LARP+0x6dec20              name=""
+T12704  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=inputhost.dll+0x3bd20      name=""
+T27228  cyc_pct= 0.00% act=  0.0% (0/13226) prio=11 start=LARP+0xacc5a0              name="larp-pipelines-2"
+T38132  cyc_pct= 0.00% act=  0.0% (0/13226) prio=10 start=ntdll.dll+0x24990          name=""
+T33128  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=nvwgf2umx.dll+0xfd733c     name=""
+T13476  cyc_pct= 0.00% act=  0.0% (0/13226) prio=10 start=ntdll.dll+0x24990          name=""
+T21832  cyc_pct= 0.00% act=  0.0% (0/13226) prio=10 start=ntdll.dll+0x24990          name=""
+T24300  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=nvwgf2umx.dll+0xfd733c     name=""
+T15956  cyc_pct= 0.00% act=  0.0% (0/13226) prio=11 start=LARP+0x6dec20              name=""
+T28104  cyc_pct= 0.00% act=  0.0% (0/13226) prio=11 start=LARP+0xacc5a0              name="larp-pipelines-7"
+T16876  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=nvwgf2umx.dll+0xfd733c     name=""
+T5428   cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=LARP+0xacc5a0              name="dstorage store"
+T28020  cyc_pct= 0.00% act=  0.0% (0/13226) prio=10 start=NvMessageBus.dll+0x251510  name=""
+T11580  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=LARP+0xacc5a0              name=""
+T24352  cyc_pct= 0.00% act=  0.0% (0/13226) prio=11 start=LARP+0xacc5a0              name="larp-pipelines-11"
+T2892   cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=nvwgf2umx.dll+0xfd733c     name=""
+T13660  cyc_pct= 0.00% act=  0.0% (0/13226) prio=15 start=LARP+0x6dec20              name=""
+T20204  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=SDL3.dll+0x1bb62c          name="DeviceHotplugThread"
+T32844  cyc_pct= 0.00% act=  0.0% (0/13226) prio=5  start=LARP+0x6dec20              name=""
+T26124  cyc_pct= 0.00% act=  0.0% (0/13226) prio=11 start=LARP+0xacc5a0              name="larp-pipelines-1"
+T33656  cyc_pct= 0.00% act=  0.0% (0/13226) prio=11 start=LARP+0x6dec20              name=""
+T14656  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=nvcuda64.dll+0x5dd1b4      name=""
+T18628  cyc_pct= 0.00% act=  0.0% (0/13226) prio=11 start=LARP+0x6dec20              name=""
+T5668   cyc_pct= 0.00% act=  0.0% (0/13226) prio=11 start=LARP+0xacc5a0              name="larp-pipelines-0"
+T14692  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=LARP+0x6dec20              name=""
+T12692  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=NvTelemetryAPI64.dll+0x153720 name=""
+T7252   cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=NvMessageBus.dll+0x251510  name=""
+T36428  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=LARP+0x6dec20              name=""
+T38148  cyc_pct= 0.00% act=  0.0% (0/13226) prio=10 start=LARP+0x6dec20              name=""
+T34440  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=LARP+0xb4b3bc              name="main"
+T34576  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=nvwgf2umx.dll+0xfd733c     name=""
+T27560  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=LARP+0xacc5a0              name="larp-textures"
+T21520  cyc_pct= 0.00% act=  0.0% (0/13226) prio=11 start=LARP+0xacc5a0              name="larp-pipelines-3"
+T34920  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=LARP+0x6dec20              name=""
+T19080  cyc_pct= 0.00% act=  0.0% (0/13226) prio=11 start=LARP+0xacc5a0              name="larp-pipelines-9"
+T31248  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=LARP+0x6dec20              name=""
+T12376  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=LARP+0x6dec20              name=""
+T31940  cyc_pct= 0.00% act=  0.0% (0/13226) prio=11 start=LARP+0xacc5a0              name="larp-pipelines-10"
+T26152  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=nvdiagclt64.dll+0xa8c60    name=""
+T4916   cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=nvdiagclt64.dll+0xa8c60    name=""
+T21716  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=LARP+0xacc5a0              name="larp-card-clock-compute-held"
+T38592  cyc_pct= 0.00% act=  0.0% (0/13226) prio=11 start=LARP+0xacc5a0              name="larp-pipelines-8"
+T23780  cyc_pct= 0.00% act=  0.0% (0/13226) prio=11 start=LARP+0xacc5a0              name="larp-pipelines-5"
+T9400   cyc_pct= 0.00% act=  0.0% (0/13226) prio=10 start=LARP+0x6dec20              name=""
+T15220  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=LARP+0x6dec20              name=""
+T1396   cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=LARP+0x6dec20              name=""
+T37628  cyc_pct= 0.00% act=  0.0% (0/13226) prio=11 start=LARP+0xacc5a0              name="larp-pipelines-6"
+T36792  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=nvcuda64.dll+0x5dd1b4      name=""
+T38616  cyc_pct= 0.00% act=  0.0% (0/13226) prio=12 start=LARP+0xacc5a0              name="larp-card-clock-graphics-held"
+T30520  cyc_pct= 0.00% act=  0.0% (0/13226) prio=10 start=LARP+0x6dec20              name=""
+T33388  cyc_pct= 0.00% act=  0.0% (0/13226) prio=11 start=LARP+0xacc5a0              name="larp-pipelines-4"
+
+=== FRAME_PHASE_TIMELINE (active% per 2ms bin, 0..48ms after Present) ===
+T37072  (LARP+0x6dec20     ) 34 45 45 45 45 39 33 26 27 34 31 35 26 24 20 19 29 52 50 58 49 62 53 51
+T15520  (LARP+0x6dec20     ) 33 27 24 22 21 14 12  5  7 20 19 29 27 14  7 10 30 26 31 32 29 35 32  9
+T30260  (LARP+0x6dec20     ) 25 40 35 36 34 20 10  5  8 20 14 24 17  9  6  9 10 36 38 38 37 38 44 21
+T28384  (LARP+0x6dec20     ) 21 29 29 31 30 25 18 12 14 15 17 19 14  6  3  3  3 16 27 28 27 30 30 19
+T11680  (LARP+0x6dec20     ) 15 28 30 28 25 24 18 13 14 20 15 17 12  8  3  2  3  9 13 13 19 18 23 14
+T35120  (LARP+0x6dec20     )  3 16 34 39 31 27 22 14 18 25 23 24 15 11  5  5  5 10  4  5  4  0  1 12
+T34232  (LARP+0x6dec20     ) 17 29 26 27 25 23 15 11 13 15 16 15 11  6  2  2  3 14 18 20 20 28 21 16
+T33980  (LARP+0x6dec20     ) 17 25 26 25 23 21 14 10 11 12 13 10 10  5  2  1  5 13 21 24 19 25 21 16
+T4088   (LARP+0x6dec20     ) 17 25 24 28 25 21 15 10 11 16 13 15 12  5  3  2  4 16 16 15 25 25 19 18
+T3764   (LARP+0x6dec20     ) 26 26 25 17 15 12  8  4  5 12 14 18 18 11  7  6 14 20 21 20 27 22 30 16
+T31800  (LARP+0x6dec20     )  9 23 25 27 25 24 17 11 16 22 15 18 14  8  3  3  4  5  4  6  6  3 11 12
+T28284  (LARP+0x6dec20     )  4 20 25 25 22 19 15 12 12 20 16 16 13  7  3  3  3  5  2  2  3  0  3 12
+T5696   (LARP+0x6dec20     ) 14 20 20 20 16  9  7  2  4 10 11 15 10  9  4  5  5 19 18 20 24 23 28 14
+T31804  (LARP+0x6dec20     ) 15 13 13 13 16 11  9  7  3  8  4  8  8  5  7 38 56 42 46 39 41 42 32 20
+T30372  (LARP+0x6dec20     ) 15 17 17 13 11  8  5  3  4 11 11 15 14 10  5  5 11 10 14 12 16 13 21  5
+T37924  (LARP+0x6dec20     )  9 12  9  8  9  6  5  2  2  7  7 13 13  8  4  4  9  9 13 10 11 13 11  7
+
+=== ACTIVE_CPU_BY_MODULE ===
+  GAME                         samples=26990  cyc_pct=37.02%
+  LARP                         samples=17066  cyc_pct=23.84%
+  nvgpucomp64.dll              samples=5191   cyc_pct=15.39%
+  nvwgf2umx.dll                samples=5867   cyc_pct=10.83%
+  ntdll.dll                    samples=5134   cyc_pct= 6.39%
+  VCRUNTIME140.dll             samples=2055   cyc_pct= 2.31%
+  D3D12Core.dll                samples=892    cyc_pct= 1.34%
+  win32u.dll                   samples=1869   cyc_pct= 0.89%
+  nvrtum64.dll                 samples=163    cyc_pct= 0.54%
+  ucrtbase.dll                 samples=306    cyc_pct= 0.44%
+  d3d12.dll                    samples=174    cyc_pct= 0.26%
+  larp-image-cb71456919aada87.dll samples=559    cyc_pct= 0.19%
+  0x7ffe97470020               samples=29     cyc_pct= 0.06%
+  D3DSCache.dll                samples=19     cyc_pct= 0.06%
+  nvcuda64.dll                 samples=18     cyc_pct= 0.06%
+  0x7ffe97470000               samples=28     cyc_pct= 0.04%
+  KERNELBASE.dll               samples=53     cyc_pct= 0.03%
+  0x7ffe97470040               samples=11     cyc_pct= 0.02%
+  KERNEL32.DLL                 samples=28     cyc_pct= 0.02%
+  0x7ffe97470140               samples=9      cyc_pct= 0.02%
+
+=== TOP_GAME_FUNCTIONS_SELF (grouped by .pdata) ===
+  GAME+0x3261fd0  samples=517   cyc_pct= 1.10% threads=[T35120:112,T28384:102,T11680:76,T31800:74]
+  GAME+0x4d9efd0  samples=212   cyc_pct= 0.46% threads=[T4088:38,T31800:30,T28284:30,T11680:26]
+  GAME+0x4da09d0  samples=218   cyc_pct= 0.46% threads=[T37072:218]
+  GAME+0x4da0750  samples=110   cyc_pct= 0.38% threads=[T37072:109,T15520:1]
+  GAME+0x55d6820  samples=190   cyc_pct= 0.38% threads=[T37072:189,T33780:1]
+  GAME+0x35a3b80  samples=357   cyc_pct= 0.37% threads=[T14896:93,T20592:74,T14872:68,T29612:65]
+  GAME+0x16ef290  samples=130   cyc_pct= 0.36% threads=[T28384:27,T35120:27,T34232:20,T11680:16]
+  GAME+0x291a00   samples=157   cyc_pct= 0.33% threads=[T28384:37,T35120:31,T11680:26,T31800:19]
+  GAME+0x4dcc8f0  samples=131   cyc_pct= 0.33% threads=[T37072:130,T33780:1]
+  GAME+0x4dcd7d0  samples=177   cyc_pct= 0.31% threads=[T37072:177]
+  GAME+0x3594a70  samples=118   cyc_pct= 0.28% threads=[T31800:30,T28384:15,T33980:15,T11680:14]
+  GAME+0x4dccdd0  samples=178   cyc_pct= 0.25% threads=[T37072:177,T33780:1]
+  GAME+0x40ec0    samples=139   cyc_pct= 0.23% threads=[T37072:139]
+  GAME+0x33cc0    samples=109   cyc_pct= 0.23% threads=[T4088:19,T35120:19,T28284:15,T11680:15]
+  GAME+0x35a4d50  samples=91    cyc_pct= 0.21% threads=[T4088:14,T33980:13,T34232:12,T11680:12]
+  GAME+0x147e780  samples=94    cyc_pct= 0.20% threads=[T37072:94]
+  GAME+0x139bb0   samples=82    cyc_pct= 0.20% threads=[T34232:13,T31800:12,T11680:11,T33980:10]
+  GAME+0x4e53880  samples=163   cyc_pct= 0.18% threads=[T30260:38,T15520:27,T30372:16,T3764:15]
+  GAME+0x4e69e70  samples=137   cyc_pct= 0.18% threads=[T30260:47,T15520:27,T3764:22,T30372:16]
+  GAME+0x40120    samples=77    cyc_pct= 0.17% threads=[T34232:14,T31800:14,T11680:13,T4088:12]
+  GAME+0x17050    samples=63    cyc_pct= 0.17% threads=[T37072:63]
+  GAME+0x5563be0  samples=139   cyc_pct= 0.16% threads=[T29612:30,T10064:25,T14872:20,T20592:19]
+  GAME+0x5594c50  samples=35    cyc_pct= 0.16% threads=[T37072:35]
+  GAME+0x4ebd630  samples=75    cyc_pct= 0.16% threads=[T35120:16,T11680:11,T34232:10,T4088:9]
+  GAME+0x55ae100  samples=867   cyc_pct= 0.15% threads=[T29156:389,T7320:177,T32632:152,T37232:149]
+  GAME+0x4dbce00  samples=79    cyc_pct= 0.15% threads=[T4088:14,T28284:13,T34232:12,T28384:12]
+  GAME+0x4e3b090  samples=121   cyc_pct= 0.15% threads=[T34420:121]
+  GAME+0x4ee0570  samples=51    cyc_pct= 0.14% threads=[T28384:12,T11680:8,T34232:8,T35120:7]
+  GAME+0x6d8da0   samples=72    cyc_pct= 0.14% threads=[T37072:72]
+  GAME+0x4e53ef0  samples=128   cyc_pct= 0.14% threads=[T30260:26,T15520:25,T3764:14,T5696:12]
+  GAME+0x4e64b10  samples=66    cyc_pct= 0.14% threads=[T37072:66]
+  GAME+0x4f44420  samples=100   cyc_pct= 0.14% threads=[T30260:21,T29612:16,T15520:16,T3764:13]
+  GAME+0x3260db0  samples=42    cyc_pct= 0.13% threads=[T28384:15,T4088:6,T33980:5,T11680:5]
+  GAME+0x32520    samples=66    cyc_pct= 0.13% threads=[T28384:13,T11680:10,T4088:9,T28284:8]
+  GAME+0x2628250  samples=109   cyc_pct= 0.12% threads=[T3764:21,T30260:14,T15520:13,T5696:9]
+  GAME+0x4dbf3c0  samples=113   cyc_pct= 0.12% threads=[T34420:107,T28284:2,T33980:2,T4088:1]
+  GAME+0x547be70  samples=68    cyc_pct= 0.12% threads=[T15520:24,T30260:20,T3764:9,T10064:4]
+  GAME+0x4e5eb50  samples=68    cyc_pct= 0.11% threads=[T37072:68]
+  GAME+0x2628060  samples=103   cyc_pct= 0.11% threads=[T15520:18,T30372:16,T30260:12,T34156:10]
+  GAME+0x4d9f630  samples=58    cyc_pct= 0.11% threads=[T37072:58]
+  GAME+0x2473e20  samples=6     cyc_pct= 0.11% threads=[T34420:6]
+  GAME+0x5383290  samples=74    cyc_pct= 0.11% threads=[T30372:15,T32896:13,T34156:10,T37924:10]
+  GAME+0x4e4b690  samples=110   cyc_pct= 0.11% threads=[T34232:56,T35120:35,T33980:11,T4088:4]
+  GAME+0x4e55330  samples=50    cyc_pct= 0.11% threads=[T35120:16,T34232:7,T4088:7,T28384:5]
+  GAME+0x4da0190  samples=46    cyc_pct= 0.11% threads=[T37072:45,T15520:1]
+  GAME+0x4edf480  samples=1     cyc_pct= 0.10% threads=[T10064:1]
+  GAME+0x4e597a0  samples=60    cyc_pct= 0.10% threads=[T37072:60]
+  GAME+0x4e6449b  samples=52    cyc_pct= 0.10% threads=[T37072:52]
+  GAME+0xb5a5d0   samples=45    cyc_pct= 0.09% threads=[T35120:9,T4088:8,T28384:7,T11680:6]
+  GAME+0x43c6070  samples=43    cyc_pct= 0.09% threads=[T11680:10,T4088:10,T34232:6,T35120:5]
+  GAME+0x258b150  samples=75    cyc_pct= 0.09% threads=[T32896:23,T30260:20,T37924:7,T30372:7]
+  GAME+0x5579ce0  samples=87    cyc_pct= 0.09% threads=[T14896:22,T29612:21,T10064:19,T20592:15]
+  GAME+0x4dbe690  samples=35    cyc_pct= 0.09% threads=[T34420:24,T28384:3,T34232:3,T33980:3]
+  GAME+0x248c2a0  samples=38    cyc_pct= 0.09% threads=[T28284:7,T31800:6,T4088:6,T28384:5]
+  GAME+0x4e66e10  samples=65    cyc_pct= 0.09% threads=[T20592:11,T37924:10,T32896:8,T29612:6]
+  GAME+0x4e296b0  samples=66    cyc_pct= 0.09% threads=[T15520:8,T30260:8,T20592:8,T34156:7]
+  GAME+0x55bf220  samples=28    cyc_pct= 0.09% threads=[T28384:5,T35120:5,T31800:4,T11680:4]
+  GAME+0x86d80    samples=63    cyc_pct= 0.09% threads=[T30260:14,T3764:10,T15520:9,T14896:9]
+  GAME+0x75480    samples=33    cyc_pct= 0.09% threads=[T35120:13,T31800:5,T28384:5,T11680:3]
+  GAME+0x4dcdff0  samples=49    cyc_pct= 0.08% threads=[T37072:48,T33780:1]
+
+=== TOP_GAME_FUNCTIONS_INCLUSIVE (grouped by .pdata) ===
+  GAME+0x2215ea0  samples=45849 cyc_pct=66.88% threads=[T37072:4305,T30260:2559,T15520:2400,T28384:2110]
+  GAME+0x43c4370  samples=15352 cyc_pct=31.50% threads=[T28384:2209,T35120:2144,T11680:2019,T34232:1916]
+  GAME+0x221c1f0  samples=22371 cyc_pct=30.81% threads=[T37072:4320,T30260:2560,T15520:2400,T3764:1862]
+  GAME+0x43c4140  samples=14855 cyc_pct=30.44% threads=[T28384:2145,T35120:2063,T11680:1968,T34232:1863]
+  GAME+0x139bb0   samples=5463  cyc_pct=11.78% threads=[T4088:889,T35120:848,T34232:685,T11680:656]
+  GAME+0x4ff4760  samples=5371  cyc_pct=11.60% threads=[T4088:878,T35120:830,T34232:676,T11680:647]
+  GAME+0x16ef290  samples=3262  cyc_pct= 9.33% threads=[T28384:809,T11680:512,T35120:459,T31800:392]
+  GAME+0x93cd30   samples=3231  cyc_pct= 9.23% threads=[T28384:804,T11680:507,T35120:454,T31800:390]
+  GAME+0x2570310  samples=6197  cyc_pct= 8.69% threads=[T30260:944,T3764:801,T15520:779,T5696:697]
+  GAME+0x63cd0    samples=6662  cyc_pct= 8.27% threads=[T15520:1296,T30260:1248,T3764:785,T10064:577]
+  GAME+0x1258ae0  samples=2554  cyc_pct= 7.41% threads=[T34232:369,T28284:348,T35120:332,T4088:325]
+  GAME+0x111c550  samples=2714  cyc_pct= 6.68% threads=[T35120:424,T34232:362,T31800:350,T4088:344]
+  GAME+0x4eaa040  samples=5316  cyc_pct= 6.33% threads=[T15520:1073,T30260:990,T3764:596,T10064:545]
+  GAME+0x537f810  samples=3128  cyc_pct= 5.72% threads=[T37072:3128]
+  GAME+0x6d8da0   samples=3134  cyc_pct= 5.70% threads=[T37072:3123,T33780:11]
+  GAME+0x3260db0  samples=1735  cyc_pct= 5.64% threads=[T28384:494,T11680:273,T33980:208,T4088:193]
+  GAME+0x35a4d50  samples=2272  cyc_pct= 5.26% threads=[T35120:395,T4088:321,T34232:297,T11680:279]
+  GAME+0x248ca90  samples=1999  cyc_pct= 4.75% threads=[T31800:435,T28284:349,T28384:229,T4088:219]
+  GAME+0x2490110  samples=1420  cyc_pct= 4.69% threads=[T28384:415,T11680:223,T33980:178,T34232:156]
+  GAME+0x4e54970  samples=2016  cyc_pct= 4.45% threads=[T35120:366,T4088:292,T34232:266,T11680:247]
+  GAME+0x40120    samples=1778  cyc_pct= 4.02% threads=[T35120:314,T4088:251,T34232:227,T11680:221]
+  GAME+0x4ebd630  samples=1795  cyc_pct= 3.97% threads=[T35120:323,T4088:254,T34232:232,T11680:224]
+  GAME+0x55e50    samples=1970  cyc_pct= 3.87% threads=[T4088:372,T35120:272,T33980:247,T31800:242]
+  GAME+0x325b4f0  samples=1932  cyc_pct= 3.82% threads=[T4088:360,T35120:266,T33980:251,T31800:235]
+  GAME+0x6b210    samples=1613  cyc_pct= 3.60% threads=[T35120:287,T4088:224,T34232:203,T11680:203]
+  GAME+0x3594a70  samples=1377  cyc_pct= 3.43% threads=[T31800:329,T28384:174,T34232:161,T35120:158]
+  GAME+0x359a320  samples=1376  cyc_pct= 3.43% threads=[T31800:328,T28384:174,T34232:161,T35120:158]
+  GAME+0x555e800  samples=1525  cyc_pct= 3.39% threads=[T35120:273,T4088:216,T11680:189,T34232:188]
+  GAME+0x2481e90  samples=2056  cyc_pct= 2.71% threads=[T31804:2056]
+  GAME+0x44ba200  samples=1388  cyc_pct= 2.67% threads=[T4088:322,T31800:179,T35120:167,T11680:167]
+  GAME+0x1d75e0   samples=1387  cyc_pct= 2.67% threads=[T4088:322,T31800:179,T35120:167,T11680:166]
+  GAME+0x43c5df0  samples=1360  cyc_pct= 2.62% threads=[T4088:317,T31800:175,T35120:166,T11680:162]
+  GAME+0x43c5d50  samples=1248  cyc_pct= 2.47% threads=[T4088:277,T31800:163,T35120:150,T11680:150]
+  GAME+0x4e7e620  samples=1263  cyc_pct= 2.44% threads=[T4088:299,T31800:162,T35120:153,T11680:146]
+  GAME+0x43c6070  samples=1185  cyc_pct= 2.33% threads=[T4088:284,T31800:162,T11680:143,T35120:139]
+  GAME+0xd8a230   samples=1253  cyc_pct= 2.32% threads=[T4088:312,T31800:170,T35120:154,T11680:138]
+  GAME+0x147e780  samples=926   cyc_pct= 2.28% threads=[T37072:926]
+  GAME+0x11e390   samples=1232  cyc_pct= 2.28% threads=[T4088:307,T31800:160,T35120:148,T11680:134]
+  GAME+0x4fd0f40  samples=1220  cyc_pct= 2.25% threads=[T4088:308,T31800:159,T35120:148,T11680:133]
+  GAME+0x256fa70  samples=1911  cyc_pct= 2.24% threads=[T30260:268,T32896:250,T15520:207,T3764:186]
+  GAME+0x23cf4c0  samples=1860  cyc_pct= 2.17% threads=[T34420:1860]
+  GAME+0x15b4ab0  samples=1958  cyc_pct= 2.14% threads=[T28284:669,T31800:503,T28384:448,T11680:151]
+  GAME+0x3261fd0  samples=983   cyc_pct= 2.11% threads=[T35120:203,T28384:200,T11680:152,T31800:133]
+  GAME+0x560b0    samples=1609  cyc_pct= 2.06% threads=[T15520:379,T30260:323,T3764:192,T5696:125]
+  GAME+0x43c38a0  samples=1885  cyc_pct= 2.03% threads=[T34420:1885]
+  GAME+0x23cf210  samples=1842  cyc_pct= 2.03% threads=[T34420:1842]
+  GAME+0x60f260   samples=776   cyc_pct= 2.02% threads=[T28284:140,T31800:102,T4088:100,T35120:95]
+  GAME+0x23cefe0  samples=1795  cyc_pct= 1.99% threads=[T34420:1795]
+  GAME+0x4e33e10  samples=1063  cyc_pct= 1.96% threads=[T4088:252,T35120:152,T33980:141,T11680:118]
+  GAME+0x34edd0   samples=795   cyc_pct= 1.95% threads=[T37072:795]
+  GAME+0x5207c00  samples=794   cyc_pct= 1.94% threads=[T37072:794]
+  GAME+0x4dd1ea0  samples=1821  cyc_pct= 1.92% threads=[T14896:490,T29612:357,T20592:349,T14872:335]
+  GAME+0x13900    samples=1815  cyc_pct= 1.92% threads=[T14896:487,T29612:354,T20592:349,T14872:335]
+  GAME+0x60ecf0   samples=733   cyc_pct= 1.90% threads=[T28284:132,T4088:97,T31800:94,T35120:90]
+  GAME+0x25d7f80  samples=1652  cyc_pct= 1.76% threads=[T14896:450,T29612:321,T14872:311,T20592:308]
+  GAME+0x4eb1340  samples=1652  cyc_pct= 1.76% threads=[T14896:450,T29612:321,T14872:311,T20592:308]
+  GAME+0x4dad4b0  samples=701   cyc_pct= 1.73% threads=[T37072:701]
+  GAME+0x4dae2c0  samples=692   cyc_pct= 1.71% threads=[T37072:692]
+  GAME+0x2622eb0  samples=752   cyc_pct= 1.69% threads=[T35120:144,T31800:101,T34232:97,T33980:95]
+  GAME+0x43a71a0  samples=722   cyc_pct= 1.59% threads=[T37072:720,T33780:2]
+
+=== TOP_SELF_RIPS (active CPU) ===
+  ntdll.dll+0x167214               samples=1153  cyc_pct= 1.54% threads=[T15520:260,T30260:188,T3764:111]
+  ntdll.dll+0x166bc4               samples=1222  cyc_pct= 1.24% threads=[T12720:706,T33776:232,T28384:85]
+  nvgpucomp64.dll+0x24457d2        samples=332   cyc_pct= 0.97% threads=[T28320:104,T34660:88,T27504:75]
+  LARP+0x4b2025                    samples=519   cyc_pct= 0.92% threads=[T34420:160,T11680:51,T35120:44]
+  ntdll.dll+0x88fb7                samples=599   cyc_pct= 0.68% threads=[T3764:68,T30260:63,T15520:54]
+  nvgpucomp64.dll+0x23fdb52        samples=225   cyc_pct= 0.65% threads=[T34660:77,T33492:43,T27504:43]
+  ntdll.dll+0x1664a4               samples=485   cyc_pct= 0.64% threads=[T9992:174,T37064:173,T26860:30]
+  nvgpucomp64.dll+0x7fe01f         samples=192   cyc_pct= 0.61% threads=[T34660:47,T35952:40,T20588:27]
+  VCRUNTIME140.dll+0x10e4b         samples=335   cyc_pct= 0.49% threads=[T11680:50,T37072:43,T28384:29]
+  nvgpucomp64.dll+0x2445722        samples=113   cyc_pct= 0.35% threads=[T28320:33,T34660:31,T27504:29]
+  LARP+0x3e0c3b                    samples=153   cyc_pct= 0.32% threads=[T35120:26,T4088:26,T33980:22]
+  LARP+0x3e3c52                    samples=135   cyc_pct= 0.32% threads=[T28384:22,T28284:20,T4088:19]
+  GAME+0x4d9f059                   samples=142   cyc_pct= 0.31% threads=[T4088:23,T31800:22,T28284:20]
+  LARP+0xb30cfb                    samples=164   cyc_pct= 0.31% threads=[T9992:87,T37064:77]
+  nvgpucomp64.dll+0x23fdb92        samples=103   cyc_pct= 0.30% threads=[T27504:31,T34660:28,T33492:20]
+  LARP+0x31c712                    samples=139   cyc_pct= 0.28% threads=[T33980:21,T4088:21,T28284:19]
+  VCRUNTIME140.dll+0x1136b         samples=200   cyc_pct= 0.27% threads=[T37072:71,T12720:50,T10448:13]
+  nvgpucomp64.dll+0x23fdb80        samples=93    cyc_pct= 0.27% threads=[T34660:33,T27504:25,T33492:17]
+  LARP+0x31dd17                    samples=119   cyc_pct= 0.25% threads=[T28384:23,T31800:21,T28284:18]
+  nvwgf2umx.dll+0x11b249f          samples=85    cyc_pct= 0.25% threads=[T33492:16,T34660:16,T3708:12]
+  LARP+0xb0507a                    samples=178   cyc_pct= 0.23% threads=[T31804:33,T33776:21,T28384:16]
+  nvwgf2umx.dll+0x122e916          samples=83    cyc_pct= 0.23% threads=[T20588:15,T33492:13,T35952:12]
+  LARP+0x4feac0                    samples=12    cyc_pct= 0.23% threads=[T35120:3,T28384:2,T31800:2]
+  nvwgf2umx.dll+0x12874ad          samples=67    cyc_pct= 0.22% threads=[T33492:14,T20588:12,T35952:9]
+  ntdll.dll+0x5627c                samples=95    cyc_pct= 0.21% threads=[T33492:12,T35952:9,T34660:8]
+  nvwgf2umx.dll+0x7c8cc4           samples=104   cyc_pct= 0.19% threads=[T31800:19,T34232:15,T35120:14]
+  LARP+0x3e2db0                    samples=88    cyc_pct= 0.19% threads=[T34232:15,T11680:12,T28384:12]
+  ntdll.dll+0x1665a4               samples=110   cyc_pct= 0.18% threads=[T31804:20,T34420:18,T15520:15]
+  LARP+0x32d1fb                    samples=88    cyc_pct= 0.18% threads=[T28284:15,T4088:14,T28384:13]
+  GAME+0x55d69d5                   samples=6     cyc_pct= 0.18% threads=[T37072:6]
+  ntdll.dll+0x1667a4               samples=144   cyc_pct= 0.17% threads=[T33776:108,T31804:7,T34420:6]
+  ntdll.dll+0x168454               samples=95    cyc_pct= 0.17% threads=[T34420:16,T11680:12,T28384:8]
+  nvwgf2umx.dll+0x47f7b3           samples=75    cyc_pct= 0.16% threads=[T28384:18,T11680:12,T28284:9]
+  nvwgf2umx.dll+0x12e1dc7          samples=53    cyc_pct= 0.16% threads=[T33492:10,T29792:9,T34660:8]
+  GAME+0x326271e                   samples=79    cyc_pct= 0.16% threads=[T11680:17,T28384:15,T35120:14]
+  LARP+0xb05329                    samples=47    cyc_pct= 0.16% threads=[T28384:10,T31800:6,T23676:6]
+  nvwgf2umx.dll+0x8f5278           samples=76    cyc_pct= 0.15% threads=[T28384:13,T28284:13,T11680:11]
+  LARP+0xb0872e                    samples=65    cyc_pct= 0.15% threads=[T28384:11,T31800:10,T28284:10]
+  LARP+0xb8e182                    samples=115   cyc_pct= 0.15% threads=[T14896:28,T20592:22,T14872:21]
+  LARP+0x544ed8                    samples=66    cyc_pct= 0.15% threads=[T11680:13,T4088:11,T28384:10]
+  win32u.dll+0x1384                samples=913   cyc_pct= 0.15% threads=[T24028:793,T27272:115,T34420:5]
+  LARP+0x3e3b0e                    samples=71    cyc_pct= 0.14% threads=[T34232:14,T31800:10,T11680:10]
+  GAME+0x32629be                   samples=72    cyc_pct= 0.14% threads=[T28384:25,T35120:11,T31800:9]
+  GAME+0x32629b2                   samples=71    cyc_pct= 0.14% threads=[T35120:21,T28384:15,T31800:13]
+  LARP+0x31f2d0                    samples=63    cyc_pct= 0.14% threads=[T34232:10,T28284:9,T28384:9]
+  d3d12.dll+0x2419                 samples=86    cyc_pct= 0.14% threads=[T14872:12,T33980:10,T14896:10]
+  LARP+0x471193                    samples=80    cyc_pct= 0.14% threads=[T11680:14,T34232:12,T33980:12]
+  LARP+0x32c5fd                    samples=76    cyc_pct= 0.13% threads=[T28284:13,T28384:11,T31800:10]
+  GAME+0x139ed6                    samples=54    cyc_pct= 0.13% threads=[T31800:9,T34232:9,T11680:9]
+  LARP+0x4b1ffb                    samples=39    cyc_pct= 0.13% threads=[T28384:11,T4088:6,T11680:6]
+  LARP+0x334890                    samples=69    cyc_pct= 0.13% threads=[T31800:13,T11680:12,T4088:11]
+  D3D12Core.dll+0x7b5eb            samples=117   cyc_pct= 0.13% threads=[T14896:25,T14872:17,T10064:16]
+  nvwgf2umx.dll+0x122e6ba          samples=52    cyc_pct= 0.13% threads=[T27504:10,T33492:8,T28320:8]
+  GAME+0x4dcc94a                   samples=48    cyc_pct= 0.13% threads=[T37072:47,T33780:1]
+  LARP+0xb331d5                    samples=34    cyc_pct= 0.12% threads=[T37064:18,T9992:16]
+  ntdll.dll+0x16a167               samples=57    cyc_pct= 0.12% threads=[T34420:19,T31800:6,T11680:6]
+  GAME+0x4e64bb7                   samples=58    cyc_pct= 0.12% threads=[T37072:58]
+  GAME+0x32629ce                   samples=52    cyc_pct= 0.12% threads=[T35120:14,T31800:9,T28384:7]
+  nvwgf2umx.dll+0x7c8cac           samples=63    cyc_pct= 0.12% threads=[T28384:10,T28284:9,T33980:8]
+  GAME+0x4dcc939                   samples=46    cyc_pct= 0.12% threads=[T37072:46]
+  LARP+0x59bc94                    samples=57    cyc_pct= 0.12% threads=[T34232:9,T31800:9,T33980:8]
+  GAME+0x4da08ae                   samples=1     cyc_pct= 0.12% threads=[T37072:1]
+  GAME+0x4e5388e                   samples=112   cyc_pct= 0.12% threads=[T30260:29,T15520:17,T30372:12]
+  win32u.dll+0x5f64                samples=99    cyc_pct= 0.12% threads=[T31804:99]
+  LARP+0x4b1ff2                    samples=36    cyc_pct= 0.11% threads=[T28384:11,T11680:6,T33980:4]
+  VCRUNTIME140.dll+0x11372         samples=120   cyc_pct= 0.11% threads=[T12720:55,T37072:29,T10448:10]
+  nvwgf2umx.dll+0x3a00ad           samples=59    cyc_pct= 0.11% threads=[T28284:10,T28384:10,T35120:8]
+  GAME+0x4dbce65                   samples=57    cyc_pct= 0.11% threads=[T28284:12,T4088:11,T34232:9]
+  LARP+0x31c738                    samples=52    cyc_pct= 0.11% threads=[T4088:12,T34232:7,T28384:7]
+  LARP+0x32d872                    samples=59    cyc_pct= 0.11% threads=[T28284:11,T31800:10,T4088:8]
+  nvgpucomp64.dll+0x339875d        samples=42    cyc_pct= 0.11% threads=[T20588:23,T35952:19]
+  LARP+0x3090e2                    samples=74    cyc_pct= 0.10% threads=[T33980:12,T11680:11,T34232:10]
+  LARP+0x31ff0c                    samples=43    cyc_pct= 0.10% threads=[T28284:8,T28384:8,T11680:7]
+  win32u.dll+0x1304                samples=193   cyc_pct= 0.10% threads=[T37164:186,T34420:7]
+  GAME+0x4edf544                   samples=1     cyc_pct= 0.10% threads=[T10064:1]
+  nvgpucomp64.dll+0x412326f        samples=34    cyc_pct= 0.10% threads=[T35952:18,T20588:16]
+  GAME+0x32629c1                   samples=39    cyc_pct= 0.10% threads=[T28384:9,T35120:9,T31800:8]
+  LARP+0x3e1aee                    samples=36    cyc_pct= 0.10% threads=[T4088:9,T35120:7,T33980:5]
+  LARP+0x31f1cc                    samples=47    cyc_pct= 0.10% threads=[T34232:8,T33980:7,T31800:7]
+  GAME+0x170e4                     samples=25    cyc_pct= 0.10% threads=[T37072:25]
+  GAME+0x4e3b0c6                   samples=73    cyc_pct= 0.10% threads=[T34420:73]
+  win32u.dll+0x5be4                samples=1     cyc_pct= 0.10% threads=[T34420:1]
+  GAME+0x26281f0                   samples=89    cyc_pct= 0.10% threads=[T15520:15,T30372:15,T34156:10]
+  GAME+0x4e6449b                   samples=52    cyc_pct= 0.10% threads=[T37072:52]
+  LARP+0xb30ae2                    samples=38    cyc_pct= 0.09% threads=[T37064:21,T9992:17]
+  nvgpucomp64.dll+0x23c1004        samples=29    cyc_pct= 0.09% threads=[T34660:15,T33492:6,T27504:5]
+  VCRUNTIME140.dll+0x11fc3         samples=54    cyc_pct= 0.09% threads=[T28284:12,T31800:9,T4088:7]
+  LARP+0x544cda                    samples=49    cyc_pct= 0.09% threads=[T33980:10,T4088:9,T11680:8]
+  LARP+0x31ec29                    samples=52    cyc_pct= 0.09% threads=[T28384:11,T31800:9,T28284:9]
+  LARP+0x33340c                    samples=43    cyc_pct= 0.09% threads=[T35120:11,T11680:8,T34232:7]
+  GAME+0x5594f6c                   samples=11    cyc_pct= 0.09% threads=[T37072:11]
+  LARP+0xb30cca                    samples=51    cyc_pct= 0.09% threads=[T37064:26,T9992:25]
+  LARP+0x4ea26d                    samples=48    cyc_pct= 0.09% threads=[T4088:9,T35120:9,T33980:7]
+  nvwgf2umx.dll+0x456b56           samples=35    cyc_pct= 0.09% threads=[T11680:8,T28284:5,T4088:5]
+  GAME+0x547bf2c                   samples=55    cyc_pct= 0.09% threads=[T15520:19,T30260:16,T3764:8]
+  GAME+0x33f36                     samples=45    cyc_pct= 0.09% threads=[T35120:11,T4088:8,T33980:6]
+  D3D12Core.dll+0x2fc778           samples=53    cyc_pct= 0.09% threads=[T34420:35,T28384:4,T33980:3]
+  LARP+0xb30acc                    samples=42    cyc_pct= 0.09% threads=[T37064:25,T9992:17]
+  GAME+0x32648e6                   samples=29    cyc_pct= 0.09% threads=[T35120:8,T31800:7,T34232:4]
+  GAME+0x16f0229                   samples=26    cyc_pct= 0.08% threads=[T34232:8,T35120:7,T28384:4]
+  LARP+0x32d80d                    samples=43    cyc_pct= 0.08% threads=[T28284:8,T4088:7,T34232:7]
+  GAME+0x4e5535e                   samples=40    cyc_pct= 0.08% threads=[T35120:14,T4088:5,T28284:4]
+  nvwgf2umx.dll+0x3a00a9           samples=41    cyc_pct= 0.08% threads=[T28384:10,T35120:6,T31800:5]
+  GAME+0x5579d00                   samples=81    cyc_pct= 0.08% threads=[T14896:22,T29612:19,T10064:18]
+  LARP+0xb8e185                    samples=90    cyc_pct= 0.08% threads=[T20592:20,T29612:18,T10064:17]
+  GAME+0x4d9f046                   samples=29    cyc_pct= 0.08% threads=[T35120:6,T4088:6,T33980:5]
+  LARP+0xb30b62                    samples=46    cyc_pct= 0.08% threads=[T9992:27,T37064:19]
+  nvwgf2umx.dll+0x5fab60           samples=3     cyc_pct= 0.08% threads=[T11680:1,T34420:1,T31804:1]
+  LARP+0x452d58                    samples=44    cyc_pct= 0.08% threads=[T34420:29,T35120:3,T34232:3]
+  nvwgf2umx.dll+0x4f2da1           samples=37    cyc_pct= 0.08% threads=[T31800:11,T4088:8,T35120:6]
+  LARP+0x4b2029                    samples=67    cyc_pct= 0.08% threads=[T34420:22,T28384:7,T31804:5]
+  GAME+0x4da0ad6                   samples=33    cyc_pct= 0.08% threads=[T37072:33]
+  D3D12Core.dll+0x8337             samples=39    cyc_pct= 0.08% threads=[T28284:9,T34232:7,T4088:5]
+  VCRUNTIME140.dll+0x113c3         samples=99    cyc_pct= 0.08% threads=[T12720:61,T37072:10,T10448:4]
+  win32u.dll+0x5f24                samples=19    cyc_pct= 0.07% threads=[T31804:19]
+  GAME+0x401bd                     samples=38    cyc_pct= 0.07% threads=[T31800:11,T4088:8,T33980:6]
+  GAME+0x55ae143                   samples=444   cyc_pct= 0.07% threads=[T29156:190,T7320:94,T37232:81]
+  LARP+0xb30cf0                    samples=45    cyc_pct= 0.07% threads=[T9992:26,T37064:19]
+  LARP+0x4865c0                    samples=39    cyc_pct= 0.07% threads=[T31800:8,T4088:7,T33980:6]
+  nvwgf2umx.dll+0x4569c8           samples=40    cyc_pct= 0.07% threads=[T31800:10,T28284:6,T28384:6]
+  nvwgf2umx.dll+0x11bd594          samples=2     cyc_pct= 0.07% threads=[T28320:1,T3708:1]
+  nvwgf2umx.dll+0x122e553          samples=32    cyc_pct= 0.07% threads=[T27504:6,T20588:6,T33492:4]
+  ntdll.dll+0x8b28d                samples=91    cyc_pct= 0.07% threads=[T25768:56,T31804:8,T34232:4]
+  GAME+0x35a4f8e                   samples=34    cyc_pct= 0.07% threads=[T35120:7,T4088:5,T33980:5]
+  LARP+0x145f40                    samples=35    cyc_pct= 0.07% threads=[T35120:6,T11680:6,T34232:6]
+  GAME+0x4e54046                   samples=64    cyc_pct= 0.07% threads=[T15520:16,T30260:9,T32896:8]
+  LARP+0x3cd738                    samples=74    cyc_pct= 0.07% threads=[T14896:20,T20592:13,T29612:13]
+  LARP+0x3537ca                    samples=18    cyc_pct= 0.07% threads=[T28384:9,T33980:3,T35120:2]
+  LARP+0x70fcda                    samples=157   cyc_pct= 0.07% threads=[T12656:157]
+  nvgpucomp64.dll+0x10f388a        samples=23    cyc_pct= 0.07% threads=[T34660:6,T20588:4,T35952:4]
+  LARP+0xb30cc2                    samples=39    cyc_pct= 0.07% threads=[T37064:22,T9992:17]
+  LARP+0x3179e4                    samples=36    cyc_pct= 0.07% threads=[T35120:7,T31800:6,T28284:5]
+  GAME+0x4f87583                   samples=26    cyc_pct= 0.07% threads=[T3764:13,T30260:7,T15520:4]
+  win32u.dll+0x60e4                samples=98    cyc_pct= 0.07% threads=[T37076:40,T23676:23,T34420:8]
+  GAME+0x5595f51                   samples=10    cyc_pct= 0.07% threads=[T37072:10]
+  nvgpucomp64.dll+0x41a93cc        samples=19    cyc_pct= 0.07% threads=[T20588:11,T35952:8]
+  LARP+0x31c2cb                    samples=26    cyc_pct= 0.07% threads=[T11680:6,T31800:5,T28284:5]
+  LARP+0x31c52c                    samples=38    cyc_pct= 0.07% threads=[T35120:9,T33980:6,T31800:6]
+  GAME+0x4da0adb                   samples=32    cyc_pct= 0.06% threads=[T37072:32]
+  D3D12Core.dll+0x7b5ab            samples=29    cyc_pct= 0.06% threads=[T33980:5,T28384:4,T31804:4]
+  LARP+0xb30be0                    samples=35    cyc_pct= 0.06% threads=[T37064:20,T9992:15]
+  GAME+0x32631df                   samples=33    cyc_pct= 0.06% threads=[T34232:7,T35120:6,T28384:6]
+  LARP+0x70fced                    samples=160   cyc_pct= 0.06% threads=[T12656:160]
+  GAME+0x26282ee                   samples=65    cyc_pct= 0.06% threads=[T3764:11,T30260:9,T34156:6]
+  GAME+0x43c6093                   samples=30    cyc_pct= 0.06% threads=[T11680:8,T4088:6,T35120:4]
+  nvgpucomp64.dll+0xaa6803         samples=17    cyc_pct= 0.06% threads=[T34660:5,T35952:4,T33492:3]
+  0x7ffe97470020                   samples=29    cyc_pct= 0.06% threads=[T33980:6,T35120:5,T31800:3]
+  ntdll.dll+0x1d5ff                samples=29    cyc_pct= 0.06% threads=[T25768:5,T15520:4,T20592:3]
+  nvwgf2umx.dll+0x3a7e37           samples=27    cyc_pct= 0.06% threads=[T31800:6,T28284:6,T35120:4]
+  nvgpucomp64.dll+0x41ad802        samples=24    cyc_pct= 0.06% threads=[T20588:16,T35952:8]
+
+=== TOP_INCLUSIVE_PCS (active CPU) ===
+  KERNEL32.DLL+0x2dda7             samples=56475 cyc_pct=75.62% threads=[T37072:4286,T30260:2558,T15520:2395]
+  ntdll.dll+0xc9c5c                samples=55877 cyc_pct=74.60% threads=[T37072:4276,T30260:2557,T15520:2390]
+  GAME+0x2215eca                   samples=45849 cyc_pct=66.88% threads=[T37072:4305,T30260:2559,T15520:2400]
+  LARP+0x6dec70                    samples=45986 cyc_pct=66.28% threads=[T37072:4299,T30260:2558,T15520:2399]
+  GAME+0x43c4591                   samples=15135 cyc_pct=31.19% threads=[T28384:2191,T35120:2096,T11680:1991]
+  LARP+0x99c8a                     samples=15102 cyc_pct=30.98% threads=[T28384:2173,T35120:2102,T11680:2000]
+  GAME+0x43c4314                   samples=14831 cyc_pct=30.40% threads=[T28384:2143,T35120:2059,T11680:1966]
+  GAME+0x221c29c                   samples=21474 cyc_pct=29.76% threads=[T37072:4305,T30260:2439,T15520:2289]
+  nvgpucomp64.dll+0x1fdc615        samples=4084  cyc_pct=12.08% threads=[T34660:868,T35952:703,T27504:696]
+  nvgpucomp64.dll+0x1fdb97f        samples=3909  cyc_pct=11.60% threads=[T34660:815,T35952:682,T27504:660]
+  GAME+0x139ed9                    samples=5230  cyc_pct=11.30% threads=[T4088:863,T35120:802,T34232:647]
+  GAME+0x4ff482c                   samples=4799  cyc_pct=10.61% threads=[T4088:806,T35120:746,T34232:604]
+  nvgpucomp64.dll+0x4767c51        samples=3385  cyc_pct=10.07% threads=[T34660:973,T27504:783,T33492:634]
+  nvgpucomp64.dll+0x4776f5b        samples=3374  cyc_pct=10.04% threads=[T34660:970,T27504:779,T33492:633]
+  nvgpucomp64.dll+0x476aaa6        samples=3361  cyc_pct= 9.98% threads=[T34660:966,T27504:778,T33492:629]
+  nvgpucomp64.dll+0x470ec37        samples=3332  cyc_pct= 9.89% threads=[T34660:957,T27504:773,T33492:621]
+  LARP+0x371101                    samples=4644  cyc_pct= 9.83% threads=[T31800:715,T28284:643,T4088:624]
+  nvgpucomp64.dll+0x470eb28        samples=3294  cyc_pct= 9.79% threads=[T34660:948,T27504:764,T33492:613]
+  nvgpucomp64.dll+0x470e7e0        samples=3263  cyc_pct= 9.74% threads=[T34660:935,T27504:753,T33492:610]
+  nvgpucomp64.dll+0x2065c83        samples=3220  cyc_pct= 9.55% threads=[T35952:629,T34660:624,T20588:601]
+  nvgpucomp64.dll+0x1fdfd6a        samples=3162  cyc_pct= 9.46% threads=[T34660:911,T27504:736,T33492:589]
+  GAME+0x93cda1                    samples=3231  cyc_pct= 9.23% threads=[T28384:804,T11680:507,T35120:454]
+  nvgpucomp64.dll+0x10fec53        samples=3013  cyc_pct= 9.01% threads=[T34660:879,T27504:716,T33492:554]
+  nvgpucomp64.dll+0x10ff9df        samples=3013  cyc_pct= 9.01% threads=[T34660:879,T27504:716,T33492:554]
+  nvgpucomp64.dll+0x476c074        samples=3009  cyc_pct= 9.00% threads=[T34660:879,T27504:715,T33492:553]
+  nvgpucomp64.dll+0x10ff1f4        samples=2994  cyc_pct= 8.95% threads=[T34660:874,T27504:712,T33492:551]
+  nvgpucomp64.dll+0x43f0447        samples=2935  cyc_pct= 8.81% threads=[T34660:855,T27504:694,T33492:540]
+  nvgpucomp64.dll+0x43ef80d        samples=2933  cyc_pct= 8.80% threads=[T34660:855,T27504:694,T33492:540]
+  nvgpucomp64.dll+0x43efbb9        samples=2929  cyc_pct= 8.78% threads=[T34660:855,T27504:692,T33492:539]
+  nvgpucomp64.dll+0xa8c2f2         samples=2922  cyc_pct= 8.76% threads=[T34660:853,T27504:692,T33492:536]
+  nvwgf2umx.dll+0x7d623f           samples=2814  cyc_pct= 8.10% threads=[T20588:793,T35952:682,T34660:314]
+  nvgpucomp64.dll+0x1fdc387        samples=2604  cyc_pct= 7.76% threads=[T20588:601,T35952:586,T34660:438]
+  nvwgf2umx.dll+0xb19095           samples=2606  cyc_pct= 7.53% threads=[T20588:699,T35952:593,T34660:306]
+  LARP+0x32c85c                    samples=3607  cyc_pct= 7.47% threads=[T28284:485,T31800:480,T28384:479]
+  GAME+0x63e78                     samples=5476  cyc_pct= 6.73% threads=[T15520:1009,T30260:978,T3764:631]
+  nvwgf2umx.dll+0xc867e7           samples=2253  cyc_pct= 6.70% threads=[T20588:679,T35952:622,T34660:290]
+  GAME+0x257035e                   samples=4749  cyc_pct= 6.56% threads=[T30260:673,T3764:593,T15520:551]
+  nvwgf2umx.dll+0x90ac9c           samples=2156  cyc_pct= 6.42% threads=[T20588:600,T35952:557,T34660:308]
+  LARP+0xacc7a8                    samples=8801  cyc_pct= 6.42% threads=[T12656:1275,T24716:1137,T9992:1036]
+  LARP+0x32ac02                    samples=3233  cyc_pct= 6.37% threads=[T35120:460,T4088:450,T28384:450]
+  GAME+0x4eaa05a                   samples=5310  cyc_pct= 6.32% threads=[T15520:1073,T30260:988,T3764:596]
+  nvwgf2umx.dll+0xb18cc7           samples=2131  cyc_pct= 6.14% threads=[T20588:556,T35952:460,T34660:240]
+  GAME+0x537f832                   samples=3124  cyc_pct= 5.70% threads=[T37072:3124]
+  GAME+0x16f2220                   samples=1725  cyc_pct= 5.61% threads=[T28384:492,T11680:270,T33980:207]
+  nvwgf2umx.dll+0xc84ef2           samples=1864  cyc_pct= 5.55% threads=[T20588:670,T35952:594,T34660:176]
+  nvwgf2umx.dll+0xc85b94           samples=1868  cyc_pct= 5.51% threads=[T20588:600,T35952:524,T34660:233]
+  nvwgf2umx.dll+0xc808be           samples=1818  cyc_pct= 5.50% threads=[T20588:672,T35952:591,T34660:160]
+  nvwgf2umx.dll+0xc10b26           samples=1868  cyc_pct= 5.39% threads=[T20588:417,T35952:370,T33492:233]
+  LARP+0x42e510                    samples=1426  cyc_pct= 4.70% threads=[T28384:423,T11680:220,T33980:180]
+  D3D12Core.dll+0x1d1764           samples=1578  cyc_pct= 4.58% threads=[T20588:277,T35952:252,T33492:227]
+  GAME+0x248cbc1                   samples=1870  cyc_pct= 4.41% threads=[T31800:414,T28284:329,T28384:211]
+  GAME+0x35a538f                   samples=1844  cyc_pct= 4.16% threads=[T35120:338,T4088:259,T34232:236]
+  GAME+0x3261b11                   samples=1276  cyc_pct= 4.12% threads=[T28384:361,T11680:212,T33980:161]
+  GAME+0x24902b2                   samples=1245  cyc_pct= 4.04% threads=[T28384:359,T11680:203,T33980:155]
+  D3D12Core.dll+0x2cd35f           samples=1323  cyc_pct= 3.91% threads=[T33492:205,T20588:194,T34660:193]
+  LARP+0x333258                    samples=1845  cyc_pct= 3.84% threads=[T4088:329,T35120:295,T33980:224]
+  GAME+0x55f81                     samples=1894  cyc_pct= 3.72% threads=[T4088:354,T35120:262,T33980:243]
+  GAME+0x40292                     samples=1638  cyc_pct= 3.72% threads=[T35120:295,T4088:227,T34232:204]
+  LARP+0x31f392                    samples=1805  cyc_pct= 3.66% threads=[T4088:256,T28284:242,T28384:231]
+  GAME+0x4ebdad1                   samples=1612  cyc_pct= 3.59% threads=[T35120:287,T4088:223,T34232:203]
+  LARP+0x333284                    samples=1493  cyc_pct= 3.57% threads=[T31800:324,T28284:270,T28384:167]
+  LARP+0x678e29                    samples=2022  cyc_pct= 3.54% threads=[T9992:1036,T37064:986]
+  LARP+0x6871e0                    samples=2021  cyc_pct= 3.54% threads=[T9992:1036,T37064:985]
+  GAME+0x359a3ef                   samples=1376  cyc_pct= 3.43% threads=[T31800:328,T28384:174,T34232:161]
+  GAME+0x6b7db                     samples=1525  cyc_pct= 3.39% threads=[T35120:273,T4088:216,T11680:189]
+  GAME+0x35950f6                   samples=1223  cyc_pct= 3.08% threads=[T31800:291,T28384:154,T34232:146]
+  LARP+0x5cf8cc                    samples=1589  cyc_pct= 3.06% threads=[T9992:809,T37064:780]
+  LARP+0x676584                    samples=1588  cyc_pct= 3.06% threads=[T9992:809,T37064:779]
+  LARP+0x5d7d0c                    samples=1570  cyc_pct= 3.03% threads=[T9992:799,T37064:771]
+  nvgpucomp64.dll+0x1fe0359        samples=1050  cyc_pct= 2.98% threads=[T20588:592,T35952:458]
+  nvgpucomp64.dll+0x4615ad1        samples=1050  cyc_pct= 2.98% threads=[T20588:592,T35952:458]
+  nvgpucomp64.dll+0x46009ae        samples=1045  cyc_pct= 2.96% threads=[T20588:588,T35952:457]
+  nvgpucomp64.dll+0x33902d4        samples=1032  cyc_pct= 2.93% threads=[T20588:581,T35952:451]
+  nvgpucomp64.dll+0x4601d46        samples=1032  cyc_pct= 2.93% threads=[T20588:581,T35952:451]
+  nvgpucomp64.dll+0x3f77900        samples=1032  cyc_pct= 2.93% threads=[T20588:581,T35952:451]
+  nvgpucomp64.dll+0x3390208        samples=1032  cyc_pct= 2.93% threads=[T20588:581,T35952:451]
+  nvgpucomp64.dll+0x3f779e7        samples=1032  cyc_pct= 2.93% threads=[T20588:581,T35952:451]
+  nvgpucomp64.dll+0x1b2bd2         samples=938   cyc_pct= 2.85% threads=[T34660:221,T35952:172,T33492:152]
+  LARP+0xb32a0a                    samples=1521  cyc_pct= 2.85% threads=[T9992:780,T37064:741]
+  GAME+0x555e97c                   samples=1282  cyc_pct= 2.85% threads=[T35120:229,T4088:175,T34232:165]
+  nvgpucomp64.dll+0x113242b        samples=936   cyc_pct= 2.85% threads=[T34660:220,T35952:171,T33492:152]
+  nvgpucomp64.dll+0x1131e64        samples=932   cyc_pct= 2.84% threads=[T34660:219,T35952:172,T33492:149]
+  nvgpucomp64.dll+0x179fe2         samples=932   cyc_pct= 2.82% threads=[T34660:218,T35952:171,T33492:152]
+  nvgpucomp64.dll+0x1132104        samples=923   cyc_pct= 2.78% threads=[T34660:215,T35952:169,T33492:151]
+  GAME+0x1d7663                    samples=1386  cyc_pct= 2.66% threads=[T4088:322,T31800:179,T35120:167]
+  LARP+0x33e44e                    samples=1613  cyc_pct= 2.66% threads=[T11680:260,T34232:201,T28384:200]
+  LARP+0x347241                    samples=1605  cyc_pct= 2.65% threads=[T11680:258,T34232:201,T28384:197]
+  LARP+0x368eba                    samples=774   cyc_pct= 2.56% threads=[T28384:226,T11680:112,T33980:106]
+  LARP+0x364564                    samples=770   cyc_pct= 2.54% threads=[T28384:225,T11680:110,T33980:107]
+  nvwgf2umx.dll+0xc803eb           samples=951   cyc_pct= 2.50% threads=[T33492:152,T34660:137,T20588:129]
+  GAME+0x43c5dc6                   samples=1240  cyc_pct= 2.45% threads=[T4088:276,T31800:161,T35120:150]
+  LARP+0xb3196a                    samples=1274  cyc_pct= 2.44% threads=[T9992:650,T37064:624]
+  GAME+0x4e7e88d                   samples=1200  cyc_pct= 2.33% threads=[T4088:286,T31800:155,T35120:145]
+  LARP+0x2432b0                    samples=1455  cyc_pct= 2.30% threads=[T31804:1455]
+  nvwgf2umx.dll+0xc895e5           samples=733   cyc_pct= 2.27% threads=[T34660:159,T35952:144,T27504:109]
+  GAME+0xd8a24d                    samples=1213  cyc_pct= 2.24% threads=[T4088:307,T31800:159,T35120:148]
+  GAME+0x4fd10ce                   samples=1210  cyc_pct= 2.23% threads=[T4088:306,T31800:159,T35120:148]
+  GAME+0x43c6238                   samples=1099  cyc_pct= 2.17% threads=[T4088:269,T31800:151,T35120:127]
+  nvwgf2umx.dll+0xc859c5           samples=703   cyc_pct= 2.16% threads=[T34660:151,T35952:138,T33492:109]
+  LARP+0x12fdb6                    samples=1958  cyc_pct= 2.15% threads=[T28284:666,T31800:505,T28384:447]
+  GAME+0x4e54c4a                   samples=963   cyc_pct= 2.14% threads=[T35120:171,T4088:139,T34232:125]
+  LARP+0x332005                    samples=1291  cyc_pct= 2.14% threads=[T11680:196,T34232:168,T28384:163]
+  GAME+0x16efabb                   samples=983   cyc_pct= 2.11% threads=[T35120:203,T28384:200,T11680:152]
+  nvgpucomp64.dll+0x244a89d        samples=694   cyc_pct= 2.06% threads=[T34660:189,T28320:177,T27504:158]
+  GAME+0x43c600d                   samples=1072  cyc_pct= 2.05% threads=[T4088:276,T31800:146,T11680:130]
+  nvwgf2umx.dll+0xc7fe09           samples=818   cyc_pct= 2.05% threads=[T33492:125,T34660:116,T20588:114]
+  LARP+0x54c4e1                    samples=1198  cyc_pct= 2.04% threads=[T31804:1198]
+  GAME+0x23cf2d3                   samples=1842  cyc_pct= 2.03% threads=[T34420:1842]
+  LARP+0x12df02                    samples=1859  cyc_pct= 2.00% threads=[T34420:1859]
+  nvgpucomp64.dll+0x1b387d         samples=633   cyc_pct= 1.99% threads=[T34660:143,T35952:133,T27504:91]
+  GAME+0x23cf104                   samples=1795  cyc_pct= 1.99% threads=[T34420:1795]
+  nvwgf2umx.dll+0x90aadd           samples=628   cyc_pct= 1.98% threads=[T34660:141,T35952:130,T27504:92]
+  GAME+0x23cf4f2                   samples=1842  cyc_pct= 1.97% threads=[T34420:1842]
+  nvwgf2umx.dll+0x91acb5           samples=756   cyc_pct= 1.96% threads=[T33492:119,T34660:109,T3708:102]
+  GAME+0x44ba454                   samples=992   cyc_pct= 1.96% threads=[T4088:247,T31800:126,T35120:123]
+  nvwgf2umx.dll+0x11b49a7          samples=755   cyc_pct= 1.95% threads=[T33492:119,T34660:109,T3708:102]
+  GAME+0x5207c17                   samples=794   cyc_pct= 1.94% threads=[T37072:794]
+  GAME+0x256fb83                   samples=1640  cyc_pct= 1.92% threads=[T32896:227,T30260:221,T3764:161]
+  nvwgf2umx.dll+0x9171f3           samples=740   cyc_pct= 1.92% threads=[T33492:117,T34660:106,T3708:102]
+  nvwgf2umx.dll+0xc88b89           samples=740   cyc_pct= 1.92% threads=[T33492:117,T34660:106,T3708:102]
+  nvwgf2umx.dll+0x11af165          samples=738   cyc_pct= 1.92% threads=[T33492:115,T34660:109,T20588:100]
+  GAME+0x4dd1f4e                   samples=1815  cyc_pct= 1.92% threads=[T14896:487,T29612:354,T20592:349]
+  GAME+0x325c075                   samples=1036  cyc_pct= 1.91% threads=[T4088:250,T35120:147,T33980:135]
+  nvwgf2umx.dll+0x122cc92          samples=731   cyc_pct= 1.90% threads=[T33492:114,T34660:108,T20588:99]
+  GAME+0x60ed9f                    samples=728   cyc_pct= 1.89% threads=[T28284:130,T4088:97,T31800:94]
+  GAME+0x34eee7                    samples=767   cyc_pct= 1.88% threads=[T37072:767]
+  nvgpucomp64.dll+0x2446ca5        samples=629   cyc_pct= 1.85% threads=[T34660:172,T28320:167,T27504:145]
+  nvgpucomp64.dll+0x24446c4        samples=627   cyc_pct= 1.84% threads=[T34660:171,T28320:167,T27504:145]
+  GAME+0x13a78                     samples=1751  cyc_pct= 1.84% threads=[T14896:476,T29612:341,T20592:334]
+  GAME+0x125929f                   samples=547   cyc_pct= 1.81% threads=[T34232:99,T33980:82,T4088:81]
+  GAME+0x60f7d2                    samples=690   cyc_pct= 1.77% threads=[T28284:124,T35120:90,T4088:90]
+  GAME+0x25d7fa8                   samples=1652  cyc_pct= 1.76% threads=[T14896:450,T29612:321,T14872:311]
+  GAME+0x25703c4                   samples=1196  cyc_pct= 1.76% threads=[T30260:230,T15520:193,T3764:178]
+  GAME+0x11f4d2                    samples=996   cyc_pct= 1.75% threads=[T4088:279,T31800:131,T35120:113]
+  GAME+0x148193b                   samples=701   cyc_pct= 1.73% threads=[T37072:701]
+  GAME+0x325b658                   samples=781   cyc_pct= 1.71% threads=[T31800:122,T35120:109,T11680:103]
+  nvgpucomp64.dll+0x2443f2d        samples=576   cyc_pct= 1.71% threads=[T28320:158,T34660:155,T27504:141]
+  nvwgf2umx.dll+0x11b2b89          samples=659   cyc_pct= 1.71% threads=[T33492:101,T34660:96,T3708:89]
+  GAME+0x1258c3d                   samples=752   cyc_pct= 1.69% threads=[T35120:144,T31800:101,T34232:97]
+  GAME+0x24821e3                   samples=976   cyc_pct= 1.68% threads=[T31804:976]
+  nvgpucomp64.dll+0x244412c        samples=562   cyc_pct= 1.66% threads=[T28320:157,T34660:146,T27504:139]
+  GAME+0x4e33f98                   samples=882   cyc_pct= 1.61% threads=[T4088:210,T35120:127,T33980:118]
+  GAME+0x6d8f02                    samples=722   cyc_pct= 1.59% threads=[T37072:720,T33780:2]
+  ntdll.dll+0x1d56a                samples=1159  cyc_pct= 1.55% threads=[T15520:261,T30260:188,T3764:112]
+  ntdll.dll+0x167214               samples=1153  cyc_pct= 1.54% threads=[T15520:260,T30260:188,T3764:111]
+  GAME+0x43a72f2                   samples=690   cyc_pct= 1.54% threads=[T37072:688,T33780:2]
+  nvgpucomp64.dll+0x1b2bf2         samples=481   cyc_pct= 1.53% threads=[T34660:116,T35952:105,T27504:68]
+  nvgpucomp64.dll+0x1b3cfed        samples=481   cyc_pct= 1.53% threads=[T34660:116,T35952:105,T27504:68]
+  nvgpucomp64.dll+0x24444ac        samples=508   cyc_pct= 1.51% threads=[T28320:151,T34660:137,T27504:116]
+  GAME+0x111d152                   samples=526   cyc_pct= 1.48% threads=[T34232:79,T31800:78,T11680:71]
+
+=== TOP_GAME_TO_EXTERNAL_CALLS ===
+  GAME+0x4da4218 -> ntdll.dll+0x167214               samples=816   cyc_pct= 1.09%
+  GAME+0x24902b2 -> ntdll.dll+0x166bc4               samples=257   cyc_pct= 0.82%
+  GAME+0x221c3be -> ntdll.dll+0x88fb7                samples=472   cyc_pct= 0.56%
+  GAME+0x758e8 -> LARP+0x4b2025                    samples=160   cyc_pct= 0.45%
+  GAME+0x248cbc1 -> LARP+0x4feac0                    samples=3     cyc_pct= 0.21%
+  GAME+0x4ec5496 -> ntdll.dll+0x166bc4               samples=232   cyc_pct= 0.20%
+  GAME+0x4da417f -> ntdll.dll+0x167214               samples=119   cyc_pct= 0.19%
+  GAME+0x555e97c -> LARP+0x3e3c52                    samples=77    cyc_pct= 0.18%
+  GAME+0x2ef362 -> ntdll.dll+0x166bc4               samples=705   cyc_pct= 0.17%
+  GAME+0x24902b2 -> LARP+0x4b1ffb                    samples=39    cyc_pct= 0.13%
+  GAME+0x24902b2 -> LARP+0xb05329                    samples=24    cyc_pct= 0.13%
+  GAME+0x248cbc1 -> LARP+0x31dd17                    samples=46    cyc_pct= 0.13%
+  GAME+0x555e97c -> LARP+0x3e0c3b                    samples=54    cyc_pct= 0.12%
+  GAME+0x248cbc1 -> nvwgf2umx.dll+0x7c8cc4           samples=56    cyc_pct= 0.12%
+  GAME+0xa05d85 -> LARP+0x4b2025                    samples=145   cyc_pct= 0.11%
+  GAME+0xb5c854 -> VCRUNTIME140.dll+0x10e4b         samples=94    cyc_pct= 0.10%
+  GAME+0x24902b2 -> LARP+0x4b1ff2                    samples=30    cyc_pct= 0.10%
+  GAME+0x32113 -> win32u.dll+0x5be4                samples=1     cyc_pct= 0.10%
+  GAME+0x248cbc1 -> nvwgf2umx.dll+0x8f5278           samples=35    cyc_pct= 0.10%
+  GAME+0x16f0426 -> LARP+0x4b2025                    samples=25    cyc_pct= 0.09%
+  GAME+0x555e97c -> LARP+0x31c712                    samples=41    cyc_pct= 0.09%
+  GAME+0x4d9de06 -> LARP+0x3090e2                    samples=59    cyc_pct= 0.09%
+  GAME+0x24821e3 -> win32u.dll+0x5f64                samples=56    cyc_pct= 0.09%
+  GAME+0x32113 -> D3D12Core.dll+0x2fc778           samples=53    cyc_pct= 0.09%
+  GAME+0x248cbc1 -> LARP+0x32d1fb                    samples=31    cyc_pct= 0.08%
+  GAME+0x2474cd4 -> nvwgf2umx.dll+0x5fab60           samples=2     cyc_pct= 0.08%
+  GAME+0x384d3 -> LARP+0x4b2025                    samples=64    cyc_pct= 0.08%
+  GAME+0x248cbc1 -> LARP+0x471193                    samples=33    cyc_pct= 0.08%
+  GAME+0x248cbc1 -> nvwgf2umx.dll+0x47f7b3           samples=27    cyc_pct= 0.07%
+  GAME+0x248cbc1 -> LARP+0x31f2d0                    samples=26    cyc_pct= 0.07%
+  GAME+0x24821e3 -> win32u.dll+0x5f24                samples=16    cyc_pct= 0.07%
+  GAME+0x248cbc1 -> nvwgf2umx.dll+0x3a00a9           samples=28    cyc_pct= 0.07%
+  GAME+0x24907c6 -> LARP+0x3537ca                    samples=18    cyc_pct= 0.07%
+  GAME+0x2474676 -> ntdll.dll+0x1667a4               samples=4     cyc_pct= 0.07%
+  GAME+0x16f053c -> VCRUNTIME140.dll+0x10e4b         samples=24    cyc_pct= 0.07%
+  GAME+0x248cbc1 -> nvwgf2umx.dll+0x4f2da1           samples=31    cyc_pct= 0.07%
+  GAME+0x248cbc1 -> nvwgf2umx.dll+0x7c8cac           samples=28    cyc_pct= 0.07%
+  GAME+0x4e33f98 -> LARP+0x3e0c3b                    samples=37    cyc_pct= 0.06%
+  GAME+0x248cbc1 -> LARP+0x32c5fd                    samples=25    cyc_pct= 0.06%
+  GAME+0x248cbc1 -> nvwgf2umx.dll+0x3a00ad           samples=30    cyc_pct= 0.06%
+  GAME+0x248cbc1 -> nvwgf2umx.dll+0x4569c8           samples=28    cyc_pct= 0.06%
+  GAME+0x24907c6 -> LARP+0x353348                    samples=13    cyc_pct= 0.06%
+  GAME+0x16f1e2e -> VCRUNTIME140.dll+0x10e4b         samples=14    cyc_pct= 0.06%
+  GAME+0x248cbc1 -> LARP+0x3e2db0                    samples=20    cyc_pct= 0.06%
+  GAME+0x4f8ebec -> ntdll.dll+0x1667a4               samples=108   cyc_pct= 0.06%
+  GAME+0x9261d -> VCRUNTIME140.dll+0x10e4b         samples=28    cyc_pct= 0.06%
+  GAME+0x248cbc1 -> LARP+0x59bc94                    samples=21    cyc_pct= 0.05%
+  GAME+0x248cbc1 -> LARP+0x31f1cc                    samples=21    cyc_pct= 0.05%
+  GAME+0x24821e3 -> ntdll.dll+0x1665a4               samples=10    cyc_pct= 0.05%
+  GAME+0x325b658 -> LARP+0x3e3c52                    samples=18    cyc_pct= 0.05%
+  GAME+0x248cbc1 -> nvwgf2umx.dll+0x456b56           samples=21    cyc_pct= 0.05%
+  GAME+0x32113 -> LARP+0x452d58                    samples=34    cyc_pct= 0.05%
+  GAME+0x24902b2 -> LARP+0x3f91b5                    samples=18    cyc_pct= 0.05%
+  GAME+0x555e97c -> LARP+0x334890                    samples=26    cyc_pct= 0.05%
+  GAME+0x4d9de06 -> LARP+0x544cda                    samples=29    cyc_pct= 0.05%
+  GAME+0x24902b2 -> ntdll.dll+0x5627c                samples=11    cyc_pct= 0.05%
+  GAME+0x4ebd9d3 -> LARP+0x145f40                    samples=23    cyc_pct= 0.05%
+  GAME+0x24821e3 -> ntdll.dll+0x16a167               samples=4     cyc_pct= 0.05%
+  GAME+0x4e33f98 -> LARP+0x31c712                    samples=27    cyc_pct= 0.05%
+  GAME+0x248cbc1 -> LARP+0x32d80d                    samples=17    cyc_pct= 0.05%
+  GAME+0x24902b2 -> LARP+0xb0507a                    samples=16    cyc_pct= 0.05%
+  GAME+0x248cbc1 -> LARP+0x544ed8                    samples=17    cyc_pct= 0.05%
+  GAME+0x2474cd4 -> ntdll.dll+0x16a167               samples=38    cyc_pct= 0.05%
+  GAME+0x24902b2 -> LARP+0x212268                    samples=14    cyc_pct= 0.05%
+  GAME+0x4dad18b -> VCRUNTIME140.dll+0x1136b         samples=25    cyc_pct= 0.05%
+  GAME+0x24821e3 -> D3D12Core.dll+0x33a32c           samples=1     cyc_pct= 0.05%
+  GAME+0x24902b2 -> LARP+0x356c4a                    samples=16    cyc_pct= 0.05%
+  GAME+0x4dcc859 -> VCRUNTIME140.dll+0x1136b         samples=17    cyc_pct= 0.05%
+  GAME+0x555e97c -> LARP+0x4ea26d                    samples=18    cyc_pct= 0.05%
+  GAME+0x248cbc1 -> LARP+0x3e0c3b                    samples=20    cyc_pct= 0.04%
+  GAME+0x56bba -> LARP+0x3e2db0                    samples=18    cyc_pct= 0.04%
+  GAME+0x248cbc1 -> D3D12Core.dll+0x8337             samples=21    cyc_pct= 0.04%
+  GAME+0x4fd2bdd -> VCRUNTIME140.dll+0x1215a         samples=36    cyc_pct= 0.04%
+  GAME+0x248cbc1 -> D3D12Core.dll+0x7b5ab            samples=14    cyc_pct= 0.04%
+  GAME+0x248cbc1 -> LARP+0x31ff0c                    samples=16    cyc_pct= 0.04%
+  GAME+0x32113 -> LARP+0x452db6                    samples=27    cyc_pct= 0.04%
+  GAME+0x4d9f369 -> LARP+0x544cda                    samples=20    cyc_pct= 0.04%
+  GAME+0x24821e3 -> LARP+0x3e3ee8                    samples=25    cyc_pct= 0.04%
+  GAME+0x16eff00 -> ntdll.dll+0x168454               samples=7     cyc_pct= 0.04%
+  GAME+0x4db1386 -> ucrtbase.dll+0xa806c             samples=1     cyc_pct= 0.04%
+
+=== TOP_CRITICAL_WAIT_CHAINS (threads with >=40 active samples) ===
+  T36500  (LARP+0x6dec20     ) samples=13174 avg_phase=17.2ms | ntdll!NtDelayExecution | GAME+0x3da3da9 < GAME+0x2215eca
+  T12824  (LARP+0x6dec20     ) samples=13117 avg_phase=17.2ms | ntdll!NtWaitForSingleObject | GAME+0x22511f < GAME+0x2a8bc5c < GAME+0x2215eca
+  T3708   (D3D Background Thread 5) samples=13087 avg_phase=17.1ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x618ee < KERNELBASE.dll+0x1ae38 < D3D12Core.dll+0x2bfa6a < D3D12Core.dll+0x1d1702
+  T3020   (nvwgf2umx.dll+0xfd733c) samples=13077 avg_phase=17.2ms | ntdll!NtWaitForSingleObject | KERNELBASE.dll+0x1427f < nvwgf2umx.dll+0x7f17b2 < nvwgf2umx.dll+0xfd7396 < KERNEL32.DLL+0x2dda7
+  T27656  (LARP+0x6dec20     ) samples=12995 avg_phase=17.3ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x1ba2b < KERNELBASE.dll+0x1bea8 < larp-image-cb71456919aada87.dll+0x237d8 < larp-image-cb71456919aada87.dll+0xa505
+  T28764  (larp-heap-ahead   ) samples=12950 avg_phase=16.8ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x88fd3 < KERNELBASE.dll+0xddce8 < LARP+0x535f40 < LARP+0x5334cc
+  T27272  (larp-caption      ) samples=12897 avg_phase=17.1ms | ntdll!NtWaitForSingleObject | KERNELBASE.dll+0x1427f < LARP+0xacafca < LARP+0x53b0b8 < LARP+0x5327b9
+  T24748  (LARP+0x6dec20     ) samples=12890 avg_phase=17.4ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x1ba2b < KERNELBASE.dll+0x1bea8 < larp-image-cb71456919aada87.dll+0x237d8 < larp-image-cb71456919aada87.dll+0xa505
+  T32632  (LARP+0x6dec20     ) samples=12887 avg_phase=17.2ms | ntdll!NtWaitForSingleObject | GAME+0x22511f < GAME+0x25782e2 < GAME+0x2578607 < GAME+0x2215eca
+  T7320   (LARP+0x6dec20     ) samples=12847 avg_phase=17.2ms | ntdll!NtWaitForSingleObject | GAME+0x22511f < GAME+0x25782e2 < GAME+0x2578607 < GAME+0x2215eca
+  T3984   (LARP+0xacc5a0     ) samples=12833 avg_phase=17.2ms | ntdll!NtWaitForSingleObject | KERNELBASE.dll+0x1427f < LARP+0xacafca < LARP+0x68699c < LARP+0x6794a9
+  T30868  (larp XMA decoder 0) samples=12820 avg_phase=17.2ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x88fd3 < KERNELBASE.dll+0xddce8 < LARP+0x6862d4 < LARP+0x678e09
+  T4692   (larp XMA decoder 1) samples=12808 avg_phase=17.2ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x88fd3 < KERNELBASE.dll+0xddce8 < LARP+0x6862d4 < LARP+0x678e09
+  T37164  (LARP+0xacc5a0     ) samples=12798 avg_phase=17.2ms | ntdll!NtWaitForSingleObject | KERNELBASE.dll+0x1427f < LARP+0xacafca < LARP+0x60e501 < LARP+0x67a0e5
+  T29792  (D3D Background Thread 2) samples=12770 avg_phase=17.3ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x618ee < KERNELBASE.dll+0x1ae38 < D3D12Core.dll+0x2bfa6a < D3D12Core.dll+0x1d1702
+  T37232  (LARP+0x6dec20     ) samples=12768 avg_phase=17.3ms | ntdll!NtWaitForSingleObject | GAME+0x22511f < GAME+0x25782e2 < GAME+0x2578607 < GAME+0x2215eca
+  T10448  (larp-land         ) samples=12726 avg_phase=17.2ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x88fd3 < KERNELBASE.dll+0xddce8 < LARP+0x2954b1 < LARP+0x533aa9
+  T28320  (D3D Background Thread 4) samples=12528 avg_phase=17.2ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x618ee < KERNELBASE.dll+0x1ae38 < D3D12Core.dll+0x2bfa6a < D3D12Core.dll+0x1d1702
+  T20588  (D3D Background Thread 0) samples=12338 avg_phase=17.2ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x618ee < KERNELBASE.dll+0x1ae38 < D3D12Core.dll+0x2bfa6a < D3D12Core.dll+0x1d1702
+  T14872  (LARP+0x6dec20     ) samples=12319 avg_phase=17.2ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  T5688   (larp-opus-1       ) samples=12317 avg_phase=17.3ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x88fd3 < KERNELBASE.dll+0xddce8 < LARP+0x70bb7c < LARP+0x678df9
+  T33492  (D3D Background Thread 3) samples=12279 avg_phase=17.3ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x618ee < KERNELBASE.dll+0x1ae38 < D3D12Core.dll+0x2bfa6a < D3D12Core.dll+0x1d1702
+  T37064  (dstorage 0        ) samples=12229 avg_phase=17.3ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x88fd3 < KERNELBASE.dll+0xddce8 < LARP+0x5d5e6f < LARP+0x678e29
+  T37924  (LARP+0x6dec20     ) samples=12175 avg_phase=17.2ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  T9992   (dstorage 1        ) samples=12172 avg_phase=17.3ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x88fd3 < KERNELBASE.dll+0xddce8 < LARP+0x5d5e6f < LARP+0x678e29
+  T35952  (D3D Background Thread 1) samples=12171 avg_phase=17.4ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x618ee < KERNELBASE.dll+0x1ae38 < D3D12Core.dll+0x2bfa6a < D3D12Core.dll+0x1d1702
+  T27504  (D3D Background Thread 7) samples=12144 avg_phase=17.3ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x618ee < KERNELBASE.dll+0x1ae38 < D3D12Core.dll+0x2bfa6a < D3D12Core.dll+0x1d1702
+  T34156  (LARP+0x6dec20     ) samples=12143 avg_phase=17.3ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  T14896  (LARP+0x6dec20     ) samples=12131 avg_phase=17.3ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  T24716  (larp-opus-0       ) samples=12081 avg_phase=17.2ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x88fd3 < KERNELBASE.dll+0xddce8 < LARP+0x70bb7c < LARP+0x678df9
+  T24028  (uiautomationcore.dll+0x162f60) samples=12058 avg_phase=17.1ms | ntdll!NtWaitForMultipleObjects | KERNELBASE.dll+0x1ab53 < KERNELBASE.dll+0x1aa21 < uiautomationcore.dll+0x3f2f6 < uiautomationcore.dll+0x162f69
+  T20592  (LARP+0x6dec20     ) samples=12054 avg_phase=17.5ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  T29612  (LARP+0x6dec20     ) samples=12005 avg_phase=17.3ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  T29156  (LARP+0x6dec20     ) samples=11953 avg_phase=17.6ms | ntdll!NtWaitForSingleObject | GAME+0x22511f < GAME+0x25782e2 < GAME+0x2578607 < GAME+0x2215eca
+  T12656  (larp-dsp          ) samples=11950 avg_phase=17.2ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x88fd3 < KERNELBASE.dll+0xddce8 < LARP+0x6866c4 < LARP+0x678e39
+  T33776  (LARP+0x6dec20     ) samples=11908 avg_phase=17.6ms | ntdll!NtWaitForSingleObject | GAME+0x221957f < GAME+0x25933da < GAME+0x2215eca
+  T34660  (D3D Background Thread 6) samples=11858 avg_phase=17.4ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x618ee < KERNELBASE.dll+0x1ae38 < D3D12Core.dll+0x2bfa6a < D3D12Core.dll+0x1d1702
+  T30372  (LARP+0x6dec20     ) samples=11820 avg_phase=17.4ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  T10064  (LARP+0x6dec20     ) samples=11785 avg_phase=17.3ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  T5696   (LARP+0x6dec20     ) samples=11698 avg_phase=17.5ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  T32896  (LARP+0x6dec20     ) samples=11615 avg_phase=17.5ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  T28284  (LARP+0x6dec20     ) samples=11323 avg_phase=17.9ms | ntdll!NtWaitForSingleObject | GAME+0x43c421e < GAME+0x2215eca
+  T3764   (LARP+0x6dec20     ) samples=11288 avg_phase=17.6ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  T33980  (LARP+0x6dec20     ) samples=11194 avg_phase=17.9ms | ntdll!NtWaitForSingleObject | GAME+0x43c421e < GAME+0x2215eca
+  T12720  (LARP+0x6dec20     ) samples=11122 avg_phase=18.9ms | ntdll!NtWaitForSingleObject | GAME+0x3a1a200 < GAME+0x2215eca
+  T4088   (LARP+0x6dec20     ) samples=11085 avg_phase=17.9ms | ntdll!NtWaitForSingleObject | GAME+0x43c421e < GAME+0x2215eca
+  T31800  (LARP+0x6dec20     ) samples=11078 avg_phase=18.1ms | ntdll!NtWaitForSingleObject | GAME+0x43c421e < GAME+0x2215eca
+  T34232  (LARP+0x6dec20     ) samples=10987 avg_phase=18.0ms | ntdll!NtWaitForSingleObject | GAME+0x43c421e < GAME+0x2215eca
+  T11680  (LARP+0x6dec20     ) samples=10955 avg_phase=18.1ms | ntdll!NtWaitForSingleObject | GAME+0x43c421e < GAME+0x2215eca
+  T28384  (LARP+0x6dec20     ) samples=10784 avg_phase=18.1ms | ntdll!NtWaitForSingleObject | GAME+0x43c421e < GAME+0x2215eca
+  T35120  (LARP+0x6dec20     ) samples=10749 avg_phase=18.1ms | ntdll!NtWaitForSingleObject | GAME+0x43c421e < GAME+0x2215eca
+  T15520  (LARP+0x6dec20     ) samples=10714 avg_phase=17.4ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  T30260  (LARP+0x6dec20     ) samples=10533 avg_phase=17.9ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  T25912  (LARP+0x6dec20     ) samples=10468 avg_phase=17.7ms | ntdll!NtDelayExecution | GAME+0x25a595c < GAME+0x25a5764 < GAME+0x2215eca
+  T37072  (LARP+0x6dec20     ) samples=8624  avg_phase=17.8ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  T37076  (larp-card-clock-graphics) samples=7058  avg_phase=18.4ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x88fd3 < KERNELBASE.dll+0xddce8 < LARP+0x28a8a9 < LARP+0x532799
+  T23676  (larp-relay        ) samples=7001  avg_phase=19.2ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x88fd3 < KERNELBASE.dll+0xddce8 < LARP+0x288488 < LARP+0x533a99
+  T25768  (title-main        ) samples=6190  avg_phase=20.8ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x23cf735 < GAME+0x8126a7 < GAME+0x53ec040 < GAME+0x53ebf3a < GAME+0x661f0
+  T37076  (larp-card-clock-graphics) samples=6123  avg_phase=15.8ms | ntdll!NtWaitForSingleObject | KERNELBASE.dll+0x1427f < LARP+0x28aa0c < LARP+0x532799 < LARP+0x3b621b
+  T31804  (LARP+0x6dec20     ) samples=6029  avg_phase=16.3ms | ntdll!NtWaitForSingleObject | GAME+0x248240b < GAME+0x2215eca
+  T23676  (larp-relay        ) samples=5826  avg_phase=15.1ms | ntdll!NtWaitForSingleObject | KERNELBASE.dll+0x1427f < LARP+0x234b03 < LARP+0x2886d8 < LARP+0x533a99
+  T34420  (LARP+0x6dec20     ) samples=5572  avg_phase=18.4ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4e7f358 < GAME+0x6259 < GAME+0xcd73d9 < GAME+0xcd72e7 < GAME+0x24848bd
+  T31804  (LARP+0x6dec20     ) samples=4908  avg_phase=15.7ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4e7f358 < GAME+0x6259 < GAME+0x2481f73 < GAME+0x2215eca
+  T34420  (LARP+0x6dec20     ) samples=4258  avg_phase=13.7ms | ntdll!NtWaitForSingleObject | GAME+0x43c3d5d < GAME+0x23cf4f2 < GAME+0x23cf2d3 < GAME+0x23cf104 < GAME+0x2215eca
+  T25912  (LARP+0x6dec20     ) samples=2560  avg_phase=15.2ms | ntdll!NtWaitForSingleObject | GAME+0x5271890 < GAME+0x43ba85 < GAME+0x25a58d5 < GAME+0x25a5764 < GAME+0x2215eca
+  T25768  (title-main        ) samples=1923  avg_phase=13.4ms | ntdll!NtDelayExecution | GAME+0x53ec040 < GAME+0x53ebf3a < GAME+0x661f0 < GAME+0x1d109c9 < GAME+0x5a91c0d < GAME+0x56a1e5a
+  T25768  (title-main        ) samples=1107  avg_phase=13.9ms | ntdll!NtWaitForSingleObject | GAME+0x509898d < GAME+0x6c539a < GAME+0x6c5360 < GAME+0x21b6d20 < GAME+0x81269b < GAME+0x53ec040
+  T25768  (title-main        ) samples=572   avg_phase=12.5ms | ntdll!NtWaitForSingleObject | GAME+0x509898d < GAME+0x67b779 < GAME+0x67b74e < GAME+0x54267e5 < GAME+0x21b6cee < GAME+0x81269b
+  T25768  (title-main        ) samples=545   avg_phase=13.1ms | ntdll!NtWaitForSingleObject | GAME+0x509898d < GAME+0x674b2d < GAME+0xb18e3c < GAME+0x54267e5 < GAME+0x21b6cee < GAME+0x81269b
+  T25768  (title-main        ) samples=543   avg_phase=15.9ms | ntdll!NtWaitForSingleObject | GAME+0x5df645 < GAME+0x8c4ea0 < GAME+0x2671d83 < GAME+0x21c1d60 < GAME+0x54267e5 < GAME+0x21b6cee
+  T12720  (LARP+0x6dec20     ) samples=449   avg_phase= 5.1ms | ntdll!NtDelayExecution | GAME+0x3a1a214 < GAME+0x2215eca
+  T34420  (LARP+0x6dec20     ) samples=444   avg_phase=20.2ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x23cf4dc < GAME+0x23cf2d3 < GAME+0x23cf104 < GAME+0x2215eca
+  T34420  (LARP+0x6dec20     ) samples=386   avg_phase=31.7ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x4fb0ac4 < GAME+0x24747af < GAME+0x24848c5 < GAME+0xc9e603 < GAME+0x1209a0 < GAME+0x11fdbd
+  T34420  (LARP+0x6dec20     ) samples=374   avg_phase=22.6ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x23cf5b9 < GAME+0x23cf554 < GAME+0x23cf2d3 < GAME+0x23cf104 < GAME+0x2215eca
+  T25768  (title-main        ) samples=326   avg_phase=14.4ms | ntdll!NtWaitForSingleObject | GAME+0x509898d < GAME+0x3d97378 < GAME+0x3d97321 < GAME+0x23cf786 < GAME+0x8126a7 < GAME+0x53ec040
+  T12720  (LARP+0x6dec20     ) samples=325   avg_phase= 9.7ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x2ef27a < GAME+0x51b464f < GAME+0x3a1a354 < GAME+0x2215eca
+  T25768  (title-main        ) samples=267   avg_phase=13.1ms | ntdll!NtWaitForSingleObject | GAME+0x509898d < GAME+0x7b5a9d < GAME+0x21b6d0d < GAME+0x81269b < GAME+0x53ec040 < GAME+0x53ebf3a
+  T27272  (larp-caption      ) samples=214   avg_phase=19.4ms | win32u.dll+0x1384 | USER32.dll+0x173c6 < USER32.dll+0x4b6d4 < LARP+0x53b137 < LARP+0x5327b9
+  T25768  (title-main        ) samples=209   avg_phase=12.4ms | ntdll!NtWaitForSingleObject | GAME+0x2064e5f < GAME+0x390e097 < GAME+0x2671d8f < GAME+0x21c1d60 < GAME+0x54267e5 < GAME+0x21b6cee
+  T25768  (title-main        ) samples=207   avg_phase=11.6ms | ntdll!NtWaitForSingleObject | GAME+0x509898d < GAME+0x29e0b25 < GAME+0xb1aee7 < GAME+0x542680d < GAME+0x21b6cee < GAME+0x81269b
+  T25768  (title-main        ) samples=194   avg_phase=15.3ms | ntdll!NtWaitForSingleObject | GAME+0x509898d < GAME+0xa612ae < GAME+0xa61280 < GAME+0x390e03a < GAME+0x2671d8f < GAME+0x21c1d60
+  T31804  (LARP+0x6dec20     ) samples=137   avg_phase=32.5ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x24821e3 < GAME+0x2215eca
+  T25768  (title-main        ) samples=133   avg_phase=15.3ms | ntdll!NtWaitForSingleObject | GAME+0x5df645 < GAME+0x6c3950 < GAME+0x54267e5 < GAME+0x21b6cee < GAME+0x81269b < GAME+0x53ec040
+  T24028  (uiautomationcore.dll+0x162f60) samples=101   avg_phase=23.5ms | win32u.dll+0x1384 | USER32.dll+0x42d8b < uiautomationcore.dll+0x85ff3 < uiautomationcore.dll+0x85d57 < uiautomationcore.dll+0x17fd5
+  T24028  (uiautomationcore.dll+0x162f60) samples=80    avg_phase=22.9ms | win32u.dll+0x1384 | USER32.dll+0x42d8b < uiautomationcore.dll+0x85ff3 < uiautomationcore.dll+0x85d57 < uiautomationcore.dll+0x8778b
+  T28284  (LARP+0x6dec20     ) samples=77    avg_phase= 6.4ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x35677fd < GAME+0x15b4b80 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+  T25768  (title-main        ) samples=71    avg_phase=11.0ms | ntdll!NtWaitForSingleObject | GAME+0x258dba6 < GAME+0x3d97364 < GAME+0x3d97321 < GAME+0x23cf786 < GAME+0x8126a7 < GAME+0x53ec040
+  T24028  (uiautomationcore.dll+0x162f60) samples=68    avg_phase=22.9ms | win32u.dll+0x1384 | USER32.dll+0x42d8b < uiautomationcore.dll+0x85ff3 < uiautomationcore.dll+0x85d57 < uiautomationcore.dll+0xaa942
+  T24028  (uiautomationcore.dll+0x162f60) samples=60    avg_phase=25.3ms | win32u.dll+0x1384 | USER32.dll+0x42d4a < uiautomationcore.dll+0xaafa8 < uiautomationcore.dll+0xaa839 < uiautomationcore.dll+0x16b744
+  T12720  (LARP+0x6dec20     ) samples=58    avg_phase=10.7ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x2ef210 < GAME+0x51b464f < GAME+0x3a1a354 < GAME+0x2215eca
+  T37072  (LARP+0x6dec20     ) samples=58    avg_phase=16.0ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x4f20932 < GAME+0x4f206ac < GAME+0x6d9145 < GAME+0x537f832 < GAME+0x221c29c < GAME+0x2215eca
+  T25768  (title-main        ) samples=56    avg_phase=15.0ms | ntdll!NtWaitForSingleObject | GAME+0x674abf < GAME+0x6cbecf < GAME+0x6cbad1 < GAME+0xac6ac1 < GAME+0x390e060 < GAME+0x2671d8f
+  T25768  (title-main        ) samples=54    avg_phase=14.9ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x1a23264 < GAME+0x4bacd33 < GAME+0x6cbf39 < GAME+0x6cbad1 < GAME+0xac6ac1
+  T35120  (LARP+0x6dec20     ) samples=46    avg_phase= 6.2ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x47df94 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+  T34420  (LARP+0x6dec20     ) samples=46    avg_phase=15.0ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4e7f358 < GAME+0x6259 < GAME+0x5c3d0 < GAME+0x43c3b46 < GAME+0x23cf4f2
+  T31800  (LARP+0x6dec20     ) samples=45    avg_phase=11.9ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x357d30e < GAME+0x15b5c70 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+  T34232  (LARP+0x6dec20     ) samples=41    avg_phase=11.8ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x47df94 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+  T25768  (title-main        ) samples=41    avg_phase=12.3ms | ntdll!NtWaitForSingleObject | GAME+0x258dba6 < GAME+0x3d97370 < GAME+0x3d97321 < GAME+0x23cf786 < GAME+0x8126a7 < GAME+0x53ec040
+  T25768  (title-main        ) samples=40    avg_phase=12.2ms | ntdll!NtWaitForSingleObject | GAME+0x64389f < GAME+0xac6ace < GAME+0x390e060 < GAME+0x2671d8f < GAME+0x21c1d60 < GAME+0x54267e5
+  T4088   (LARP+0x6dec20     ) samples=40    avg_phase=13.8ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x13543fb < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+  T25768  (title-main        ) samples=39    avg_phase=14.2ms | ntdll!NtWaitForSingleObject | GAME+0x444e683 < GAME+0x6cce3c < GAME+0x6cc174 < GAME+0x6cbf71 < GAME+0x6cbad1 < GAME+0xac6ac1
+  T31800  (LARP+0x6dec20     ) samples=39    avg_phase= 3.3ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4e7f358 < GAME+0x6259 < GAME+0x5c3d0 < GAME+0x43c42b1 < GAME+0x2215eca
+  T25768  (title-main        ) samples=36    avg_phase= 7.6ms | ntdll!NtWaitForSingleObject | GAME+0x5df645 < GAME+0x5df5ab < GAME+0x542680d < GAME+0x21b6cee < GAME+0x81269b < GAME+0x53ec040
+  T35120  (LARP+0x6dec20     ) samples=32    avg_phase= 6.7ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x43c433c < GAME+0x2215eca
+  T14896  (LARP+0x6dec20     ) samples=29    avg_phase=18.0ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x35a46d7 < GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69c4d < GAME+0x4eb13ae < GAME+0x25d7fa8
+  T29612  (LARP+0x6dec20     ) samples=28    avg_phase=19.0ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x35a46d7 < GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69c4d < GAME+0x4eb13ae < GAME+0x25d7fa8
+  T34232  (LARP+0x6dec20     ) samples=28    avg_phase=16.0ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x527bd2 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+  T33980  (LARP+0x6dec20     ) samples=27    avg_phase=15.5ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4e7f358 < GAME+0x6259 < GAME+0x5c3d0 < GAME+0x43c42b1 < GAME+0x2215eca
+  T14872  (LARP+0x6dec20     ) samples=25    avg_phase=23.7ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x35a46d7 < GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69c4d < GAME+0x4eb13ae < GAME+0x25d7fa8
+  T25768  (title-main        ) samples=25    avg_phase=15.7ms | ntdll!NtWaitForSingleObject | GAME+0x509898d < GAME+0x1da22f < GAME+0x542680d < GAME+0x21b6cd5 < GAME+0x81269b < GAME+0x53ec040
+  T20592  (LARP+0x6dec20     ) samples=25    avg_phase=15.4ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x35a46d7 < GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69c4d < GAME+0x4eb13ae < GAME+0x25d7fa8
+  T24028  (uiautomationcore.dll+0x162f60) samples=24    avg_phase=22.5ms | win32u.dll+0x1384 | USER32.dll+0x42d8b < uiautomationcore.dll+0x85ff3 < uiautomationcore.dll+0x85d57 < uiautomationcore.dll+0x888c3
+  T11680  (LARP+0x6dec20     ) samples=23    avg_phase= 8.9ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4e7f358 < GAME+0x6259 < GAME+0x5c3d0 < GAME+0x43c42b1 < GAME+0x2215eca
+  T10064  (LARP+0x6dec20     ) samples=22    avg_phase=23.5ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x35a46d7 < GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69c4d < GAME+0x4eb13ae < GAME+0x25d7fa8
+  T24028  (uiautomationcore.dll+0x162f60) samples=21    avg_phase=28.8ms | win32u.dll+0x1384 | USER32.dll+0x42d8b < uiautomationcore.dll+0x85ff3 < uiautomationcore.dll+0x8862b < uiautomationcore.dll+0x87fde
+  T35120  (LARP+0x6dec20     ) samples=21    avg_phase= 4.0ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4e7f358 < GAME+0x6259 < GAME+0x5c3d0 < GAME+0x43c42b1 < GAME+0x2215eca
+  T34232  (LARP+0x6dec20     ) samples=20    avg_phase= 6.5ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4e7f358 < GAME+0x6259 < GAME+0x5c3d0 < GAME+0x43c42b1 < GAME+0x2215eca
+  T28384  (LARP+0x6dec20     ) samples=20    avg_phase=21.8ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4e7f358 < GAME+0x6259 < GAME+0x5c3d0 < GAME+0x43c42b1 < GAME+0x2215eca
+  T4088   (LARP+0x6dec20     ) samples=19    avg_phase=14.1ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x27c21f9 < GAME+0x1353daf < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+  T14896  (LARP+0x6dec20     ) samples=18    avg_phase=23.4ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x35a4a31 < GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69c4d < GAME+0x4eb13ae < GAME+0x25d7fa8
+
+=== PER_THREAD_BREAKDOWN (top 32 active threads) ===
+THREAD T37072 "" start=LARP+0x6dec20 prio=12 cyc_pct=4.76% act=34.4% (4544/13226)
+  SELF  GAME+0x55d69d5                   samples=6    cyc_pct=0.18%
+  SELF  VCRUNTIME140.dll+0x1136b         samples=71   cyc_pct=0.15%
+  SELF  GAME+0x4dcc94a                   samples=47   cyc_pct=0.13%
+  SELF  GAME+0x4e64bb7                   samples=58   cyc_pct=0.12%
+  INCL  GAME+0x221c29c                   samples=4305 cyc_pct=8.46%
+  INCL  GAME+0x2215eca                   samples=4305 cyc_pct=8.46%
+  INCL  GAME+0x537f832                   samples=3124 cyc_pct=5.70%
+  INCL  GAME+0x5207c17                   samples=794  cyc_pct=1.94%
+  INCL  GAME+0x34eee7                    samples=767  cyc_pct=1.88%
+  WAIT  samples=8624 avg_phase=17.8ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  WAIT  samples=58   avg_phase=16.0ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x4f20932 < GAME+0x4f206ac < GAME+0x6d9145 < GAME+0x537f832 < GAME+0x221c29c < GAME+0x2215eca
+THREAD T15520 "" start=LARP+0x6dec20 prio=12 cyc_pct=4.46% act=18.8% (2488/13226)
+  SELF  ntdll.dll+0x167214               samples=260  cyc_pct=0.52%
+  SELF  ntdll.dll+0x88fb7                samples=54   cyc_pct=0.08%
+  SELF  LARP+0x4b2025                    samples=15   cyc_pct=0.04%
+  SELF  GAME+0x547bf2c                   samples=19   cyc_pct=0.03%
+  INCL  GAME+0x2215eca                   samples=2400 cyc_pct=3.84%
+  INCL  GAME+0x221c29c                   samples=2289 cyc_pct=3.68%
+  INCL  GAME+0x4eaa05a                   samples=1073 cyc_pct=1.70%
+  INCL  GAME+0x63e78                     samples=1009 cyc_pct=1.59%
+  INCL  GAME+0x257035e                   samples=551  cyc_pct=0.96%
+  WAIT  samples=10714 avg_phase=17.4ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  WAIT  samples=11   avg_phase=16.9ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x51f7011 < GAME+0x51f6ea5 < GAME+0x48964cd < GAME+0x221c29c < GAME+0x2215eca
+  WAIT  samples=2    avg_phase=14.5ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x6cc053 < GAME+0x51dce08 < GAME+0x48964cd < GAME+0x221c29c < GAME+0x2215eca
+  WAIT  samples=1    avg_phase=32.0ms | GAME+0x5121569 | GAME+0x32592e9 < GAME+0x3d95e49 < GAME+0x63e78 < GAME+0x4eaa05a < GAME+0x221c29c < GAME+0x2215eca
+  WAIT  samples=1    avg_phase=32.0ms | ntdll!NtWaitForSingleObject | GAME+0xc693fe < GAME+0xc69182 < GAME+0x2d67cab < GAME+0x2d6a4ce < GAME+0x257035e < GAME+0x221c29c
+THREAD T30260 "" start=LARP+0x6dec20 prio=12 cyc_pct=4.18% act=20.1% (2661/13226)
+  SELF  ntdll.dll+0x167214               samples=188  cyc_pct=0.25%
+  SELF  ntdll.dll+0x88fb7                samples=63   cyc_pct=0.10%
+  SELF  GAME+0x4e5388e                   samples=29   cyc_pct=0.04%
+  SELF  GAME+0x547bf2c                   samples=16   cyc_pct=0.02%
+  INCL  GAME+0x2215eca                   samples=2559 cyc_pct=3.79%
+  INCL  GAME+0x221c29c                   samples=2439 cyc_pct=3.61%
+  INCL  GAME+0x63e78                     samples=978  cyc_pct=1.41%
+  INCL  GAME+0x4eaa05a                   samples=988  cyc_pct=1.36%
+  INCL  GAME+0x257035e                   samples=673  cyc_pct=1.05%
+  WAIT  samples=10533 avg_phase=17.9ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  WAIT  samples=14   avg_phase= 9.8ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x51f7011 < GAME+0x51f6ea5 < GAME+0x48964cd < GAME+0x221c29c < GAME+0x2215eca
+  WAIT  samples=2    avg_phase=14.5ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x6cc053 < GAME+0x51dce08 < GAME+0x48964cd < GAME+0x221c29c < GAME+0x2215eca
+  WAIT  samples=2    avg_phase=12.0ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4e7f358 < GAME+0x6259 < GAME+0x7363a0 < GAME+0x53f875d < GAME+0x398ef4
+  WAIT  samples=2    avg_phase=25.5ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4e7f358 < GAME+0x6259 < GAME+0x5435340 < GAME+0x337926 < GAME+0x33788a
+THREAD T28384 "" start=LARP+0x6dec20 prio=14 cyc_pct=4.17% act=17.8% (2356/13226)
+  SELF  ntdll.dll+0x166bc4               samples=85   cyc_pct=0.29%
+  SELF  LARP+0x4b2025                    samples=44   cyc_pct=0.11%
+  SELF  LARP+0xb05329                    samples=10   cyc_pct=0.08%
+  SELF  VCRUNTIME140.dll+0x10e4b         samples=29   cyc_pct=0.07%
+  INCL  GAME+0x43c4591                   samples=2191 cyc_pct=5.04%
+  INCL  GAME+0x43c4314                   samples=2143 cyc_pct=4.89%
+  INCL  GAME+0x2215eca                   samples=2110 cyc_pct=4.81%
+  INCL  GAME+0x93cda1                    samples=804  cyc_pct=2.50%
+  INCL  GAME+0x16f2220                   samples=492  cyc_pct=1.76%
+  WAIT  samples=10784 avg_phase=18.1ms | ntdll!NtWaitForSingleObject | GAME+0x43c421e < GAME+0x2215eca
+  WAIT  samples=20   avg_phase=21.8ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4e7f358 < GAME+0x6259 < GAME+0x5c3d0 < GAME+0x43c42b1 < GAME+0x2215eca
+  WAIT  samples=11   avg_phase=18.9ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x15b63b9 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+  WAIT  samples=8    avg_phase=17.2ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x357d30e < GAME+0x15b5c70 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+  WAIT  samples=5    avg_phase=17.4ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x755305 < GAME+0x1fb50fc < GAME+0x15b6562 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+THREAD T11680 "" start=LARP+0x6dec20 prio=14 cyc_pct=3.92% act=16.4% (2170/13226)
+  SELF  LARP+0x4feac0                    samples=2    cyc_pct=0.20%
+  SELF  ntdll.dll+0x166bc4               samples=42   cyc_pct=0.12%
+  SELF  LARP+0x4b2025                    samples=51   cyc_pct=0.10%
+  SELF  VCRUNTIME140.dll+0x10e4b         samples=50   cyc_pct=0.06%
+  INCL  GAME+0x43c4591                   samples=1991 cyc_pct=4.40%
+  INCL  GAME+0x43c4314                   samples=1966 cyc_pct=4.32%
+  INCL  GAME+0x2215eca                   samples=1924 cyc_pct=4.21%
+  INCL  GAME+0x93cda1                    samples=507  cyc_pct=1.42%
+  INCL  GAME+0x139ed9                    samples=626  cyc_pct=1.33%
+  WAIT  samples=10955 avg_phase=18.1ms | ntdll!NtWaitForSingleObject | GAME+0x43c421e < GAME+0x2215eca
+  WAIT  samples=23   avg_phase= 8.9ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4e7f358 < GAME+0x6259 < GAME+0x5c3d0 < GAME+0x43c42b1 < GAME+0x2215eca
+  WAIT  samples=10   avg_phase=15.0ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x15b63b9 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+  WAIT  samples=10   avg_phase=13.0ms | ntdll!ZwWaitForAlertByThreadId | GAME+0xb28869 < GAME+0x337c5f8 < GAME+0xd3ae05 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+  WAIT  samples=6    avg_phase=14.8ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x17bd8ee < GAME+0x4add56 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+THREAD T35120 "" start=LARP+0x6dec20 prio=12 cyc_pct=3.92% act=17.6% (2326/13226)
+  SELF  LARP+0x4b2025                    samples=44   cyc_pct=0.14%
+  SELF  ntdll.dll+0x166bc4               samples=23   cyc_pct=0.07%
+  SELF  LARP+0x3e0c3b                    samples=26   cyc_pct=0.06%
+  SELF  LARP+0x31c712                    samples=17   cyc_pct=0.04%
+  INCL  GAME+0x43c4591                   samples=2096 cyc_pct=4.12%
+  INCL  GAME+0x43c4314                   samples=2059 cyc_pct=4.01%
+  INCL  GAME+0x2215eca                   samples=2026 cyc_pct=3.95%
+  INCL  GAME+0x139ed9                    samples=802  cyc_pct=1.72%
+  INCL  GAME+0x4ff482c                   samples=746  cyc_pct=1.61%
+  WAIT  samples=10749 avg_phase=18.1ms | ntdll!NtWaitForSingleObject | GAME+0x43c421e < GAME+0x2215eca
+  WAIT  samples=46   avg_phase= 6.2ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x47df94 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+  WAIT  samples=32   avg_phase= 6.7ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x43c433c < GAME+0x2215eca
+  WAIT  samples=21   avg_phase= 4.0ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4e7f358 < GAME+0x6259 < GAME+0x5c3d0 < GAME+0x43c42b1 < GAME+0x2215eca
+  WAIT  samples=10   avg_phase= 4.4ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x527bd2 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+THREAD T34232 "" start=LARP+0x6dec20 prio=14 cyc_pct=3.86% act=15.7% (2073/13226)
+  SELF  ntdll.dll+0x166bc4               samples=25   cyc_pct=0.08%
+  SELF  VCRUNTIME140.dll+0x10e4b         samples=26   cyc_pct=0.05%
+  SELF  LARP+0x4b2025                    samples=21   cyc_pct=0.05%
+  SELF  LARP+0x3e2db0                    samples=15   cyc_pct=0.03%
+  INCL  GAME+0x43c4591                   samples=1876 cyc_pct=3.77%
+  INCL  GAME+0x43c4314                   samples=1858 cyc_pct=3.72%
+  INCL  GAME+0x2215eca                   samples=1829 cyc_pct=3.68%
+  INCL  GAME+0x139ed9                    samples=647  cyc_pct=1.35%
+  INCL  GAME+0x4ff482c                   samples=604  cyc_pct=1.30%
+  WAIT  samples=10987 avg_phase=18.0ms | ntdll!NtWaitForSingleObject | GAME+0x43c421e < GAME+0x2215eca
+  WAIT  samples=41   avg_phase=11.8ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x47df94 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+  WAIT  samples=28   avg_phase=16.0ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x527bd2 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+  WAIT  samples=20   avg_phase= 6.5ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4e7f358 < GAME+0x6259 < GAME+0x5c3d0 < GAME+0x43c42b1 < GAME+0x2215eca
+  WAIT  samples=13   avg_phase=16.2ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x17bd8ee < GAME+0x4add56 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+THREAD T33980 "" start=LARP+0x6dec20 prio=14 cyc_pct=3.82% act=14.4% (1905/13226)
+  SELF  ntdll.dll+0x166bc4               samples=30   cyc_pct=0.10%
+  SELF  LARP+0x3e3c52                    samples=18   cyc_pct=0.06%
+  SELF  LARP+0x3e0c3b                    samples=22   cyc_pct=0.06%
+  SELF  LARP+0x4b2025                    samples=20   cyc_pct=0.05%
+  INCL  GAME+0x43c4591                   samples=1702 cyc_pct=3.41%
+  INCL  GAME+0x43c4314                   samples=1655 cyc_pct=3.30%
+  INCL  GAME+0x2215eca                   samples=1623 cyc_pct=3.24%
+  INCL  GAME+0x139ed9                    samples=586  cyc_pct=1.24%
+  INCL  GAME+0x4ff482c                   samples=552  cyc_pct=1.19%
+  WAIT  samples=11194 avg_phase=17.9ms | ntdll!NtWaitForSingleObject | GAME+0x43c421e < GAME+0x2215eca
+  WAIT  samples=27   avg_phase=15.5ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4e7f358 < GAME+0x6259 < GAME+0x5c3d0 < GAME+0x43c42b1 < GAME+0x2215eca
+  WAIT  samples=16   avg_phase=19.9ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x17bd8ee < GAME+0x4add56 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+  WAIT  samples=15   avg_phase=21.4ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x527bd2 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+  WAIT  samples=14   avg_phase=18.3ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x327a458 < GAME+0x17be0ad < GAME+0x4add56 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+THREAD T4088 "" start=LARP+0x6dec20 prio=14 cyc_pct=3.73% act=15.2% (2007/13226)
+  SELF  ntdll.dll+0x166bc4               samples=27   cyc_pct=0.07%
+  SELF  LARP+0x4b2025                    samples=21   cyc_pct=0.06%
+  SELF  GAME+0x4d9f059                   samples=23   cyc_pct=0.05%
+  SELF  LARP+0x3e3c52                    samples=19   cyc_pct=0.04%
+  INCL  GAME+0x43c4591                   samples=1847 cyc_pct=3.70%
+  INCL  GAME+0x43c4314                   samples=1780 cyc_pct=3.57%
+  INCL  GAME+0x2215eca                   samples=1712 cyc_pct=3.49%
+  INCL  GAME+0x139ed9                    samples=863  cyc_pct=1.59%
+  INCL  GAME+0x4ff482c                   samples=806  cyc_pct=1.50%
+  WAIT  samples=11085 avg_phase=17.9ms | ntdll!NtWaitForSingleObject | GAME+0x43c421e < GAME+0x2215eca
+  WAIT  samples=40   avg_phase=13.8ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x13543fb < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+  WAIT  samples=19   avg_phase=14.1ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x27c21f9 < GAME+0x1353daf < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+  WAIT  samples=11   avg_phase=18.3ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x35677fd < GAME+0x15b4b80 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+  WAIT  samples=11   avg_phase=10.3ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x357d30e < GAME+0x15b5c70 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+THREAD T3764 "" start=LARP+0x6dec20 prio=12 cyc_pct=3.73% act=14.5% (1920/13226)
+  SELF  ntdll.dll+0x167214               samples=111  cyc_pct=0.14%
+  SELF  ntdll.dll+0x88fb7                samples=68   cyc_pct=0.08%
+  SELF  GAME+0x4f87583                   samples=13   cyc_pct=0.04%
+  SELF  GAME+0x547bf2c                   samples=8    cyc_pct=0.02%
+  INCL  GAME+0x2215eca                   samples=1862 cyc_pct=2.57%
+  INCL  GAME+0x221c29c                   samples=1748 cyc_pct=2.43%
+  INCL  GAME+0x63e78                     samples=631  cyc_pct=0.94%
+  INCL  GAME+0x257035e                   samples=593  cyc_pct=0.82%
+  INCL  GAME+0x4eaa05a                   samples=596  cyc_pct=0.81%
+  WAIT  samples=11288 avg_phase=17.6ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  WAIT  samples=7    avg_phase=20.4ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x51f7011 < GAME+0x51f6ea5 < GAME+0x48964cd < GAME+0x221c29c < GAME+0x2215eca
+  WAIT  samples=3    avg_phase=18.0ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x6cc053 < GAME+0x51dce08 < GAME+0x48964cd < GAME+0x221c29c < GAME+0x2215eca
+  WAIT  samples=1    avg_phase=23.0ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4e7f358 < GAME+0x6259 < GAME+0x2b1866 < GAME+0x2b162e < GAME+0x3caa38b
+  WAIT  samples=1    avg_phase=32.0ms | LARP+0x381ac9 | GAME+0x32592e9 < GAME+0x3d95e49 < GAME+0x63e78 < GAME+0x4eaa05a < GAME+0x221c29c < GAME+0x2215eca
+THREAD T31800 "" start=LARP+0x6dec20 prio=14 cyc_pct=3.72% act=15.1% (1997/13226)
+  SELF  LARP+0x4b2025                    samples=34   cyc_pct=0.10%
+  SELF  ntdll.dll+0x166bc4               samples=31   cyc_pct=0.10%
+  SELF  GAME+0x4d9f059                   samples=22   cyc_pct=0.05%
+  SELF  LARP+0x31dd17                    samples=21   cyc_pct=0.05%
+  INCL  GAME+0x43c4591                   samples=1835 cyc_pct=3.70%
+  INCL  GAME+0x43c4314                   samples=1797 cyc_pct=3.60%
+  INCL  GAME+0x2215eca                   samples=1759 cyc_pct=3.53%
+  INCL  GAME+0x139ed9                    samples=629  cyc_pct=1.45%
+  INCL  GAME+0x4ff482c                   samples=562  cyc_pct=1.33%
+  WAIT  samples=11078 avg_phase=18.1ms | ntdll!NtWaitForSingleObject | GAME+0x43c421e < GAME+0x2215eca
+  WAIT  samples=45   avg_phase=11.9ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x357d30e < GAME+0x15b5c70 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+  WAIT  samples=39   avg_phase= 3.3ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4e7f358 < GAME+0x6259 < GAME+0x5c3d0 < GAME+0x43c42b1 < GAME+0x2215eca
+  WAIT  samples=8    avg_phase=11.6ms | ntdll!NtWaitForSingleObject | GAME+0x248cbc1 < GAME+0x35950f6 < GAME+0x359a3ef < GAME+0x15b62f0 < GAME+0x43c4591 < GAME+0x43c4314
+  WAIT  samples=7    avg_phase=11.0ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x15b5e0d < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+THREAD T28284 "" start=LARP+0x6dec20 prio=14 cyc_pct=3.62% act=13.3% (1757/13226)
+  SELF  GAME+0x4d9f059                   samples=20   cyc_pct=0.05%
+  SELF  LARP+0x31c712                    samples=19   cyc_pct=0.04%
+  SELF  LARP+0x3e3c52                    samples=20   cyc_pct=0.04%
+  SELF  LARP+0x31dd17                    samples=18   cyc_pct=0.03%
+  INCL  GAME+0x43c4591                   samples=1597 cyc_pct=3.06%
+  INCL  GAME+0x43c4314                   samples=1573 cyc_pct=2.99%
+  INCL  GAME+0x2215eca                   samples=1534 cyc_pct=2.91%
+  INCL  GAME+0x139ed9                    samples=525  cyc_pct=1.35%
+  INCL  GAME+0x4ff482c                   samples=454  cyc_pct=1.20%
+  WAIT  samples=11323 avg_phase=17.9ms | ntdll!NtWaitForSingleObject | GAME+0x43c421e < GAME+0x2215eca
+  WAIT  samples=77   avg_phase= 6.4ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x35677fd < GAME+0x15b4b80 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+  WAIT  samples=10   avg_phase= 7.5ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x2622768 < GAME+0x15b4c26 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+  WAIT  samples=7    avg_phase= 3.4ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4e7f358 < GAME+0x6259 < GAME+0x5c3d0 < GAME+0x43c42b1 < GAME+0x2215eca
+  WAIT  samples=5    avg_phase=16.0ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x26228ec < GAME+0x15b4c26 < GAME+0x43c4591 < GAME+0x43c4314 < GAME+0x2215eca
+THREAD T5696 "" start=LARP+0x6dec20 prio=12 cyc_pct=3.54% act=11.4% (1502/13226)
+  SELF  ntdll.dll+0x167214               samples=55   cyc_pct=0.08%
+  SELF  ntdll.dll+0x88fb7                samples=49   cyc_pct=0.07%
+  SELF  GAME+0x55b110d                   samples=1    cyc_pct=0.04%
+  SELF  LARP+0x4b2025                    samples=15   cyc_pct=0.03%
+  INCL  GAME+0x2215eca                   samples=1435 cyc_pct=2.12%
+  INCL  GAME+0x221c29c                   samples=1336 cyc_pct=1.98%
+  INCL  GAME+0x257035e                   samples=515  cyc_pct=0.81%
+  INCL  GAME+0x63e78                     samples=429  cyc_pct=0.60%
+  INCL  GAME+0x4eaa05a                   samples=363  cyc_pct=0.46%
+  WAIT  samples=11698 avg_phase=17.5ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  WAIT  samples=11   avg_phase=16.3ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x51f7011 < GAME+0x51f6ea5 < GAME+0x48964cd < GAME+0x221c29c < GAME+0x2215eca
+  WAIT  samples=2    avg_phase=11.0ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4bb1ab2 < GAME+0x322b3a < GAME+0x51dcdc0 < GAME+0x48964cd < GAME+0x221c29c
+  WAIT  samples=2    avg_phase= 0.0ms | GAME+0x2bd2706 | GAME+0x2bd26cb < GAME+0x3d95ea3 < GAME+0x63e78 < GAME+0x4eaa05a < GAME+0x221c29c < GAME+0x2215eca
+  WAIT  samples=2    avg_phase= 6.0ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x8fc4d < GAME+0x35b3ee1 < GAME+0x4eeaa59 < GAME+0x2677819 < GAME+0x256fb83 < GAME+0x221c29c
+THREAD T31804 "" start=LARP+0x6dec20 prio=15 cyc_pct=3.37% act=16.1% (2123/13226)
+  SELF  win32u.dll+0x5f64                samples=99   cyc_pct=0.12%
+  SELF  win32u.dll+0x5f24                samples=19   cyc_pct=0.07%
+  SELF  win32u.dll+0x5f84                samples=45   cyc_pct=0.06%
+  SELF  ntdll.dll+0x1665a4               samples=20   cyc_pct=0.06%
+  INCL  GAME+0x2215eca                   samples=2040 cyc_pct=2.69%
+  INCL  GAME+0x24821e3                   samples=976  cyc_pct=1.68%
+  INCL  GAME+0x2482498                   samples=610  cyc_pct=0.78%
+  INCL  GAME+0x248268f                   samples=610  cyc_pct=0.78%
+  INCL  GAME+0x24824c7                   samples=461  cyc_pct=0.24%
+  WAIT  samples=6029 avg_phase=16.3ms | ntdll!NtWaitForSingleObject | GAME+0x248240b < GAME+0x2215eca
+  WAIT  samples=4908 avg_phase=15.7ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4e7f358 < GAME+0x6259 < GAME+0x2481f73 < GAME+0x2215eca
+  WAIT  samples=137  avg_phase=32.5ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x24821e3 < GAME+0x2215eca
+  WAIT  samples=4    avg_phase=24.0ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x248268f < GAME+0x2482498 < GAME+0x2215eca
+  WAIT  samples=2    avg_phase=30.5ms | LARP+0xb05069 | GAME+0x24824c7 < GAME+0x2215eca
+THREAD T30372 "" start=LARP+0x6dec20 prio=12 cyc_pct=3.32% act=10.4% (1379/13226)
+  SELF  ntdll.dll+0x167214               samples=61   cyc_pct=0.08%
+  SELF  ntdll.dll+0x88fb7                samples=40   cyc_pct=0.05%
+  SELF  LARP+0x4b2025                    samples=13   cyc_pct=0.02%
+  SELF  GAME+0x26281f0                   samples=15   cyc_pct=0.01%
+  INCL  GAME+0x2215eca                   samples=1327 cyc_pct=1.58%
+  INCL  GAME+0x221c29c                   samples=1246 cyc_pct=1.48%
+  INCL  GAME+0x257035e                   samples=498  cyc_pct=0.65%
+  INCL  GAME+0x63e78                     samples=374  cyc_pct=0.41%
+  INCL  GAME+0x4eaa05a                   samples=326  cyc_pct=0.34%
+  WAIT  samples=11820 avg_phase=17.4ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  WAIT  samples=9    avg_phase=13.4ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x51f7011 < GAME+0x51f6ea5 < GAME+0x48964cd < GAME+0x221c29c < GAME+0x2215eca
+  WAIT  samples=3    avg_phase=23.7ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x6cc053 < GAME+0x51dce08 < GAME+0x48964cd < GAME+0x221c29c < GAME+0x2215eca
+  WAIT  samples=2    avg_phase=13.0ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4e7f358 < GAME+0x6259 < GAME+0x1dfd3f < GAME+0x52212f8 < GAME+0x5103f3a
+  WAIT  samples=2    avg_phase=13.5ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4bb1ab2 < GAME+0x322b3a < GAME+0x51dcdc0 < GAME+0x48964cd < GAME+0x221c29c
+THREAD T37924 "" start=LARP+0x6dec20 prio=11 cyc_pct=3.15% act=7.8% (1028/13226)
+  SELF  ntdll.dll+0x167214               samples=30   cyc_pct=0.05%
+  SELF  ntdll.dll+0x88fb7                samples=43   cyc_pct=0.04%
+  SELF  GAME+0x1347b3                    samples=2    cyc_pct=0.02%
+  SELF  GAME+0x4faacc8                   samples=1    cyc_pct=0.01%
+  INCL  GAME+0x2215eca                   samples=993  cyc_pct=1.25%
+  INCL  GAME+0x221c29c                   samples=918  cyc_pct=1.18%
+  INCL  GAME+0x257035e                   samples=398  cyc_pct=0.57%
+  INCL  GAME+0x63e78                     samples=240  cyc_pct=0.31%
+  INCL  GAME+0x4eaa05a                   samples=203  cyc_pct=0.25%
+  WAIT  samples=12175 avg_phase=17.2ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  WAIT  samples=14   avg_phase=16.6ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x51f7011 < GAME+0x51f6ea5 < GAME+0x48964cd < GAME+0x221c29c < GAME+0x2215eca
+  WAIT  samples=3    avg_phase=24.3ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x6cc053 < GAME+0x51dce08 < GAME+0x48964cd < GAME+0x221c29c < GAME+0x2215eca
+  WAIT  samples=1    avg_phase=20.0ms | LARP+0x777c52 | GAME+0x4da4161 < GAME+0x56718 < GAME+0x63f39 < GAME+0x4eaa05a < GAME+0x221c29c < GAME+0x2215eca
+  WAIT  samples=1    avg_phase=32.0ms | GAME+0x2029850 | GAME+0x8de5ae < GAME+0x8de4c4 < GAME+0x92c65f < GAME+0x92c504 < GAME+0x92c49a < GAME+0x541e8b9
+THREAD T32896 "" start=LARP+0x6dec20 prio=12 cyc_pct=3.00% act=11.9% (1572/13226)
+  SELF  ntdll.dll+0x88fb7                samples=44   cyc_pct=0.05%
+  SELF  ntdll.dll+0x167214               samples=47   cyc_pct=0.05%
+  SELF  GAME+0x53834ec                   samples=10   cyc_pct=0.02%
+  SELF  LARP+0x4b2025                    samples=14   cyc_pct=0.01%
+  INCL  GAME+0x2215eca                   samples=1497 cyc_pct=1.63%
+  INCL  GAME+0x221c29c                   samples=1429 cyc_pct=1.56%
+  INCL  GAME+0x257035e                   samples=519  cyc_pct=0.65%
+  INCL  GAME+0x63e78                     samples=404  cyc_pct=0.40%
+  INCL  GAME+0x4eaa05a                   samples=384  cyc_pct=0.39%
+  WAIT  samples=11615 avg_phase=17.5ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  WAIT  samples=12   avg_phase=14.7ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x51f7011 < GAME+0x51f6ea5 < GAME+0x48964cd < GAME+0x221c29c < GAME+0x2215eca
+  WAIT  samples=6    avg_phase=12.8ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x6cc053 < GAME+0x51dce08 < GAME+0x48964cd < GAME+0x221c29c < GAME+0x2215eca
+  WAIT  samples=5    avg_phase=23.8ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x8fc4d < GAME+0x35b3ee1 < GAME+0x4eeaa59 < GAME+0x2677819 < GAME+0x256fb83 < GAME+0x221c29c
+  WAIT  samples=2    avg_phase=19.5ms | ntdll!NtWaitForSingleObject | GAME+0x5030d50 < GAME+0x5030c40 < GAME+0x3229e6 < GAME+0x51dcce0 < GAME+0x48964cd < GAME+0x221c29c
+THREAD T34156 "" start=LARP+0x6dec20 prio=12 cyc_pct=2.64% act=8.0% (1062/13226)
+  SELF  ntdll.dll+0x167214               samples=37   cyc_pct=0.03%
+  SELF  ntdll.dll+0x88fb7                samples=38   cyc_pct=0.03%
+  SELF  GAME+0x50ed707                   samples=2    cyc_pct=0.02%
+  SELF  LARP+0x4b2025                    samples=10   cyc_pct=0.01%
+  INCL  GAME+0x2215eca                   samples=1017 cyc_pct=1.17%
+  INCL  GAME+0x221c29c                   samples=950  cyc_pct=1.11%
+  INCL  GAME+0x257035e                   samples=438  cyc_pct=0.57%
+  INCL  GAME+0x63e78                     samples=242  cyc_pct=0.24%
+  INCL  GAME+0x4eaa05a                   samples=206  cyc_pct=0.19%
+  WAIT  samples=12143 avg_phase=17.3ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  WAIT  samples=10   avg_phase=14.8ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x51f7011 < GAME+0x51f6ea5 < GAME+0x48964cd < GAME+0x221c29c < GAME+0x2215eca
+  WAIT  samples=3    avg_phase=10.0ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x8fc4d < GAME+0x35b3ee1 < GAME+0x4eeaa59 < GAME+0x2677819 < GAME+0x256fb83 < GAME+0x221c29c
+  WAIT  samples=2    avg_phase= 6.0ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4bb1ab2 < GAME+0x322b3a < GAME+0x51dcdc0 < GAME+0x48964cd < GAME+0x221c29c
+  WAIT  samples=1    avg_phase= 1.0ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x8fc4d < GAME+0x4eeb7b2 < GAME+0x4eead0e < GAME+0x16498b0 < GAME+0x35b6d2c < GAME+0x4eeaa59
+THREAD T10064 "" start=LARP+0x6dec20 prio=12 cyc_pct=2.60% act=10.3% (1364/13226)
+  SELF  GAME+0x4edf544                   samples=1    cyc_pct=0.10%
+  SELF  ntdll.dll+0x167214               samples=58   cyc_pct=0.07%
+  SELF  ntdll.dll+0x88fb7                samples=44   cyc_pct=0.05%
+  SELF  GAME+0x4da245c                   samples=51   cyc_pct=0.03%
+  INCL  GAME+0x2215eca                   samples=1290 cyc_pct=1.36%
+  INCL  GAME+0x221c29c                   samples=1240 cyc_pct=1.30%
+  INCL  GAME+0x4dd1f4e                   samples=290  cyc_pct=0.48%
+  INCL  GAME+0x13a78                     samples=273  cyc_pct=0.46%
+  INCL  GAME+0x25d7fa8                   samples=262  cyc_pct=0.44%
+  WAIT  samples=11785 avg_phase=17.3ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  WAIT  samples=22   avg_phase=23.5ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x35a46d7 < GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69c4d < GAME+0x4eb13ae < GAME+0x25d7fa8
+  WAIT  samples=13   avg_phase=20.3ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x35a4a31 < GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69c4d < GAME+0x4eb13ae < GAME+0x25d7fa8
+  WAIT  samples=11   avg_phase=21.2ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x51f7011 < GAME+0x51f6ea5 < GAME+0x48964cd < GAME+0x221c29c < GAME+0x2215eca
+  WAIT  samples=11   avg_phase=19.4ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69c4d < GAME+0x4eb13ae < GAME+0x25d7fa8 < GAME+0x221c29c
+THREAD T34420 "" start=LARP+0x6dec20 prio=14 cyc_pct=2.37% act=16.1% (2125/13226)
+  SELF  LARP+0x4b2025                    samples=160  cyc_pct=0.12%
+  SELF  win32u.dll+0x1384                samples=5    cyc_pct=0.12%
+  SELF  GAME+0x4e3b0c6                   samples=73   cyc_pct=0.10%
+  SELF  win32u.dll+0x5be4                samples=1    cyc_pct=0.10%
+  INCL  GAME+0x23cf2d3                   samples=1842 cyc_pct=2.03%
+  INCL  GAME+0x23cf104                   samples=1795 cyc_pct=1.99%
+  INCL  GAME+0x23cf4f2                   samples=1842 cyc_pct=1.97%
+  INCL  GAME+0x2215eca                   samples=1738 cyc_pct=1.93%
+  INCL  GAME+0x43c3d6e                   samples=925  cyc_pct=1.20%
+  WAIT  samples=5572 avg_phase=18.4ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x4e7f358 < GAME+0x6259 < GAME+0xcd73d9 < GAME+0xcd72e7 < GAME+0x24848bd
+  WAIT  samples=4258 avg_phase=13.7ms | ntdll!NtWaitForSingleObject | GAME+0x43c3d5d < GAME+0x23cf4f2 < GAME+0x23cf2d3 < GAME+0x23cf104 < GAME+0x2215eca
+  WAIT  samples=444  avg_phase=20.2ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x23cf4dc < GAME+0x23cf2d3 < GAME+0x23cf104 < GAME+0x2215eca
+  WAIT  samples=386  avg_phase=31.7ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x4fb0ac4 < GAME+0x24747af < GAME+0x24848c5 < GAME+0xc9e603 < GAME+0x1209a0 < GAME+0x11fdbd
+  WAIT  samples=374  avg_phase=22.6ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x23cf5b9 < GAME+0x23cf554 < GAME+0x23cf2d3 < GAME+0x23cf104 < GAME+0x2215eca
+THREAD T29612 "" start=LARP+0x6dec20 prio=11 cyc_pct=2.09% act=8.5% (1130/13226)
+  SELF  ntdll.dll+0x167214               samples=53   cyc_pct=0.05%
+  SELF  ntdll.dll+0x88fb7                samples=27   cyc_pct=0.02%
+  SELF  GAME+0x5579d00                   samples=19   cyc_pct=0.02%
+  SELF  LARP+0xb8e185                    samples=18   cyc_pct=0.02%
+  INCL  GAME+0x2215eca                   samples=1018 cyc_pct=0.89%
+  INCL  GAME+0x221c29c                   samples=987  cyc_pct=0.87%
+  INCL  GAME+0x4dd1f4e                   samples=354  cyc_pct=0.37%
+  INCL  GAME+0x13a78                     samples=341  cyc_pct=0.36%
+  INCL  GAME+0x25d7fa8                   samples=321  cyc_pct=0.34%
+  WAIT  samples=12005 avg_phase=17.3ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  WAIT  samples=28   avg_phase=19.0ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x35a46d7 < GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69c4d < GAME+0x4eb13ae < GAME+0x25d7fa8
+  WAIT  samples=10   avg_phase=24.1ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x35a4a31 < GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69c4d < GAME+0x4eb13ae < GAME+0x25d7fa8
+  WAIT  samples=9    avg_phase=12.9ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69c4d < GAME+0x4eb13ae < GAME+0x25d7fa8 < GAME+0x221c29c
+  WAIT  samples=8    avg_phase=17.1ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x35a49e0 < GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69d4d < GAME+0x4eb141c < GAME+0x25d7fa8
+THREAD T20592 "" start=LARP+0x6dec20 prio=12 cyc_pct=2.08% act=8.0% (1063/13226)
+  SELF  ntdll.dll+0x88fb7                samples=29   cyc_pct=0.03%
+  SELF  ntdll.dll+0x167214               samples=27   cyc_pct=0.02%
+  SELF  LARP+0xb8e185                    samples=20   cyc_pct=0.02%
+  SELF  LARP+0xb8e182                    samples=22   cyc_pct=0.02%
+  INCL  GAME+0x2215eca                   samples=963  cyc_pct=0.82%
+  INCL  GAME+0x221c29c                   samples=939  cyc_pct=0.81%
+  INCL  GAME+0x4dd1f4e                   samples=349  cyc_pct=0.36%
+  INCL  GAME+0x13a78                     samples=334  cyc_pct=0.34%
+  INCL  GAME+0x25d7fa8                   samples=308  cyc_pct=0.33%
+  WAIT  samples=12054 avg_phase=17.5ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  WAIT  samples=25   avg_phase=15.4ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x35a46d7 < GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69c4d < GAME+0x4eb13ae < GAME+0x25d7fa8
+  WAIT  samples=17   avg_phase=19.9ms | ntdll!NtWaitForSingleObject | GAME+0x56a0d < GAME+0x51f7011 < GAME+0x51f6ea5 < GAME+0x48964cd < GAME+0x221c29c < GAME+0x2215eca
+  WAIT  samples=16   avg_phase=21.6ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x35a4a31 < GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69c4d < GAME+0x4eb13ae < GAME+0x25d7fa8
+  WAIT  samples=10   avg_phase=13.9ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69c4d < GAME+0x4eb13ae < GAME+0x25d7fa8 < GAME+0x221c29c
+THREAD T14872 "" start=LARP+0x6dec20 prio=12 cyc_pct=1.74% act=6.2% (816/13226)
+  SELF  ntdll.dll+0x88fb7                samples=28   cyc_pct=0.02%
+  SELF  LARP+0xb8e182                    samples=21   cyc_pct=0.02%
+  SELF  ntdll.dll+0x167214               samples=28   cyc_pct=0.02%
+  SELF  D3D12Core.dll+0x7b5eb            samples=17   cyc_pct=0.02%
+  INCL  GAME+0x2215eca                   samples=747  cyc_pct=0.60%
+  INCL  GAME+0x221c29c                   samples=724  cyc_pct=0.58%
+  INCL  GAME+0x4dd1f4e                   samples=335  cyc_pct=0.31%
+  INCL  GAME+0x13a78                     samples=327  cyc_pct=0.31%
+  INCL  GAME+0x25d7fa8                   samples=311  cyc_pct=0.29%
+  WAIT  samples=12319 avg_phase=17.2ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  WAIT  samples=25   avg_phase=23.7ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x35a46d7 < GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69c4d < GAME+0x4eb13ae < GAME+0x25d7fa8
+  WAIT  samples=9    avg_phase=21.3ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69c4d < GAME+0x4eb13ae < GAME+0x25d7fa8 < GAME+0x221c29c
+  WAIT  samples=9    avg_phase=14.8ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x35a49e0 < GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69d4d < GAME+0x4eb141c < GAME+0x25d7fa8
+  WAIT  samples=8    avg_phase= 9.5ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x35a4a31 < GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69c4d < GAME+0x4eb13ae < GAME+0x25d7fa8
+THREAD T14896 "" start=LARP+0x6dec20 prio=12 cyc_pct=1.68% act=7.5% (993/13226)
+  SELF  ntdll.dll+0x167214               samples=25   cyc_pct=0.02%
+  SELF  GAME+0x5579d00                   samples=22   cyc_pct=0.02%
+  SELF  D3D12Core.dll+0x7b5eb            samples=25   cyc_pct=0.02%
+  SELF  LARP+0xb8e182                    samples=28   cyc_pct=0.02%
+  INCL  GAME+0x2215eca                   samples=925  cyc_pct=0.69%
+  INCL  GAME+0x221c29c                   samples=907  cyc_pct=0.68%
+  INCL  GAME+0x4dd1f4e                   samples=487  cyc_pct=0.38%
+  INCL  GAME+0x13a78                     samples=476  cyc_pct=0.37%
+  INCL  GAME+0x25d7fa8                   samples=450  cyc_pct=0.35%
+  WAIT  samples=12131 avg_phase=17.3ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x221c3be < GAME+0x2215eca
+  WAIT  samples=29   avg_phase=18.0ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x35a46d7 < GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69c4d < GAME+0x4eb13ae < GAME+0x25d7fa8
+  WAIT  samples=18   avg_phase=23.4ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x35a4a31 < GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69c4d < GAME+0x4eb13ae < GAME+0x25d7fa8
+  WAIT  samples=16   avg_phase=17.9ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69c4d < GAME+0x4eb13ae < GAME+0x25d7fa8 < GAME+0x221c29c
+  WAIT  samples=7    avg_phase=26.7ms | ntdll!ZwWaitForAlertByThreadId | GAME+0x35a49e0 < GAME+0x13a78 < GAME+0x4dd1f4e < GAME+0x69d4d < GAME+0x4eb141c < GAME+0x25d7fa8
+THREAD T12656 "larp-dsp" start=LARP+0xacc5a0 prio=12 cyc_pct=1.38% act=9.6% (1275/13225)
+  SELF  LARP+0x70fcda                    samples=157  cyc_pct=0.07%
+  SELF  LARP+0x70fced                    samples=160  cyc_pct=0.06%
+  SELF  LARP+0x70fcfe                    samples=148  cyc_pct=0.06%
+  SELF  LARP+0x70fce6                    samples=130  cyc_pct=0.05%
+  WAIT  samples=11950 avg_phase=17.2ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x88fd3 < KERNELBASE.dll+0xddce8 < LARP+0x6866c4 < LARP+0x678e39
+THREAD T24716 "larp-opus-0" start=LARP+0xacc5a0 prio=12 cyc_pct=1.37% act=8.6% (1137/13226)
+  SELF  LARP+0xb2e3e5                    samples=4    cyc_pct=0.05%
+  SELF  LARP+0xb1bc37                    samples=8    cyc_pct=0.01%
+  SELF  LARP+0xb2d0a7                    samples=8    cyc_pct=0.01%
+  SELF  LARP+0xb1ce44                    samples=5    cyc_pct=0.01%
+  WAIT  samples=12081 avg_phase=17.2ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x88fd3 < KERNELBASE.dll+0xddce8 < LARP+0x70bb7c < LARP+0x678df9
+  WAIT  samples=4    avg_phase=16.8ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x88fd3 < KERNELBASE.dll+0xddce8 < LARP+0xb8e1e4 < LARP+0x70bc2c
+  WAIT  samples=1    avg_phase=25.0ms | LARP+0xb1c1b5 | LARP+0xb17870 < LARP+0xb1827f < LARP+0xb17058 < LARP+0x70d745
+  WAIT  samples=1    avg_phase= 1.0ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x88fd3 < KERNELBASE.dll+0xddce8 < LARP+0xb8e1e4 < LARP+0x70bbc4
+  WAIT  samples=1    avg_phase=12.0ms | LARP+0xb24a41 | LARP+0xb23e95 < LARP+0xb23577 < LARP+0xb1a893 < LARP+0xb17916
+THREAD T5688 "larp-opus-1" start=LARP+0xacc5a0 prio=12 cyc_pct=1.31% act=6.9% (908/13226)
+  SELF  LARP+0xb2a45c                    samples=1    cyc_pct=0.02%
+  SELF  LARP+0xb1ce3b                    samples=5    cyc_pct=0.01%
+  SELF  LARP+0x70b8a1                    samples=11   cyc_pct=0.01%
+  SELF  LARP+0xb17dc4                    samples=8    cyc_pct=0.01%
+  WAIT  samples=12317 avg_phase=17.3ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x88fd3 < KERNELBASE.dll+0xddce8 < LARP+0x70bb7c < LARP+0x678df9
+  WAIT  samples=1    avg_phase=17.0ms | LARP+0xb2a43c | LARP+0xb26827 < LARP+0xb24d67 < LARP+0xb24a9f < LARP+0xb23e95
+THREAD T34660 "D3D Background Thread 6" start=D3D12Core.dll+0x2cd310 prio=5 cyc_pct=1.09% act=10.2% (1353/13226)
+  SELF  nvgpucomp64.dll+0x24457d2        samples=88   cyc_pct=0.23%
+  SELF  nvgpucomp64.dll+0x23fdb52        samples=77   cyc_pct=0.21%
+  SELF  nvgpucomp64.dll+0x7fe01f         samples=47   cyc_pct=0.15%
+  SELF  nvgpucomp64.dll+0x2445722        samples=31   cyc_pct=0.11%
+  WAIT  samples=11858 avg_phase=17.4ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x618ee < KERNELBASE.dll+0x1ae38 < D3D12Core.dll+0x2bfa6a < D3D12Core.dll+0x1d1702
+  WAIT  samples=13   avg_phase= 8.9ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x61e2b < ntdll.dll+0x3ad7d < D3DSCache.dll+0x19c4d < D3DSCache.dll+0x196ac
+  WAIT  samples=1    avg_phase=47.0ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x1a61d < ntdll.dll+0x1bd1f < ntdll.dll+0x1cf92 < ntdll.dll+0x9633d
+  WAIT  samples=1    avg_phase= 8.0ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x1a61d < ntdll.dll+0x1bd1f < ntdll.dll+0x1cf92 < ntdll.dll+0x5455e
+THREAD T9992 "dstorage 1" start=LARP+0xacc5a0 prio=11 cyc_pct=1.06% act=7.8% (1038/13226)
+  SELF  ntdll.dll+0x1664a4               samples=174  cyc_pct=0.24%
+  SELF  LARP+0xb30cfb                    samples=87   cyc_pct=0.18%
+  SELF  LARP+0xb331d5                    samples=16   cyc_pct=0.05%
+  SELF  LARP+0xb30b62                    samples=27   cyc_pct=0.05%
+  WAIT  samples=12172 avg_phase=17.3ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x88fd3 < KERNELBASE.dll+0xddce8 < LARP+0x5d5e6f < LARP+0x678e29
+  WAIT  samples=9    avg_phase= 8.7ms | ntdll.dll+0x1664a4 | LARP+0x5d77b0 < LARP+0x678e29 < LARP+0x6871e0 < LARP+0xacc7a8
+  WAIT  samples=2    avg_phase= 6.0ms | LARP+0xb05329 | LARP+0xb07135 < LARP+0xb14ea1 < LARP+0xb14d36 < LARP+0xb16ff5
+  WAIT  samples=2    avg_phase=30.5ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x88fd3 < KERNELBASE.dll+0xddce8 < LARP+0x5d6b33 < LARP+0x678e29
+  WAIT  samples=2    avg_phase= 4.5ms | VCRUNTIME140.dll+0x126d9 | LARP+0xb05370 < LARP+0xb07135 < LARP+0xb14ea1 < LARP+0xb14d36
+THREAD T37064 "dstorage 0" start=LARP+0xacc5a0 prio=11 cyc_pct=0.98% act=7.5% (987/13226)
+  SELF  ntdll.dll+0x1664a4               samples=173  cyc_pct=0.18%
+  SELF  LARP+0xb30cfb                    samples=77   cyc_pct=0.13%
+  SELF  LARP+0xb331d5                    samples=18   cyc_pct=0.07%
+  SELF  LARP+0xb30ae2                    samples=21   cyc_pct=0.06%
+  WAIT  samples=12229 avg_phase=17.3ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x88fd3 < KERNELBASE.dll+0xddce8 < LARP+0x5d5e6f < LARP+0x678e29
+  WAIT  samples=7    avg_phase= 9.6ms | ntdll.dll+0x1664a4 | LARP+0x5d77b0 < LARP+0x678e29 < LARP+0x6871e0 < LARP+0xacc7a8
+  WAIT  samples=2    avg_phase= 4.0ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x88fd3 < KERNELBASE.dll+0xddce8 < LARP+0x5d6b33 < LARP+0x678e29
+  WAIT  samples=1    avg_phase= 4.0ms | ntdll.dll+0x1666e4 | KERNELBASE.dll+0xb8cc4 < LARP+0xb07c75 < LARP+0xb0cbff < LARP+0xb0de5b
+THREAD T35952 "D3D Background Thread 1" start=D3D12Core.dll+0x2cd310 prio=5 cyc_pct=0.90% act=7.9% (1049/13226)
+  SELF  nvgpucomp64.dll+0x7fe01f         samples=40   cyc_pct=0.13%
+  SELF  nvgpucomp64.dll+0x24457d2        samples=23   cyc_pct=0.09%
+  SELF  nvgpucomp64.dll+0x412326f        samples=18   cyc_pct=0.06%
+  SELF  nvgpucomp64.dll+0x339875d        samples=19   cyc_pct=0.05%
+  WAIT  samples=12171 avg_phase=17.4ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x618ee < KERNELBASE.dll+0x1ae38 < D3D12Core.dll+0x2bfa6a < D3D12Core.dll+0x1d1702
+  WAIT  samples=4    avg_phase= 4.8ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x61e2b < ntdll.dll+0x3ad7d < D3DSCache.dll+0x19c4d < D3DSCache.dll+0x196ac
+  WAIT  samples=1    avg_phase= 1.0ms | nvwgf2umx.dll+0xa319e0 | nvwgf2umx.dll+0xc7bd03 < nvwgf2umx.dll+0x7d5ee4 < nvwgf2umx.dll+0xb19095 < nvwgf2umx.dll+0xb18cc7
+  WAIT  samples=1    avg_phase=14.0ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x1a61d < ntdll.dll+0x1bd1f < ntdll.dll+0x1cf92 < ntdll.dll+0x5455e
+THREAD T27504 "D3D Background Thread 7" start=D3D12Core.dll+0x2cd310 prio=5 cyc_pct=0.89% act=8.2% (1078/13226)
+  SELF  nvgpucomp64.dll+0x24457d2        samples=75   cyc_pct=0.21%
+  SELF  nvgpucomp64.dll+0x23fdb52        samples=43   cyc_pct=0.12%
+  SELF  nvgpucomp64.dll+0x2445722        samples=29   cyc_pct=0.09%
+  SELF  nvgpucomp64.dll+0x7fe01f         samples=24   cyc_pct=0.09%
+  WAIT  samples=12144 avg_phase=17.3ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x618ee < KERNELBASE.dll+0x1ae38 < D3D12Core.dll+0x2bfa6a < D3D12Core.dll+0x1d1702
+  WAIT  samples=2    avg_phase= 6.5ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x1a61d < ntdll.dll+0x1bd1f < ntdll.dll+0x1cf92 < ntdll.dll+0x9633d
+  WAIT  samples=1    avg_phase=47.0ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x1a61d < ntdll.dll+0x1bd1f < ntdll.dll+0x1cf92 < D3DSCache.dll+0x903a5
+  WAIT  samples=1    avg_phase=14.0ms | ntdll!ZwWaitForAlertByThreadId | ntdll.dll+0x1a61d < ntdll.dll+0x1bd1f < ntdll.dll+0x1cf92 < ntdll.dll+0x5455e
