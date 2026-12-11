@@ -2,8 +2,9 @@
 
 Working notes for the `pre-dev` branch. The goal is a stable 30 fps (33.3 ms
 frames, 95th percentile close to the median) on a 6P/12T + 4E CPU with a
-16 GB Blackwell card. Nothing here has been measured on that PC yet: every
-row in the table below is a comparison still to be run.
+16 GB Blackwell card. The first instrumented Series X capture is recorded in [the dated profile report](perf-i5-12600k-rtx5070ti-profile-2026-12-11.md).
+It is diagnostic data only: there was no repeatable route or uninstrumented benchmark,
+so the A-G comparisons below remain to be run.
 
 ## What this branch changes for that CPU
 
